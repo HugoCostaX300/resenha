@@ -1,5 +1,7 @@
 # Resenha
 
+**Jogar:** https://hugocostax300.github.io/resenha/
+
 Biblioteca de 15 jogos de grupo para celular e tablet (PWA, Android primeiro): Boca Fechada, Dedo-Duro, Impostor, Termômetro, Desenha Aí, Passou do Ponto, Leilão, Palavra Proibida, Crime, Mentira Boa, Efeito Manada, Deus do Humor, Descubra a Pergunta, De 1 a 100 e Quem Sou Eu?.
 
 Ao abrir, o app pergunta quantas pessoas vão jogar e recomenda os jogos para o grupo. Mentira Boa, Impostor, Efeito Manada, Deus do Humor e Chute o número também têm o modo "Cada um no seu celular", em que cada pessoa joga no próprio aparelho (PeerJS/WebRTC).
