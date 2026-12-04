@@ -171,5 +171,55 @@ Lápis: escrever, papel, grafite, apontar, borracha, desenhar, ponta, madeira, e
 Tesoura: cortar, papel, lâmina, afiada, cabeleireiro, pedra, costura, tecido, recortar, abrir, fechar, ponta, escola, metal, dedos
 Guitarra: cordas, rock, tocar, instrumento, elétrica, música, banda, violão, amplificador, solo, palheta, Jimi Hendrix, guitarrista, som, acorde
 Piano: teclas, tocar, instrumento, música, pianista, preto, branco, cauda, notas, Beethoven, Mozart, partitura, clássico, teclado, pedal
+Telefone: ligar, celular, chamada, alô, número, discar, orelhão, tocar, falar, linha, fixo, ocupado, recado, operadora, toque
+Televisão: TV, controle, canal, assistir, novela, tela, programa, sofá, ligar, antena, jornal, sala, desenho, propaganda, volume
+Sapato: pé, calçado, tênis, salto, cadarço, sola, couro, meia, sandália, bota, número, chinelo, engraxar, loja, apertado
+Chapéu: cabeça, boné, sol, aba, cowboy, mágico, palha, usar, sombra, coelho, cartola, praia, acessório, tirar, chique
+Cadeira: sentar, mesa, assento, encosto, pernas, móvel, sala, madeira, escritório, banco, poltrona, sofá, cozinha, dança, rodinha
+Janela: vidro, abrir, fechar, casa, cortina, vista, ar, luz, parede, persiana, porta, quarto, ventilação, olhar, grade
+Moto: capacete, duas rodas, delivery, pilotar, acelerar, garupa, escapamento, entrega, bicicleta, velocidade, estrada, buzina, gasolina, corrida, roncar
+Navio: barco, mar, porto, capitão, marinheiro, âncora, cruzeiro, oceano, afundar, Titanic, viagem, água, convés, tripulação, cais
+Helicóptero: hélice, voar, piloto, avião, resgate, céu, pousar, decolar, polícia, heliponto, girar, barulho, aeronave, transporte, notícia
+Tubarão: mar, peixe, dente, barbatana, ataque, oceano, perigoso, filme, nadar, predador, praia, morder, cardume, surfista, branco
+Baleia: mar, enorme, mamífero, azul, oceano, jubarte, cauda, peixe, nadar, esguicho, grande, canto, Moby Dick, cardume, filhote
+Golfinho: mar, peixe, inteligente, nadar, pular, aquário, mamífero, cinza, oceano, sorriso, show, barbatana, Flipper, onda, assobio
+Pinguim: gelo, frio, Antártida, ave, preto, branco, andar, nadar, peixe, polo, gelado, desajeitado, colônia, terno, voar
+Coruja: noite, ave, olhos, pássaro, sábia, piar, árvore, girar, cabeça, Harry Potter, bico, penas, caçar, rato, acordada
+Papagaio: falar, ave, verde, repetir, pássaro, louro, bico, penas, colorido, pirata, gaiola, imitar, ombro, piar, Amazônia
+Aranha: teia, oito, pernas, inseto, medo, veneno, aracnídeo, peluda, armadilha, mosca, caranguejeira, canto, parede, tecer, picada
+Mosquito: picar, zumbido, sangue, dengue, repelente, inseto, coceira, noite, mosquiteiro, verão, voar, ouvido, raquete, doença, pernilongo
+Formiga: inseto, pequena, açúcar, formigueiro, trabalhadora, fila, carregar, picar, rainha, terra, colônia, doce, cigarra, saúva, comida
+Cavalo: cavalgar, sela, galope, crina, ferradura, montar, fazenda, rédea, potro, égua, corrida, relinchar, estábulo, cowboy, trotar
+Girafa: pescoço, alta, comprido, manchas, África, savana, folhas, zoológico, amarela, árvore, pernas, animal, chifrinho, safári, grande
+Morango: vermelho, fruta, doce, chantili, sementes, bolo, torta, iogurte, chocolate, geleia, verde, suco, sorvete, plantação, coração
+Limão: azedo, verde, fruta, suco, limonada, caipirinha, cítrico, espremer, vitamina C, laranja, siciliano, tempero, casca, ácido, galego
+Melancia: fruta, verde, vermelha, sementes, grande, verão, doce, água, fatia, casca, pesada, suco, listras, praia, refrescante
+Queijo: leite, amarelo, minas, pizza, rato, fatia, ralado, sanduíche, derreter, pão, muçarela, prato, parmesão, vaca, cheddar
+Leite: vaca, branco, beber, café, caixinha, mamar, cálcio, bebê, achocolatado, ferver, mamadeira, gado, derivado, queijo, nata
+Açúcar: doce, branco, adoçar, café, cana, glicemia, mascavo, cristal, refinado, sal, bolo, colher, diabetes, adoçante, sobremesa
+Pastel: feira, frito, massa, recheio, queijo, carne, caldo de cana, salgado, óleo, crocante, vento, pizza, japonês, barraca, palmito
+Coxinha: frango, salgado, festa, massa, frita, catupiry, padaria, lanche, gota, empanada, recheio, crocante, salgadinho, aniversário, molho
+Sushi: japonês, peixe, arroz, alga, cru, hashi, rodízio, salmão, shoyu, temaki, wasabi, rolinho, Japão, comida, sashimi
+Macarrão: massa, molho, espaguete, italiano, cozinhar, panela, queijo, lasanha, almoço, domingo, parafuso, garfo, miojo, sugo, talharim
+Caneta: escrever, tinta, azul, papel, bic, tampa, lápis, assinar, caderno, esferográfica, rabiscar, estojo, escola, ponta, marca-texto
+Domingo: fim de semana, sábado, folga, descanso, almoço, família, segunda, missa, churrasco, futebol, preguiça, feriado, dia, semana, Faustão
+Estrela: céu, noite, brilhar, cadente, constelação, sol, lua, astronomia, ponta, universo, desejo, galáxia, mar, telescópio, guia
+Planeta: Terra, Marte, sistema solar, Júpiter, Saturno, órbita, espaço, sol, astronomia, mundo, anel, universo, galáxia, girar, astronauta
+Nuvem: céu, branca, chuva, algodão, flutuar, tempestade, nublado, sol, cinza, vapor, formato, alto, avião, dados, internet
+Vento: ar, soprar, ventania, furacão, brisa, frio, pipa, cabelo, folhas, rajada, assobio, moinho, tempestade, vela, direção
+Cachoeira: água, queda, rio, pedra, natureza, banho, trilha, cascata, mato, véu de noiva, cair, fria, Foz do Iguaçu, poço, barulho
+Castelo: rei, rainha, princesa, torre, muralha, medieval, fortaleza, pedra, cavaleiro, palácio, areia, dragão, ponte, fosso, reino
+Dragão: fogo, voar, asas, cuspir, escamas, monstro, castelo, princesa, lenda, lagarto, chinês, tesouro, cavaleiro, garras, mitologia
+Sereia: mar, cauda, peixe, mulher, Ariel, cantar, sereio, oceano, lenda, nadar, concha, Iara, pequena, escamas, marinheiro
+Zumbi: morto-vivo, cérebro, apocalipse, andar, monstro, mordida, filme, série, infecção, cemitério, terror, devagar, gemer, sobreviver, braços
+Karaokê: cantar, música, microfone, letra, tela, desafinar, bar, festa, voz, pontuação, palco, show, aniversário, japonês, vergonha
+Skate: rodinhas, manobra, pista, prancha, andar, radical, esporte, ollie, rampa, tombo, joelheira, rua, shape, olimpíadas, equilibrar
+Goleiro: arqueiro, defender, luva, futebol, bola, pênalti, trave, camisa, agarrar, pular, área, defesa, frango, time, linha
+Torcida: time, estádio, grito, futebol, bandeira, cantar, organizada, fã, arquibancada, camisa, gol, apoiar, jogo, festa, rival
+Detetive: mistério, investigar, pista, crime, lupa, Sherlock, polícia, suspeito, resolver, caso, assassino, particular, segredo, chapéu, interrogar
+Cientista: laboratório, experiência, ciência, jaleco, pesquisa, química, descoberta, microscópio, inventor, maluco, teste, tubo de ensaio, fórmula, gênio, universidade
+Garçom: restaurante, servir, mesa, bandeja, pedido, gorjeta, cardápio, conta, cliente, prato, bar, uniforme, anotar, comida, bebida
+Mapa: lugar, caminho, país, tesouro, localização, GPS, cidade, rua, desenho, geografia, viagem, mundo, bússola, escala, perdido
+Elevador: subir, descer, andar, prédio, botão, escada, porta, cabos, apertado, preso, térreo, cobertura, espelho, música, social
 `;
 if (typeof module !== "undefined") module.exports = PROIBIDAS;

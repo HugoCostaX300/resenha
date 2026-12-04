@@ -113,5 +113,56 @@ Qual super-herói vem do planeta Krypton e trabalha como jornalista no Planeta D
 Qual saga de filmes tem Luke Skywalker, Darth Vader e a Estrela da Morte?|Star Wars
 Em qual filme da Pixar um peixe-palhaço atravessa o oceano procurando o filho?|Procurando Nemo
 Qual navio de luxo afundou em 1912 depois de bater num iceberg na primeira viagem?|Titanic
+Qual cientista inglês criou a primeira vacina, contra a varíola, no final do século XVIII?|Edward Jenner
+Qual cientista escocês descobriu a penicilina em 1928, ao observar um fungo no laboratório?|Alexander Fleming
+Qual cientista italiano aperfeiçoou o telescópio e defendeu que a Terra gira em torno do Sol?|Galileu Galilei
+Qual inventor americano ficou famoso pela lâmpada elétrica incandescente e pelo fonógrafo?|Thomas Edison
+Qual cientista russo organizou a primeira tabela periódica dos elementos químicos?|Dmitri Mendeleiev
+Qual navegador português chegou à Índia por mar em 1498, contornando a África?|Vasco da Gama
+Qual é o planeta mais quente do Sistema Solar, coberto por nuvens grossas de ácido sulfúrico?|Vênus
+Qual planeta do Sistema Solar gira quase deitado, com o eixo inclinado em relação à órbita?|Urano
+Qual é o planeta mais distante do Sol desde que Plutão deixou de ser considerado planeta?|Netuno
+Qual é o maior continente do mundo, tanto em área quanto em população?|Ásia
+Qual é a capital da Austrália, que muita gente confunde com Sydney?|Camberra
+Qual é a capital do Canadá, que muita gente confunde com Toronto?|Ottawa
+Qual país europeu é famoso pelos moinhos de vento, pelas tulipas e pelos tamancos de madeira?|Holanda
+Qual cidade italiana é famosa pelos canais e pelos passeios de gôndola?|Veneza
+Qual país deu a Estátua da Liberdade de presente aos Estados Unidos?|França
+Qual é a montanha mais alta da América do Sul, na Cordilheira dos Andes?|Aconcágua
+Qual é o maior bioma do Brasil, que ocupa quase metade do território nacional?|Amazônia
+Qual planície alagável fica em Mato Grosso e Mato Grosso do Sul e é famosa pelos jacarés?|Pantanal
+Qual é o estado brasileiro com a maior população do país?|São Paulo
+Qual é o maior estado brasileiro em área territorial, no norte do país?|Amazonas
+Qual é o menor estado brasileiro em área territorial, no Nordeste?|Sergipe
+Qual cidade planejada no Planalto Central é a capital do Brasil desde 1960?|Brasília
+Qual compositor brasileiro escreveu Garota de Ipanema junto com Vinicius de Moraes?|Tom Jobim
+Qual poeta mineiro escreveu o poema No meio do caminho, sobre uma pedra no caminho?|Carlos Drummond de Andrade
+Qual escritor baiano escreveu Capitães da Areia e Gabriela, Cravo e Canela?|Jorge Amado
+Qual escritora brasileira, nascida na Ucrânia, escreveu A Hora da Estrela?|Clarice Lispector
+Qual pintor espanhol surrealista pintou relógios derretidos e tinha um bigode famoso?|Salvador Dalí
+Qual banda britânica de rock lançou o álbum The Dark Side of the Moon?|Pink Floyd
+Qual cantor brasileiro é chamado de Rei e gravou Detalhes e Emoções?|Roberto Carlos
+Qual cantora carioca ficou famosa com Show das Poderosas e Envolver?|Anitta
+Qual jogador brasileiro foi eleito o melhor do mundo em 2007, quando jogava no Milan?|Kaká
+Qual nadador americano ganhou 23 medalhas de ouro olímpicas, o maior recordista da história?|Michael Phelps
+Qual velocista jamaicano é o recordista mundial dos 100 metros rasos, com 9,58 segundos?|Usain Bolt
+Qual seleção ganhou a Copa do Mundo de 2022, no Catar, com Messi como capitão?|Argentina
+Qual gás as plantas absorvem do ar para fazer a fotossíntese?|Gás carbônico
+Qual é o símbolo químico do ferro na tabela periódica?|Fe
+Qual é o maior animal terrestre do mundo, que tem tromba e orelhas enormes?|Elefante-africano
+Qual é a ave mais rápida do mundo, que passa de 300 km/h num mergulho?|Falcão-peregrino
+Qual é a maior ave do mundo, que não voa mas corre muito rápido?|Avestruz
+Qual animal australiano anda pulando e carrega o filhote numa bolsa na barriga?|Canguru
+Qual Pokémon amarelo de bochechas vermelhas acompanha o Ash no desenho?|Pikachu
+Qual encanador bigodudo de boné vermelho é o mascote mais famoso da Nintendo?|Mario
+Qual personagem de Mauricio de Sousa é dentuça e anda com um coelho azul de pelúcia?|Mônica
+Qual ogro verde mora num pântano e se casa com a princesa Fiona?|Shrek
+Qual detetive criado por Arthur Conan Doyle morava na Baker Street, em Londres?|Sherlock Holmes
+Em que ano caiu o Muro de Berlim, que dividia a cidade em duas?|1989
+Qual povo antigo construiu a cidade de Machu Picchu, nos Andes peruanos?|Incas
+Qual líder indiano conduziu a independência da Índia com resistência não violenta?|Mahatma Gandhi
+Qual líder sul-africano passou 27 anos preso e se tornou presidente em 1994?|Nelson Mandela
+Qual empresa é dona do sistema operacional Android, usado na maioria dos celulares?|Google
+Qual empresa sul-coreana fabrica os celulares da linha Galaxy?|Samsung
 `;
 if (typeof module !== "undefined") module.exports = DESCUBRA;

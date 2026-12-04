@@ -62,6 +62,36 @@ Cantor de karaokê que responde cantando
 Treinador de time de várzea que vive escalando o time
 Pombo que finalmente conseguiu falar
 Herdeiro rico que nunca pegou um ônibus
+Professor de autoescola que freia o tempo todo
+Dono de pet shop que trata todo mundo como cachorro
+Cigana que lê a mão de todo mundo sem pedir
+Velejador que só fala de vento e maré
+Influencer de unboxing que abre tudo com emoção
+Caminhoneiro filósofo com frase de para-choque pra tudo
+DJ que solta efeito sonoro a cada resposta
+Taxista que já viu de tudo nessa vida
+Comentarista de reality show que analisa cada movimento
+Vendedor de churros que enxerga oportunidade em tudo
+Paleontólogo que acha que tudo é fóssil
+Dentista que só consegue falar de escovação
+Torcedor que culpa o juiz por tudo
+Mãe preocupada que manda levar casaco
+Cantor de ópera que não consegue falar sem cantar
+Hacker de filme que digita muito rápido
+Jardineiro que conversa com as plantas antes de responder
+Faxineira perfeccionista que vê sujeira em tudo
+Estagiário no primeiro dia, morrendo de medo
+Lutador de luta livre que fala na terceira pessoa
+Estátua viva que não pode se mexer
+Guia de museu que dá aula sobre tudo
+Ex-galã de comercial de margarina
+Bruxa simpática que resolve tudo com poção
+Leiloeiro que fala rápido demais
+Maquinista de trem que anuncia cada frase como estação
+Organizador de casamento à beira de um ataque de nervos
+Instrutor de ioga que respira fundo entre cada palavra
+Cozinheira de festa junina que oferece quentão pra tudo
+Agente de viagens que vende pacote até para a Lua
 
 # Perguntas
 Qual é o seu plano para acabar com ____?
@@ -114,6 +144,36 @@ Por que ____ deveria ter direito a voto?
 Qual o seu plano para levar ____ às Olimpíadas?
 Como você vai usar ____ para diminuir o preço do pão?
 O que ____ representa para a sua campanha?
+Como você vai acabar com a fila do Detran usando ____?
+Por que ____ deveria ganhar uma estátua na praça?
+Qual o seu plano para ensinar ____ nas escolas?
+Como você convenceria ____ a votar em você?
+Explique por que ____ é perigoso para a sociedade.
+Qual a sua proposta para o feriado de ____?
+Como você vai resolver a briga entre ____ e ____?
+Por que a cidade precisa de mais ____?
+Se eleito, como você vai premiar ____?
+Explique o que ____ tem a ver com o preço da gasolina.
+Como você vai patrocinar ____ nas Olimpíadas?
+Qual a sua promessa para os fãs de ____?
+Por que ____ deveria ter uma secretaria própria na prefeitura?
+Como você vai transformar ____ em atração turística?
+Qual a primeira lei que você criaria sobre ____?
+Por que ____ é a maior ameaça do século?
+Como você vai usar ____ para combater o tédio?
+Explique por que você foi visto ao lado de ____ ontem à noite.
+Qual o seu plano para ____ não faltar em nenhuma casa?
+Como você responderia a um eleitor que odeia ____?
+Por que ____ e ____ são a dupla perfeita para o país?
+Qual a sua estratégia para tirar ____ das redes sociais?
+Como você vai usar ____ no seu horário eleitoral?
+Defenda que ____ seja servido na merenda escolar.
+O que você faria se descobrisse que ____ é seu vice?
+Como você vai proteger ____ das mudanças climáticas?
+Qual o seu plano para dar ____ de presente a cada eleitor?
+Explique o seu jingle de campanha sobre ____.
+Por que ____ merece entrar para a história do país?
+Como você vai negociar com ____ para baixar os impostos?
 
 # Lacunas
 os pombos da praça
@@ -233,5 +293,102 @@ a tampinha de garrafa
 o slime
 os balões de festa
 o pirulito
+o tio que conta piada no churrasco
+a fila do Detran
+os grupos de corrida da madrugada
+a tomada atrás do sofá
+o pão francês dormido
+o carrinho de cachorro-quente
+os pernilongos de verão
+o carro de som de propaganda
+os panfletos de rua
+o celular que trava toda hora
+a bateria em 1%
+o cheiro de pipoca do cinema
+as caixas de papelão guardadas
+o chuveiro elétrico que dá choque
+o portão automático lento
+a vaga de estacionamento disputada
+o cachorro do vizinho que late a noite toda
+o bolo de aniversário com vela de número
+a música do caminhão de sorvete
+o chocolate derretido no carro
+as plantas de plástico
+a calça de moletom
+o guarda-roupa que não fecha
+o ônibus que não para no ponto
+o frio da serra gaúcha
+o chimarrão gelado
+a bergamota
+o domingo chuvoso
+a segunda-feira de feriado
+a reunião que podia ser um e-mail
+o e-mail com "conforme conversado"
+o carimbo do cartório
+o boleto que chegou duas vezes
+o pix errado
+o golpe do falso parente
+a fila do caixa rápido com carrinho cheio
+o pastel de vento
+o refrigerante sem gás
+a pizza de ontem
+o feijão da vó
+o arroz queimado no fundo da panela
+o ovo de Páscoa trincado
+o panetone com uva-passa
+a uva-passa do arroz de Natal
+as luzinhas de Natal piscando
+o amigo oculto da família
+o enfeite de flamingo
+os bonecos de posto de gasolina
+o dinossauro inflável
+o guarda de trânsito
+a placa de "proibido estacionar"
+o radar de velocidade escondido
+o quebra-mola
+o buraco da rua principal
+o canteiro de obras eterno
+a sirene da fábrica
+o sino da igreja
+a máquina de bichinho de pelúcia
+o fliperama
+a vitrola do avô
+o rádio de pilha
+o videocassete
+a fita de videogame que precisava soprar
+o tamagotchi
+os bonequinhos de chumbo
+o cubo mágico
+o ioiô
+o pião
+os patins de quatro rodas
+o carrinho de rolimã
+a cama elástica
+a piscina de bolinhas
+o pula-pula da festa
+o palhaço de semáforo
+os malabaristas do sinal
+o vendedor de bala no ônibus
+o mágico de aniversário
+o coral da escola
+a banda marcial
+a fanfarra
+o carro alegórico
+a bateria da escola de samba
+o abadá
+o pipoqueiro da praça
+o caldo de cana
+o pastel de feira de queijo
+a coxinha sem catupiry
+o pão com mortadela
+o cachorro-quente prensado
+o xis gaúcho
+o sagu de vinho
+a ambrosia da tia
+o churrasco de domingo
+a cuia de chimarrão
+o galpão crioulo
+a bombacha
+o chimarródromo
 `;
 if (typeof module !== "undefined") module.exports = PALANQUE;

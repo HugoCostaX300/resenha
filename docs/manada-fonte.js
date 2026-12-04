@@ -222,5 +222,170 @@ Uma escola de samba
 Uma comida de ano-novo
 Uma tradição de ano-novo
 Uma cor de roupa para o ano-novo
+Uma fruta vermelha
+Uma fruta verde
+Uma fruta que tem espinho
+Um animal que vive na África
+Um animal que vive no fundo do mar
+Um animal que pula
+Um animal que tem chifre
+Um animal que dá leite
+Um animal que tem bico
+Um animal da Amazônia
+Um bicho que entra em casa sem ser convidado
+Um nome de papagaio
+Um nome de peixe de aquário
+Um nome de vaca
+Um nome de cavalo
+Um nome de robô
+Um nome de vilão
+Um nome de pirata
+Um nome de bruxa
+Um nome de rei
+Um sobrenome brasileiro
+Um nome de menino que começa com P
+Um nome de menina que começa com A
+Uma cidade do Rio Grande do Sul
+Uma cidade do Nordeste
+Uma cidade do interior de São Paulo
+Um estado brasileiro
+Uma capital da Europa
+Um país da Ásia
+Um país da África
+Um país que tem neve
+Um lugar para lua de mel
+Um lugar que dá medo à noite
+Um lugar onde não se pode falar alto
+Um cheiro de domingo
+Um cheiro de hospital
+Um barulho que irrita
+Um barulho de madrugada
+Uma música de aniversário
+Uma música de festa junina
+Uma música de Natal
+Um instrumento de banda de rock
+Um instrumento de samba
+Uma dança
+Um passo de dança famoso
+Uma banda de rock
+Um personagem de videogame
+Um personagem de novela
+Um personagem de história em quadrinhos
+Um personagem do folclore brasileiro
+Um super-vilão
+Um herói que voa
+Um desenho animado antigo
+Um filme da Disney
+Um filme de Natal
+Um filme que faz chorar
+Um programa de TV de domingo
+Um jogo de celular
+Um jogo de videogame de futebol
+Um aplicativo de mensagens
+Um site que todo mundo usa
+Uma marca de chocolate
+Uma marca de sabão em pó
+Uma marca de biscoito
+Uma marca de cerveja
+Um sabor de pizza doce
+Um sabor de pastel doce
+Um tipo de café
+Um tipo de massa
+Um tipo de arroz
+Um tipo de feijão
+Um prato com ovo
+Um prato com frango
+Um acompanhamento de churrasco
+Um molho de salada
+Algo que se coloca no cachorro-quente
+Algo que se come no café da manhã
+Algo que se come com café
+Algo que se come na praia
+Algo que se come no estádio
+Algo que se come com farofa
+Algo que vai no feijão
+Algo que se toma quando está gripado
+Algo que se toma no inverno
+Algo que se toma no verão
+Uma bebida de festa infantil
+Um doce de padaria
+Um salgado de padaria
+Um ingrediente de bolo
+Uma cor de unha
+Uma cor de cabelo
+Uma cor de olho
+Uma cor que ninguém usa
+Uma peça de roupa de praia
+Uma peça de roupa de festa
+Um acessório
+Uma marca de roupa esportiva
+Algo que se usa no pescoço
+Algo que se usa no pulso
+Algo que se leva para a academia
+Algo que tem no banheiro de todo mundo
+Algo que tem no quarto de criança
+Algo que tem na sala de espera
+Algo que tem no consultório do dentista
+Algo que tem numa farmácia
+Algo que tem num hospital
+Algo que tem no escritório
+Algo que tem num acampamento
+Algo que tem num circo
+Algo que tem num parque de diversões
+Algo que tem numa festa de casamento
+Algo que tem numa sala de cinema
+Algo que tem dentro de um carro
+Algo que se faz no ônibus
+Algo que se faz no banho
+Algo que se faz antes de dormir
+Algo que se faz ao acordar
+Algo que se faz no feriado
+Algo que se faz quando falta luz
+Algo que se faz numa fila
+Algo que se faz numa viagem de carro
+Algo que se faz no aniversário
+Algo que se esconde dos pais
+Algo que se esquece de comprar no mercado
+Algo que ninguém gosta de fazer
+Algo que todo mundo já quebrou
+Algo que todo mundo já perdeu
+Algo que se ganha de presente e nunca se usa
+Uma desculpa para não ir à academia
+Uma desculpa para não ir a uma festa
+Uma coisa que avó sempre diz
+Uma coisa que professor sempre diz
+Uma coisa que se grita no futebol
+Uma coisa que se fala no primeiro encontro
+Uma palavra que rima com "amor"
+Uma palavra que termina com "ão"
+Uma palavra em inglês que todo mundo usa
+Uma palavra difícil de escrever
+Um palavrão que dá pra falar na frente da avó
+Um número de 1 a 100
+Um número par
+Um ano marcante
+Um horário para acordar
+Quantos dias dura uma viagem perfeita?
+Quantos amigos é o número ideal num grupo?
+Quantas horas por dia se passa no celular?
+Quantas fatias de pizza alguém come sozinho?
+Quantos pães se come no café da manhã?
+Quantos anos tem a pessoa mais velha que você conhece?
+Uma idade boa para tirar a carteira de motorista
+Um preço justo para um café
+Um preço justo para um ingresso de cinema
+Uma letra do alfabeto
+Uma vogal
+Um signo do zodíaco
+Um planeta além da Terra
+Um elemento da tabela periódica
+Uma forma geométrica
+Uma matéria que cai no vestibular
+Um esporte de inverno
+Um esporte que se joga com raquete
+Um esporte de luta
+Um time de futebol europeu
+Uma seleção de futebol campeã do mundo
+Uma Copa do Mundo marcante
 `;
 if (typeof module !== "undefined") module.exports = MANADA;

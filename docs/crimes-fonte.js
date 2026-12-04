@@ -221,5 +221,55 @@ R: Caía uma tempestade, e o assassino disparou junto com um trovão, para o bar
 S: O suspeito diz que chegou à cabana às oito da noite e não saiu mais. Nevou sem parar das seis às nove. A polícia vê as pegadas dele até a porta, perfeitas e sem neve nenhuma dentro.
 P: O que acontece com pegadas feitas enquanto ainda neva?
 R: Se ele tivesse chegado às oito, a neve que caiu até as nove teria coberto um pouco as pegadas. Pegadas limpas mostram que ele chegou depois das nove.
+
+## A música parou | m
+S: No meio de uma apresentação, a música parou de repente. Segundos depois, um homem morreu diante de uma plateia de centenas de pessoas.
+P: Ele estava trabalhando, num lugar muito alto, e não enxergava nada.
+R: Ele era equilibrista e atravessava a corda bamba de olhos vendados. A banda tocava durante toda a travessia e parava quando ele chegava ao fim. A música parou antes da hora, ele achou que tinha chegado, deu um passo para a plataforma que não estava lá e caiu.
+
+## Ligação de madrugada | f
+S: Às três da manhã, um homem num hotel liga para o quarto ao lado. Quando atendem, ele não diz nada, desliga e logo depois dorme tranquilo.
+P: Ele não conseguia dormir por causa de um barulho.
+R: O hóspede do quarto ao lado roncava muito alto. O telefone o acordou, o ronco parou, e o homem aproveitou para pegar no sono antes de o vizinho dormir de novo.
+
+## O estepe | m
+S: O suspeito chega à delegacia uma hora atrasado e explica que trocou um pneu furado na estrada, debaixo de chuva forte. O delegado olha para ele e para o carro e diz que é mentira.
+P: Repare nas mãos e na roupa dele, e no porta-malas.
+R: As mãos e a roupa estavam limpas e secas, e o estepe continuava no porta-malas, cheio. Ninguém troca um pneu na chuva sem se molhar e se sujar, e o estepe teria ficado no carro.
+
+## A vela inteira | f
+S: Durante um roubo, a luz da casa acabou por duas horas. A governanta conta que passou esse tempo todo lendo na sala, à luz da vela que está em cima da mesa. O detetive olha para a vela e acusa a governanta.
+P: Olhe bem para a vela.
+R: A vela estava novinha, sem nenhuma cera derretida. Uma vela acesa por duas horas teria diminuído bastante. A governanta inventou a história.
+
+## A carta de domingo | m
+S: Para provar que estava em casa no domingo do crime, o suspeito mostra uma carta e diz que o carteiro a entregou em mãos naquela manhã. O investigador sorri e diz que o álibi acabou de cair.
+P: Pense no dia da semana.
+R: O carteiro não entrega cartas no domingo. Se a carta foi entregue, foi em outro dia, e a história dele é mentira.
+
+## O recibo do delivery | f
+S: O suspeito jura que passou a noite do crime em casa, sozinho, e que até pediu uma pizza para jantar. Ele mostra o recibo do pedido como prova. O detetive lê o recibo e manda prendê-lo.
+P: O que mais está escrito num recibo de entrega?
+R: O endereço de entrega do recibo era o da casa da vítima. Ele pediu a pizza de lá, e a própria prova mostrou onde ele estava.
+
+## A foto do meio-dia | m
+S: Uma mulher diz que estava na praia ao meio-dia, na hora do crime, e mostra uma foto: ela de pé na areia, num dia de sol, com uma sombra bem comprida atrás dela. A perita olha a foto e diz que ela mentiu.
+P: Olhe para a sombra.
+R: Ao meio-dia, com o sol alto, a sombra fica curta, quase embaixo da pessoa. Uma sombra comprida mostra que a foto foi tirada bem cedo ou no fim da tarde, não na hora do crime.
+
+## Pulo sem paraquedas | f
+S: Um homem pulou de um avião sem paraquedas e saiu andando, sem nenhum arranhão.
+P: Pense em onde o avião estava.
+R: O avião estava parado no chão, no hangar.
+
+## O caminhoneiro na contramão | f
+S: Um caminhoneiro seguiu na contramão de uma avenida movimentada, passou por três guardas de trânsito, e nenhum deles fez nada.
+P: Ele não estava dirigindo.
+R: Ele estava a pé, andando pela calçada.
+
+## Disparo, água e varal | d
+S: Uma mulher disparou contra o marido. Depois, deixou-o debaixo d'água por alguns minutos e por fim o pendurou num varal. Naquela noite, os dois saíram juntos para jantar.
+P: Ela trabalha com imagens.
+R: Ela é fotógrafa. Disparou a câmera para tirar uma foto do marido, revelou o filme no banho químico e pendurou a foto no varal para secar.
 `;
 if (typeof module !== "undefined") module.exports = CRIMES;

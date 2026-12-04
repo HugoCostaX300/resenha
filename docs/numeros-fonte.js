@@ -13,6 +13,10 @@ Quantos ossos formam o crânio humano?|22|ossos (8 do crânio e 14 da face)
 Quantas falanges tem uma mão?|14|falanges
 Quantos pares de nervos cranianos tem o ser humano?|12|pares
 Quantas semanas dura, em média, uma gestação humana?|40|semanas
+Quantas câmaras tem o coração humano?|4|câmaras: dois átrios e dois ventrículos
+Quantos litros de sangue tem, em média, um adulto?|5|litros, aproximadamente
+Quantas vértebras tem a coluna cervical humana, a do pescoço?|7|vértebras, o mesmo número da girafa
+Quantos ossinhos tem o ouvido médio?|3|ossos: martelo, bigorna e estribo
 
 # Brasil
 Quantos estados tem o Brasil, sem contar o Distrito Federal?|26|estados
@@ -59,6 +63,12 @@ Em que ano o Brasil sediou sua primeira Copa do Mundo?|1950|
 Em que ano o Maracanã foi inaugurado?|1950|
 Em que ano Fernando Collor sofreu impeachment?|1992|
 Quantas ilhas formam o arquipélago de Fernando de Noronha?|21|ilhas
+Quantas regiões tem o Brasil, segundo o IBGE?|5|regiões
+Em que ano a cidade de Salvador foi fundada?|1549|
+Em que ano Dom Pedro II foi coroado imperador?|1841|
+Em que ano o Brasil foi bicampeão mundial, no Chile?|1962|
+Em que ano o Brasil foi tetracampeão mundial, nos Estados Unidos?|1994|
+Quantos quilômetros tem a Ponte Rio-Niterói, arredondando?|13|km
 
 # Mundo
 Quantos países são membros da ONU?|193|países
@@ -80,6 +90,8 @@ Quantos países independentes tem a América do Sul?|12|países
 Quantos países tem a África?|54|países
 Quantos metros de altura tem o Burj Khalifa?|828|metros
 Quantos metros tem a Estátua da Liberdade, contando o pedestal?|93|metros
+Quantos estados tem a Austrália, sem contar os territórios?|6|estados
+Quantas províncias tem o Canadá, sem contar os territórios?|10|províncias
 
 # Ciência e natureza
 Quantos planetas tem o Sistema Solar?|8|planetas
@@ -102,6 +114,12 @@ Em quantas partes se divide o estômago de uma vaca?|4|partes
 Qual é o pH da água pura?|7|
 Qual a velocidade da luz no vácuo, em quilômetros por segundo, desprezando os metros?|299792|km/s
 Qual a velocidade do som no ar a 20 °C, em metros por segundo?|343|m/s
+Qual é o número atômico do hidrogênio?|1|
+Qual é o número atômico do ferro?|26|
+A que temperatura a água congela, em graus Fahrenheit?|32|°F
+Quantos braços tem um polvo?|8|braços
+Quantas patas tem um caranguejo, contando as pinças?|10|patas
+Quantos planetas anões são reconhecidos oficialmente no Sistema Solar?|5|Ceres, Plutão, Haumea, Makemake e Éris
 
 # Números e contas
 Quantos lados tem um icoságono?|20|lados
@@ -118,6 +136,13 @@ Quantos metros tem uma milha terrestre, desprezando os centímetros?|1609|metros
 Quantos bits tem um byte?|8|bits
 Quantas faces tem o dado de RPG chamado d20?|20|faces
 Quanto dá a soma de todas as faces de um dado comum?|21|
+Quantos lados tem um dodecágono?|12|lados
+Quantos zeros tem um bilhão?|9|zeros
+Quantos graus tem uma volta completa?|360|graus
+Quanto é 15 ao quadrado?|225|
+Quantos minutos tem um dia?|1440|minutos
+Quantos números primos existem entre 1 e 100?|25|primos
+Quantas faces tem um dodecaedro?|12|faces
 
 # História
 Em que ano o ser humano pisou na Lua pela primeira vez?|1969|
@@ -143,6 +168,12 @@ Em que ano aconteceu o primeiro Rock in Rio?|1985|
 Em que ano estreou o primeiro Big Brother Brasil?|2002|
 Em que ano a OMS declarou a pandemia de covid-19?|2020|
 Em que ano Alexander Fleming descobriu a penicilina?|1928|
+Em que ano aconteceu a Revolução Russa?|1917|
+Em que ano Napoleão foi derrotado na Batalha de Waterloo?|1815|
+Em que ano o primeiro ser humano foi ao espaço?|1961|Iuri Gagarin
+Em que ano o Orkut foi lançado?|2004|
+Em que ano o Instagram foi lançado?|2010|
+Em que ano o Twitter foi lançado?|2006|
 
 # Esportes
 Quantos minutos tem o tempo regulamentar de um jogo de futebol?|90|minutos
@@ -173,6 +204,13 @@ Quantas medalhas olímpicas Michael Phelps ganhou no total?|28|medalhas
 Quantos títulos mundiais de Fórmula 1 Michael Schumacher conquistou?|7|títulos
 Quantos títulos mundiais de Fórmula 1 Ayrton Senna conquistou?|3|títulos
 Em que ano morreu Ayrton Senna?|1994|
+Em que ano o Grêmio foi fundado?|1903|
+Em que ano o Internacional foi fundado?|1909|
+Quantos anéis tem o símbolo olímpico?|5|anéis
+Quantos jogadores cada time tem em quadra no vôlei?|6|jogadores
+Quantos jogadores cada time tem em quadra no basquete?|5|jogadores
+Quantos títulos mundiais de Fórmula 1 Nelson Piquet conquistou?|3|títulos
+Quantos games, no mínimo, um jogador precisa vencer para fechar um set de tênis?|6|games
 
 # Cultura pop
 Quantas teclas tem um piano comum?|88|teclas
@@ -208,6 +246,13 @@ Quantas peças tem um dominó comum?|28|peças
 Quantos quadradinhos coloridos tem um cubo mágico 3x3?|54|quadradinhos
 Quantos blocos tem um jogo de Jenga?|54|blocos
 Quantas casas tem o tabuleiro do Banco Imobiliário?|40|casas
+Quantos anões acompanham a Branca de Neve?|7|anões
+Quantas cordas tem um violão comum?|6|cordas
+Quantos integrantes tinham os Beatles?|4|integrantes
+Em que ano foi lançado o primeiro filme do Shrek?|2001|
+Em que ano estreou nos cinemas o primeiro filme de Harry Potter?|2001|
+Em que ano foi lançado o primeiro filme do Homem de Ferro?|2008|
+Em que ano estreou a animação original de O Rei Leão?|1994|
 
 # Dia a dia
 Quantos mililitros tem uma lata de refrigerante comum no Brasil?|350|ml
@@ -230,5 +275,10 @@ Quantas letras tem o alfabeto da língua portuguesa?|26|letras
 Quantos dias dura a Quaresma?|40|dias
 Quantos ovos tem uma dúzia e meia?|18|ovos
 Quantas casas tem um jogo da velha?|9|casas
+Quantas horas tem uma semana?|168|horas
+Quantos dias tem um ano bissexto?|366|dias
+Quantos dígitos tem um CNPJ?|14|dígitos
+Quantos meses do ano têm 31 dias?|7|meses
+Quantos dias tem fevereiro num ano bissexto?|29|dias
 `;
 if (typeof module !== "undefined") module.exports = NUMEROS;

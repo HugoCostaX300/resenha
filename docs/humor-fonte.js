@@ -146,5 +146,105 @@ O que se fala quando a conta do restaurante chega?
 O motivo para a carteira estar sempre vazia.
 O que acontece quando o último biscoito do pacote quebra?
 O que o grupo vai fazer no próximo fim de semana: ____.
+O que o gato faz quando ninguém está em casa?
+O pior jeito de terminar um namoro: ____.
+Uma frase que nunca se deve dizer num velório.
+O que o pombo da praça faz com o dinheiro do pão?
+O novo sabor de miojo que ninguém pediu: ____.
+O pior nome para um hospital: ____.
+O que tem de verdade no salgadinho que sobra da festa?
+A placa mais sincera de uma loja de bairro: ____.
+O que a tia do zap compartilha às 6 da manhã?
+Uma regra nova para o grupo da família: ____.
+O pior conselho para quem vai fazer uma entrevista de emprego.
+O que o despertador pensa de você?
+O que o cachorro sonha quando mexe as patinhas?
+O pior lugar para descobrir que está sem papel higiênico: ____.
+O nome do novo feriado nacional: ____.
+O que o bebê está pensando quando olha fixo para você?
+O pior jeito de anunciar uma gravidez.
+O que acontece com as meias que somem na máquina de lavar?
+Um novo recurso inútil do celular: ____.
+O que o Wi-Fi faz quando cai de repente?
+O slogan de uma pizzaria sincera: ____.
+A pior trilha sonora para um primeiro encontro: ____.
+O que tem escrito no cartão de visita do Papai Noel?
+O pior tema de festa de casamento: ____.
+O segredo da vó para tudo ficar gostoso: ____.
+A coisa mais estranha para levar a um piquenique: ____.
+O que o fantasma da casa faz quando fica entediado?
+O pior nome para um barco: ____.
+Um título honesto para o seu currículo: ____.
+O que se fala para disfarçar quando chama a professora de mãe?
+O pior lugar para pedir alguém em casamento: ____.
+O que o dentista realmente pensa quando você diz que usa fio dental?
+O novo esporte radical da terceira idade: ____.
+O que o vizinho de cima está fazendo às 3 da manhã?
+O pior souvenir de viagem: ____.
+O nome de uma loja de 1,99 chique: ____.
+O que o ônibus lotado ensina sobre a vida?
+A pior coisa para encontrar dentro do sapato: ____.
+Um novo item no cardápio do boteco: ____.
+O que o garçom anota no bloquinho quando você demora para pedir?
+A pior coisa para dizer quando a sogra cozinha.
+A palavra-chave secreta para sair de um encontro ruim: ____.
+O que tem dentro do cofre do Tio Patinhas brasileiro?
+O motivo verdadeiro para os dinossauros não usarem celular.
+O pior lugar para tirar um cochilo: ____.
+O que o professor faz nas férias?
+A pior notícia para receber numa segunda-feira: ____.
+O que o seu eu de 10 anos diria se te visse agora?
+A coisa mais cara que já foi comprada na feira: ____.
+Um título de música sertaneja sobre o boleto: ____.
+O pior nome para um time de várzea: ____.
+O que os pinguins conversam no gelo?
+A primeira coisa que um robô faria ao ganhar sentimentos.
+O pior superpoder para ter num casamento: ____.
+O pior conselho de vó para o primeiro emprego: ____.
+O que o cachorro-quente pensa do hambúrguer?
+O pior jeito de acordar alguém num domingo.
+O nome do perfume de um jogador de futebol de várzea: ____.
+A desculpa para não ter feito o dever de casa em 2050.
+Uma placa que deveria existir na praia: ____.
+O que tem escondido atrás da geladeira?
+O nome do novo canal de receitas do seu tio: ____.
+O que a calculadora pensa quando você erra a conta?
+O pior presente de Dia dos Namorados: ____.
+O que se fala para o motorista de aplicativo para quebrar o gelo?
+A pior frase para começar uma reunião de trabalho.
+O novo prato típico da sua cidade: ____.
+O que a máquina de café do escritório já viu?
+A coisa mais assustadora em um filme de terror brasileiro: ____.
+O pior lugar para ficar preso com o ex: ____.
+O que o mosquito diz antes de picar?
+O lema de um cursinho que nunca aprova ninguém: ____.
+O nome de um chocolate que ninguém compraria: ____.
+O pior animal para levar no avião como bagagem de mão: ____.
+O que o caixa do mercado pensa das suas compras?
+Um superpoder perfeito para quem pega ônibus lotado: ____.
+O que o leão do imposto de renda faz no fim de semana?
+O pior jeito de entrar numa festa: ____.
+O que o seu celular diria sobre você numa entrevista?
+A pior pergunta para fazer a um astronauta.
+O segredo para ganhar no bingo da igreja: ____.
+Uma regra que deveria existir no cinema: ____.
+O que tem de verdade no "molho especial" do lanche?
+O pior lugar para esquecer um áudio tocando: ____.
+O que se descobre ao ler os termos de uso inteiros?
+A pior combinação de sabores de sorvete: ____.
+O nome do novo ritmo musical do verão: ____.
+O que a estátua da praça pensa de todo mundo?
+O maior mistério da vida adulta: ____.
+A pior frase para dizer depois de ganhar um presente.
+Um nome ruim para uma rede de academias: ____.
+O que o seu travesseiro fala para o seu despertador?
+O pior trabalho em grupo da faculdade foi sobre ____.
+O que o carro fala quando você esquece de trocar o óleo?
+A pior coisa para gritar num show: ____.
+O que acontece com o último pão de queijo da bandeja?
+O que o grupo faria se ganhasse na loteria hoje: ____.
+A pior notificação para receber durante um encontro: ____.
+O que a tartaruga faz com tanta pressa?
+A frase que define este grupo: ____.
 `;
 if (typeof module !== "undefined") module.exports = HUMOR;

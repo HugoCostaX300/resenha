@@ -150,6 +150,68 @@ Quem decora todas as falas do filme favorito?
 Quem assiste à mesma série pela décima vez?
 Quem toparia pular de paraquedas agora?
 Quem chora no final de todo casamento?
+Quem seria o melhor apresentador de programa de auditório?
+Quem conversa com a planta pra ela crescer?
+Quem tem mais chance de ganhar um concurso de culinária?
+Quem seria o primeiro a aprender a pilotar um avião?
+Quem viraria monitor de colônia de férias?
+Quem tem a risada mais contagiante?
+Quem sempre tem um carregador na bolsa?
+Quem leva remédio pra todo mundo na viagem?
+Quem seria o melhor narrador de futebol?
+Quem sabe a letra inteira de todas as músicas de festa junina?
+Quem decora o aniversário de todo mundo?
+Quem chega na festa com um presente melhor que o do aniversariante?
+Quem é o primeiro a entrar na piscina gelada?
+Quem nunca entra na água do mar?
+Quem acharia um tesouro enterrado no quintal?
+Quem viraria campeão de xadrez?
+Quem consegue dormir em qualquer lugar?
+Quem tem o melhor abraço?
+Quem seria o melhor contador de histórias de terror na fogueira?
+Quem montaria a melhor playlist de viagem?
+Quem tem mais fotos do próprio pet no celular?
+Quem fala com bebês com a voz mais engraçada?
+Quem ganharia um concurso de fantasia?
+Quem seria o melhor professor de dança?
+Quem toparia fazer uma tatuagem de henna em todo o braço?
+Quem venceria uma competição de comer cachorro-quente?
+Quem faria o bolo de aniversário mais bonito?
+Quem tem mais chance de virar astronauta?
+Quem seria o rei ou a rainha do baile?
+Quem guarda os ingressos de todos os shows que foi?
+Quem lembra o que cada um pediu no restaurante da última vez?
+Quem seria o melhor animador de festa infantil?
+Quem toparia acampar no meio do mato sem barraca?
+Quem tem a melhor memória do grupo?
+Quem esquece o nome das pessoas cinco segundos depois de conhecer?
+Quem já cumprimentou alguém achando que era outra pessoa?
+Quem acena de volta para alguém que estava acenando para outro?
+Quem fala "boa viagem" pro garçom sem querer?
+Quem responde "você também" quando o atendente diz "bom filme"?
+Quem empurra a porta que é de puxar?
+Quem ainda não aprendeu a dobrar lençol de elástico?
+Quem perde uma meia de cada par?
+Quem coleciona coisas que ninguém entende?
+Quem seria o melhor jurado de programa de talentos?
+Quem teria a melhor banda de garagem?
+Quem toparia cantar o hino nacional num estádio lotado?
+Quem passaria mais tempo num museu?
+Quem leria o livro antes de ver o filme?
+Quem saberia montar um móvel sem olhar o manual?
+Quem seria o melhor mestre de RPG?
+Quem chora vendo vídeo de reencontro de cachorro com o dono?
+Quem sempre escolhe o filme da noite?
+Quem dorme no sofá antes do filme acabar e jura que estava acordado?
+Quem pede pra pausar o filme toda hora?
+Quem seria o melhor vizinho?
+Quem cumprimenta todo mundo no elevador?
+Quem faz amizade com o motorista de aplicativo?
+Quem sai do mercado com o dobro do que estava na lista?
+Quem vai no mercado sem lista e esquece o principal?
+Quem seria o melhor técnico de futebol do grupo?
+Quem saberia sobreviver só com o que tem na mochila?
+Quem tem mais chance de encontrar um famoso na rua e não reconhecer?
 `
 },
 {
@@ -295,6 +357,67 @@ Quem fala "a gente se fala" e nunca mais fala?
 Quem passaria o Natal discutindo política com o tio?
 Quem faria barraco num casamento?
 Quem seria preso por fazer algo idiota numa viagem?
+Quem já caiu num golpe de site falso de promoção?
+Quem compra coisa inútil na madrugada pela internet?
+Quem já mandou "kkkkk" sem nem ter rido?
+Quem tem mais de mil fotos de print no celular?
+Quem já tropeçou na rua e fingiu que estava correndo?
+Quem cantaria no karaokê a mesma música todo ano?
+Quem já foi mordido por um animal que estava tentando fazer carinho?
+Quem leva bronca do GPS?
+Quem já pegou o ônibus errado e só percebeu no ponto final?
+Quem já entrou no carro errado achando que era o Uber?
+Quem já dormiu no cinema e roncou?
+Quem já esqueceu o nome do próprio chefe?
+Quem já riu tanto que saiu refrigerante pelo nariz?
+Quem já foi pego cantando no chuveiro bem alto?
+Quem cai de cara em todo golpe de "seu pacote está retido"?
+Quem tem a pior sorte em sorteio?
+Quem sempre pega o carrinho de supermercado com a roda torta?
+Quem escolhe sempre a fila mais lenta?
+Quem já ligou para alguém sem querer de dentro do bolso?
+Quem já mandou foto do próprio dedo sem querer?
+Quem já entrou numa reunião online com o filtro de batata?
+Quem já falou mal de alguém achando que o microfone estava desligado?
+Quem já marcou dois compromissos no mesmo horário?
+Quem já foi no aniversário no dia errado?
+Quem já chegou de fantasia numa festa que não era à fantasia?
+Quem já errou o nome da noiva no discurso?
+Quem já comeu algo vencido e fingiu que estava ótimo?
+Quem já queimou a pipoca de micro-ondas?
+Quem já explodiu um ovo no micro-ondas?
+Quem já ficou preso no elevador?
+Quem já trancou a chave dentro do carro?
+Quem já saiu de casa de chinelo trocado?
+Quem já foi trabalhar com a roupa do avesso?
+Quem já ficou sem gasolina no meio da estrada?
+Quem já pediu comida e deu o endereço errado?
+Quem já xingou o juiz achando que ele estava ouvindo pela TV?
+Quem fica mais nervoso vendo pênalti?
+Quem grita "gol" antes da hora?
+Quem já chorou por causa de final de novela?
+Quem tem a maior coleção de canecas que não usa?
+Quem guarda pote de sorvete cheio de feijão?
+Quem tem a gaveta de bagunça mais cheia?
+Quem já foi enganado num jogo de truco?
+Quem leva o jogo de tabuleiro a sério demais?
+Quem passaria o domingo inteiro de pijama?
+Quem acorda e já pega o celular antes de abrir o olho?
+Quem passa o dia falando que vai dormir cedo e vai dormir às três?
+Quem já riu numa hora muito séria e não conseguiu parar?
+Quem já fingiu entender uma piada?
+Quem já fingiu saber a letra da música no show?
+Quem já concordou com alguém sem ouvir o que a pessoa falou?
+Quem responde "e você?" quando ninguém perguntou nada?
+Quem tem a pior desculpa pra chegar atrasado?
+Quem já se perdeu no próprio bairro?
+Quem já deixou a panela queimar por estar no celular?
+Quem já mandou mensagem de "feliz aniversário" no dia errado?
+Quem fica mais bravo quando perde no videogame?
+Quem tem mais apelidos?
+Quem tem o apelido mais vergonhoso?
+Quem já postou algo e apagou dois minutos depois?
+Quem esquece que o vídeo está com som no transporte público?
 `
 },
 {
@@ -410,6 +533,41 @@ Quem já trocou mensagem quente e mandou pra pessoa errada?
 Quem faria uma tatuagem com o nome do crush?
 Quem já deu um beijo que ninguém do grupo pode saber?
 Quem seria o primeiro a aceitar um date com um famoso?
+Quem já mandou mensagem pro crush e se escondeu embaixo do travesseiro?
+Quem já ensaiou na frente do espelho o que ia falar pro crush?
+Quem já trocou de lugar na festa só pra ficar perto do crush?
+Quem tem mais chance de casar com alguém que conheceu numa festa?
+Quem já deu o primeiro beijo num lugar muito estranho?
+Quem já fingiu que não estava a fim e estava?
+Quem já ficou com alguém só por causa do perfume?
+Quem é mais fácil de conquistar com comida?
+Quem já se arrumou durante duas horas para um encontro de vinte minutos?
+Quem já levou o crush num lugar caro só pra impressionar?
+Quem já fingiu gostar de um esporte pra agradar alguém?
+Quem já fingiu gostar de uma banda pra puxar assunto?
+Quem já stalkeou até a família do crush?
+Quem lê o horóscopo do crush?
+Quem já fez simpatia pra conquistar alguém?
+Quem é mais carente depois da meia-noite?
+Quem já chorou ouvindo música de sofrência por causa de alguém?
+Quem já mandou indireta em música no status?
+Quem já postou foto só pra uma pessoa ver?
+Quem já foi descoberto por uma curtida sem querer?
+Quem já beijou alguém e se arrependeu porque estava de aparelho?
+Quem já saiu com alguém e passou o encontro falando do ex?
+Quem já teve um encontro que acabou em menos de meia hora?
+Quem já marcou dois encontros no mesmo dia?
+Quem já foi num encontro e encontrou a família inteira do outro?
+Quem tem mais chance de casar escondido?
+Quem já namorou à distância?
+Quem já se apaixonou por alguém da internet que nunca viu?
+Quem já mandou "boa noite" pro crush e ficou esperando resposta a noite toda?
+Quem fica vermelho quando o assunto é paquera?
+Quem já beijou na chuva?
+Quem já teve um romance de cinema na vida real?
+Quem toparia um date no escuro, sem ver a pessoa?
+Quem já se declarou por carta?
+Quem já mandou flores pra alguém?
 `
 }
 ];

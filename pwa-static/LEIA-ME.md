@@ -94,4 +94,4 @@ Impostor, Desenha Aí, Leilão, Quem Sou Eu? e as palavras de partida do De 1 a 
 
 ## Atualizar o app nos aparelhos
 
-Suba o `index.html` novo e troque `resenha-v11` por `resenha-v12` no `sw.js`.
+Suba o `index.html` novo e troque `resenha-v12` por `resenha-v13` no `sw.js`.

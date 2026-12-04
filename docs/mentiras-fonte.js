@@ -73,5 +73,29 @@ Os ratos dão risadinhas quando sentem ____.|cócegas|frio
 Mel puro e bem fechado ____.|praticamente não estraga|estraga em seis meses
 A cor laranja recebeu esse nome por causa ____.|da fruta|do pôr do sol
 O hino nacional da Grécia tem ____ estrofes.|158|12
+O Brasil é o maior produtor e exportador de ____ do mundo há mais de 150 anos.|café|chá
+A palavra "robô" foi inventada por um escritor ____ numa peça de teatro de 1920.|tcheco|russo
+Em inglês, um bando de corujas é chamado de "a ____ of owls".|parliament|council
+Antes de ficar verde com o tempo, a Estátua da Liberdade tinha a cor ____.|do cobre, avermelhada|dourada
+A letra do Hino Nacional Brasileiro só foi oficializada em ____.|1922|1889
+As bananas são levemente radioativas por causa do ____ que elas têm.|potássio|ferro
+Na botânica, os verdadeiros frutos do morango são ____.|os pontinhos da casca|as folhinhas verdes
+O amendoim não é uma castanha: na verdade, ele é ____.|uma leguminosa, parente do feijão|uma semente de palmeira
+O sushi começou como uma forma de ____ o peixe.|conservar|enfeitar
+A Fanta foi criada na ____ durante a Segunda Guerra Mundial.|Alemanha|Itália
+A primeira câmera digital, feita na Kodak em 1975, pesava cerca de ____.|3,6 quilos|20 quilos
+O símbolo @ se chama "arroba" porque esse era o nome de ____.|uma antiga unidade de peso|um bairro de Lisboa
+O ENIAC, um dos primeiros computadores eletrônicos, pesava cerca de ____.|27 toneladas|800 quilos
+Os cachorros enxergam principalmente tons de ____.|azul e amarelo|preto e branco
+O primeiro nome de Porto Alegre foi Porto dos ____.|Casais|Pescadores
+O coração do beija-flor pode bater mais de ____ vezes por minuto.|1.200|300
+Os cavalos não conseguem ____.|vomitar|dormir deitados
+A Torre de Pisa começou a inclinar ____.|ainda durante a construção|depois de um terremoto
+O Facebook é azul porque Mark Zuckerberg ____.|é daltônico para vermelho e verde|torce para um time azul
+O Bluetooth leva o nome de um ____ viking.|rei|navio
+O nome Häagen-Dazs foi inventado para ____.|parecer dinamarquês, mas não quer dizer nada|homenagear dois sócios holandeses
+O nome do esporte tênis vem do francês "tenez", que quer dizer ____.|tome!|rede
+A capivara é o maior ____ do mundo.|roedor|anfíbio
+Os pinguins-imperadores passam o inverno ____ para se esquentar.|amontoados em grupos enormes|enterrados na neve
 `;
 if (typeof module !== "undefined") module.exports = MENTIRAS;
