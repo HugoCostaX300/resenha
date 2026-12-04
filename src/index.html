@@ -53,6 +53,8 @@
   --um: #a8e06a;
   --um-tinta: #142603;
   --vaca: #ff8fc7;
+  --pal: #f7a072;
+  --pal-tinta: #3a1606;
   --vaca-tinta: #3a0420;
   --escala-a: #7cc4ff;
   --escala-b: #ffb06b;
@@ -520,6 +522,7 @@ input:focus, textarea:focus, select:focus { border-color: var(--holofote); outli
 .dp { --acento: var(--dp); --acento-tinta: var(--dp-tinta); }
 .qs { --acento: var(--qs); --acento-tinta: var(--qs-tinta); }
 .um { --acento: var(--um); --acento-tinta: var(--um-tinta); }
+.pal { --acento: var(--pal); --acento-tinta: var(--pal-tinta); }
 .acento .btn-prim { background: var(--acento); color: var(--acento-tinta); }
 .acento :focus-visible { outline-color: var(--acento); }
 .acento .seg[aria-pressed="true"] { background: var(--acento); border-color: var(--acento); color: var(--acento-tinta); }
@@ -831,6 +834,18 @@ button.dp-tok:active { transform: scale(0.95); }
 .d12-lista li.atual { background: var(--papel); color: var(--tinta); font-size: 1.35rem; font-weight: 800; }
 .d12-lista li.feita { opacity: 0.65; }
 
+/* Palanque */
+.pal-persona { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 14px; background: var(--palco-2); border-left: 4px solid var(--acento); }
+.pal-persona p { font-weight: 800; font-size: 1.1rem; line-height: 1.3; overflow-wrap: anywhere; }
+.pal-lista { display: flex; flex-direction: column; gap: 10px; }
+.pal-cand { display: flex; flex-direction: column; gap: 4px; }
+.pal-cand .link { align-self: flex-start; }
+.mb-carta.mini { padding: 14px 16px; }
+.mb-carta.mini p { font-size: clamp(1.02rem, 4.4vw, 1.2rem); }
+.mb-op .vs { display: block; margin-top: 2px; font-size: 0.85rem; font-weight: 600; color: var(--texto-2); }
+.mb-op[aria-pressed="true"] .vs { color: inherit; opacity: 0.8; }
+.ranking li small.pal-sub { display: block; margin: 2px 0 0; padding: 0; background: none; color: var(--texto-2); font-size: 0.8rem; font-weight: 600; text-transform: none; letter-spacing: 0; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
@@ -933,6 +948,9 @@ button.dp-tok:active { transform: scale(0.95); }
   <section class="tela acento qs" id="t-qs-home" hidden></section>
   <section class="tela acento qs" id="t-qs-config" hidden></section>
   <section class="tela acento qs" id="t-qs-jogo" hidden></section>
+  <section class="tela acento pal" id="t-pal-home" hidden></section>
+  <section class="tela acento pal" id="t-pal-config" hidden></section>
+  <section class="tela acento pal" id="t-pal-jogo" hidden></section>
 
   <section class="tela" id="t-net" hidden></section>
 
@@ -1067,6 +1085,7 @@ button.dp-tok:active { transform: scale(0.95); }
 /*__MANADA__*/
 /*__HUMOR__*/
 /*__DESCUBRA__*/
+/*__PALANQUE__*/
 </script>
 <script>
 /*__PWA__*/
@@ -1228,7 +1247,7 @@ button.dp-tok:active { transform: scale(0.95); }
   const TELAS = ['boas', 'lib', 'home', 'config', 'vez', 'jogo', 'revisao', 'fim', 'palavras', 'regras', 'dd-home', 'dd-config', 'dd-jogo', 'dd-fim',
     'imp-home', 'imp-config', 'imp-jogo', 'ter-home', 'ter-config', 'ter-jogo', 'des-home', 'des-config', 'des-jogo',
     'pto-home', 'pto-config', 'pto-jogo', 'lei-home', 'lei-config', 'lei-jogo', 'pp-home', 'pp-config', 'pp-jogo', 'cri-home', 'cri-config', 'cri-jogo', 'mb-home', 'mb-config', 'mb-jogo',
-    'em-home', 'em-config', 'em-jogo', 'dh-home', 'dh-config', 'dh-jogo', 'dp-home', 'dp-config', 'dp-jogo', 'um-home', 'um-config', 'um-jogo', 'qs-home', 'qs-config', 'qs-jogo', 'net'];
+    'em-home', 'em-config', 'em-jogo', 'dh-home', 'dh-config', 'dh-jogo', 'dp-home', 'dp-config', 'dp-jogo', 'um-home', 'um-config', 'um-jogo', 'qs-home', 'qs-config', 'qs-jogo', 'pal-home', 'pal-config', 'pal-jogo', 'net'];
   const RENDER = {};
   function ir(tela) {
     S.tela = tela;
@@ -1825,7 +1844,7 @@ button.dp-tok:active { transform: scale(0.95); }
   const FAIXAS = {
     'home': [4, 20], 'dd-home': [3, 20], 'imp-home': [4, 15], 'ter-home': [3, 16], 'des-home': [4, 16],
     'pto-home': [2, 10], 'lei-home': [4, 4], 'pp-home': [4, 16], 'cri-home': [2, 10], 'mb-home': [3, 8],
-    'em-home': [3, 20], 'dh-home': [3, 10], 'dp-home': [3, 10], 'um-home': [2, 10], 'qs-home': [2, 12]
+    'em-home': [3, 20], 'dh-home': [3, 10], 'dp-home': [3, 10], 'um-home': [2, 10], 'qs-home': [2, 12], 'pal-home': [3, 8]
   };
   S.pessoas = LS.get('pessoas', null);
   RENDER.boas = function () {
@@ -1852,7 +1871,8 @@ button.dp-tok:active { transform: scale(0.95); }
       { tela: 'dh-home', cor: 'var(--dh)', arte: DH_SVG, nome: 'Deus do Humor', desc: 'A resposta mais engraçada leva o ponto', meta: `${DH_LISTA.length} frases · 3 a 10 pessoas`, rolando: DH.jogo && DH.jogo.fase !== 'fim' },
       { tela: 'dp-home', cor: 'var(--dp)', arte: DP_SVG, nome: 'Descubra a Pergunta', desc: 'Revele palavras e responda com o mínimo de pistas', meta: `${DP_LISTA.length} perguntas · 3 a 10 pessoas`, rolando: DP.jogo && DP.jogo.fase !== 'fim' },
       { tela: 'um-home', cor: 'var(--um)', arte: UM_SVG, nome: 'De 1 a 100', desc: 'Encaixe palavras numa lista que vai de 1 a 100', meta: 'Cooperativo · 2 a 10 pessoas', rolando: UM.jogo && UM.jogo.fase !== 'fim' },
-      { tela: 'qs-home', cor: 'var(--qs)', arte: QS_SVG, nome: 'Quem Sou Eu?', desc: 'Celular na testa, a roda dá as dicas', meta: `${fmtNum(totalPal)} palavras · 2 a 12 pessoas`, rolando: QS.jogo && QS.jogo.fase !== 'fim' }
+      { tela: 'qs-home', cor: 'var(--qs)', arte: QS_SVG, nome: 'Quem Sou Eu?', desc: 'Celular na testa, a roda dá as dicas', meta: `${fmtNum(totalPal)} palavras · 2 a 12 pessoas`, rolando: QS.jogo && QS.jogo.fase !== 'fim' },
+      { tela: 'pal-home', cor: 'var(--pal)', arte: PAL_SVG, nome: 'Palanque', desc: 'Candidatos malucos num debate absurdo', meta: `${PAL_CONT.personas.length} personagens · 3 a 8 pessoas`, rolando: PALQ.jogo && PALQ.jogo.fase !== 'fim' }
     ];
     const tile = (g, nota) => `
       <button class="jogo-tile${nota ? ' fora' : ''}" style="--tile-cor:${g.cor}" data-acao="ir" data-tela="${g.tela}">
@@ -1881,7 +1901,7 @@ button.dp-tok:active { transform: scale(0.95); }
         <span class="rede-arte">${REDE_SVG}</span>
         <span class="tile-txt">
           <span class="rede-nome">Cada um no seu celular</span>
-          <span class="tile-desc">Mentira Boa, Impostor, Efeito Manada, Deus do Humor e Chute o número, com um celular por pessoa</span>
+          <span class="tile-desc">Mentira Boa, Impostor, Efeito Manada, Deus do Humor, Chute o número e Palanque, com um celular por pessoa</span>
           ${NET.papel ? `<span class="pill">Sala ${esc(NET.codigo)} aberta</span>` : ''}
         </span>
       </button>`;
@@ -6201,6 +6221,341 @@ button.dp-tok:active { transform: scale(0.95); }
     'qs-sair': () => { QS.jogo = null; qsSalvar(); qsTelaCheia(false); ir('qs-home'); }
   };
 
+  // =================== Palanque ===================
+  const PAL_SVG = `<svg class="arte-svg" viewBox="0 0 120 84" aria-hidden="true">
+    <rect class="a1" x="28" y="46" width="64" height="36" rx="5"/>
+    <rect class="a2" opacity=".35" x="36" y="54" width="48" height="7" rx="3"/>
+    <rect class="a1" x="57" y="22" width="6" height="26" rx="3"/>
+    <rect class="a1" x="49" y="2" width="22" height="24" rx="11"/>
+    <circle class="a1" cx="16" cy="18" r="5"/><circle class="a1" cx="104" cy="18" r="5"/>
+    <circle class="a1" cx="10" cy="36" r="4"/><circle class="a1" cx="110" cy="36" r="4"/>
+  </svg>`;
+  const PAL_CONT = (function () {
+    const sec = {};
+    let atual = null;
+    PALANQUE.split('\n').forEach((l) => {
+      l = l.trim();
+      if (!l) return;
+      const m = l.match(/^#\s*(.+)/);
+      if (m) { atual = norm(m[1]); sec[atual] = []; } else if (atual) sec[atual].push(l);
+    });
+    return { personas: sec.personalidades || [], perguntas: sec.perguntas || [], lacunas: sec.lacunas || [] };
+  })();
+  const PAL_TEMPOS = [30, 45, 60, 0];
+  const PALQ = { cfg: null, jogo: null, usadas: new Set(LS.get('pal.usadas', [])), timer: 0 };
+  (function () {
+    const c = Object.assign({ voltas: 1, tempo: 45, trocar: false }, LS.get('pal.cfg', {}));
+    if (![1, 2].includes(c.voltas)) c.voltas = 1;
+    if (!PAL_TEMPOS.includes(c.tempo)) c.tempo = 45;
+    c.trocar = !!c.trocar;
+    PALQ.cfg = c;
+    const j = LS.get('pal.jogo', null);
+    PALQ.jogo = j && Array.isArray(j.jogadores) && j.q ? j : null;
+    if (PALQ.jogo && PALQ.jogo.fala && PALQ.jogo.fala.fim) PALQ.jogo.fala.fim = null;
+  })();
+  const palSalvar = () => { if (PALQ.jogo) LS.set('pal.jogo', PALQ.jogo); else LS.del('pal.jogo'); };
+  // A pergunta com as cartas escolhidas no lugar de cada ____
+  // Junta preposição e artigo: "de a feijoada" vira "da feijoada", "a o museu" vira "ao museu"
+  const PAL_CONTR = { de: { o: 'do', a: 'da', os: 'dos', as: 'das' }, em: { o: 'no', a: 'na', os: 'nos', as: 'nas' }, por: { o: 'pelo', a: 'pela', os: 'pelos', as: 'pelas' }, a: { o: 'ao', a: 'à', os: 'aos', as: 'às' } };
+  function palFrase(q, cartas) {
+    const partes = q.split('____');
+    let h = '';
+    partes.forEach((p, i) => {
+      if (i >= partes.length - 1) { h += esc(p); return; }
+      let antes = p, carta = cartas[i] || '...';
+      const m = antes.match(/(^|\s)(de|em|por|a)\s$/i), n = carta.match(/^(o|a|os|as)\s/i);
+      if (m && n) {
+        const prep = m[2].toLowerCase(), art = n[1].toLowerCase();
+        antes = antes.slice(0, antes.length - m[2].length - 1);
+        carta = PAL_CONTR[prep][art] + carta.slice(n[1].length);
+      }
+      h += esc(antes) + `<b class="lacuna-cheia">${esc(carta)}</b>`;
+    });
+    return h;
+  }
+  // Sorteia a pergunta e 3 opções de carta para cada lacuna (j.dp e j.dl guardam os baralhos)
+  function palSortearPergunta(j) {
+    j.dp = j.dp || {}; j.dl = j.dl || {};
+    j.q = sortearSemRepetir(PAL_CONT.perguntas, PALQ.usadas, (x) => x, j.dp);
+    LS.set('pal.usadas', [...PALQ.usadas]);
+    const n = (j.q.match(/____/g) || []).length;
+    const vistas = new Set();
+    j.ops = Array.from({ length: n }, () => Array.from({ length: 3 }, () => sortearSemRepetir(PAL_CONT.lacunas, vistas, (x) => x, j.dl)));
+    j.esc = j.ops.map(() => 0);
+  }
+  const palCartas = (j) => j.ops.map((o, i) => o[j.esc[i]]);
+  function palPersonas(qtd, j) {
+    j.dper = j.dper || {};
+    const vistas = new Set();
+    return Array.from({ length: qtd }, () => sortearSemRepetir(PAL_CONT.personas, vistas, (x) => x, j.dper));
+  }
+  function palNovaRodada(j) {
+    const n = j.jogadores.length;
+    if (j.trocar && j.rodada > 1) palPersonas(n, j).forEach((p, i) => { j.jogadores[i].persona = p; });
+    palSortearPergunta(j);
+    j.ordem = Array.from({ length: n - 1 }, (_, k) => (j.med + 1 + k) % n);
+    Object.assign(j, { fase: 'montar', k: 0, fala: { fim: null, acabou: false }, votos: j.jogadores.map(() => 0), ganhos: null });
+  }
+  function palNovo() {
+    const { nomes } = validarNomes(3);
+    const n = nomes.length;
+    const c = PALQ.cfg;
+    const j = { voltas: c.voltas, tempo: c.tempo, trocar: c.trocar, total: c.voltas * n, rodada: 1, med: Math.floor(Math.random() * n) };
+    j.jogadores = palPersonas(n, j).map((persona, i) => ({ nome: nomes[i], pontos: 0, persona, trocou: false }));
+    PALQ.jogo = j;
+    palNovaRodada(j);
+    j.fase = 'apresentar';
+    palSalvar();
+    ir('pal-jogo');
+  }
+  function palPersonaHtml(texto, nome) {
+    return `<div class="pal-persona">${nome ? `<span class="pp-tag">${esc(nome)} é</span>` : ''}<p>${esc(texto)}</p></div>`;
+  }
+  function palParar() { clearInterval(PALQ.timer); }
+  function palTick() {
+    palParar();
+    PALQ.timer = setInterval(() => {
+      const j = PALQ.jogo;
+      if (!j || j.fase !== 'debate' || !j.fala.fim) { palParar(); return; }
+      const r = j.fala.fim - Date.now();
+      const el = $('#pal-relogio');
+      if (el) { el.textContent = relogioTxt(r); el.classList.toggle('urgente', r <= 10000); }
+      if (r <= 0) {
+        palParar();
+        j.fala.fim = null; j.fala.acabou = true;
+        SOM.fim(); vibrar([200, 80, 200]);
+        palSalvar();
+        if (S.tela === 'pal-jogo') RENDER['pal-jogo']();
+      }
+    }, 250);
+  }
+
+  RENDER['pal-home'] = function () {
+    const j = PALQ.jogo, rolando = j && j.fase !== 'fim';
+    $('#t-pal-home').innerHTML = homeHtml({
+      id: 'pal', arte: PAL_SVG, titulo: '<span>Palanque</span>',
+      lema: 'Debate absurdo de candidatos malucos. Não precisa fazer sentido: precisa convencer a mesa e levar os votos.',
+      stats: `<b>${PAL_CONT.personas.length}</b> personagens · <b>${PAL_CONT.perguntas.length}</b> perguntas · 3 a 8 pessoas`,
+      passos: [
+        'Cada pessoa recebe um <b>personagem</b> maluco para interpretar o jogo inteiro.',
+        'A cada rodada, um <b>mediador</b> monta uma pergunta absurda escolhendo as cartas que completam as lacunas.',
+        'Os outros são candidatos: um por vez, respondem no personagem, provocam os rivais e inventam justificativas.',
+        'No fim da rodada, todo mundo vota em quem mais convenceu (ninguém vota em si). Cada voto vale 1 ponto, e quem tiver mais votos no fim é eleito.'
+      ],
+      rolando, sub: rolando ? (j.fase === 'apresentar' ? 'Apresentação dos candidatos' : `Rodada ${j.rodada} de ${j.total}`) : '', extra: true
+    });
+  };
+  RENDER['pal-config'] = function () {
+    const c = PALQ.cfg;
+    $('#t-pal-config').innerHTML = `<div class="conteudo">
+      <header class="barra">
+        <button class="btn-icone" data-acao="ir" data-tela="pal-home" aria-label="Voltar">‹</button>
+        <h2>Novo jogo</h2>
+      </header>
+      ${jogadoresHtml()}
+      <div class="grupo">
+        <h3 class="rotulo">Tempo de fala de cada candidato</h3>
+        <div class="segmentos">${PAL_TEMPOS.map((t) => `<button class="seg" data-acao="pal-tempo" data-v="${t}" aria-pressed="${c.tempo === t}">${t ? t + 's' : 'Livre'}</button>`).join('')}</div>
+      </div>
+      <div class="grupo">
+        <h3 class="rotulo">Cada pessoa é mediador</h3>
+        <div class="segmentos">${[1, 2].map((n) => `<button class="seg" data-acao="pal-voltas" data-v="${n}" aria-pressed="${c.voltas === n}">${n === 1 ? '1 vez' : '2 vezes'}</button>`).join('')}</div>
+      </div>
+      <div class="grupo">
+        <h3 class="rotulo">Opções</h3>
+        ${opcaoGen('pal-trocar', c.trocar, 'Personagem novo a cada rodada', 'Desligado, cada um fica com o mesmo personagem o jogo todo')}
+      </div>
+      <div class="rodape-fixo">
+        <button class="btn btn-prim btn-grande" id="pal-comecar" data-acao="pal-comecar">Começar<span class="sub" id="pal-sub"></span></button>
+        <p class="aviso" id="pal-aviso" role="status"></p>
+      </div>
+    </div>`;
+    palRodape();
+  };
+  function palRodape() {
+    const btn = $('#pal-comecar');
+    if (!btn) return;
+    const { nomes, aviso: a1 } = validarNomes(3);
+    const aviso = a1 || (nomes.length > 8 ? 'O Palanque é para até 8 pessoas.' : '');
+    btn.disabled = !!aviso;
+    $('#pal-sub').textContent = `${nomes.length} pessoas · ${nomes.length * PALQ.cfg.voltas} rodadas`;
+    $('#pal-aviso').textContent = aviso;
+    const q = $('#' + S.tela + '-qtd-jog'); if (q) q.textContent = `${nomes.length} de ${DD_MAX_JOG}`;
+  }
+  RODAPE['pal-config'] = palRodape;
+
+  RENDER['pal-jogo'] = function () {
+    const j = PALQ.jogo;
+    if (!j) { ir('pal-home'); return; }
+    const tela = $('#t-pal-jogo');
+    const med = j.jogadores[j.med];
+    const topo = topoJogo('pal-home', j.fase === 'apresentar' ? 'Palanque · candidatos' : `Palanque · rodada <b>${j.rodada}</b> de ${j.total}`);
+    const carta = () => `<article class="mb-carta"><p>${palFrase(j.q, palCartas(j))}</p></article>`;
+    const ranking = (ganho) => {
+      const ord = j.jogadores.map((p, i) => ({ p, i })).sort((a, b) => b.p.pontos - a.p.pontos);
+      return `<ol class="ranking">${ord.map(({ p, i }) => `<li><span>${esc(p.nome)}${ganho && ganho[i] ? `<small>+${ganho[i]}</small>` : ''}</span><b>${p.pontos}</b></li>`).join('')}</ol>`;
+    };
+    let h = '';
+    if (j.fase === 'apresentar') {
+      h = `${topo}
+        <div class="grupo" style="gap:6px">
+          <p class="eyebrow">Conheça os candidatos</p>
+          <p class="instr">Cada um interpreta esse personagem nos debates. Não curtiu? Dá para trocar uma vez.</p>
+        </div>
+        <div class="pal-lista">${j.jogadores.map((p, i) => `<div class="pal-cand">
+          ${palPersonaHtml(p.persona, p.nome)}
+          ${p.trocou ? '' : `<button class="link" data-acao="pal-trocar-persona" data-i="${i}">Trocar personagem</button>`}
+        </div>`).join('')}</div>
+        <button class="btn btn-prim btn-grande" data-acao="pal-iniciar">Abrir a campanha<span class="sub">primeiro mediador: ${esc(med.nome)}</span></button>`;
+    } else if (j.fase === 'montar') {
+      h = `${topo}
+        <div class="grupo" style="gap:4px">
+          <p class="eyebrow">Mediador da rodada</p>
+          <h2 class="vez-time" style="color:var(--acento)">${esc(med.nome)}</h2>
+          <p class="instr">Escolha uma carta para cada lacuna e leia a pergunta em voz alta.</p>
+        </div>
+        ${carta()}
+        ${j.ops.map((ops, b) => `<div class="grupo">
+          <h3 class="rotulo">${j.ops.length > 1 ? `Lacuna ${b + 1}` : 'Complete com'}</h3>
+          <div class="mb-opcoes">${ops.map((o, k) => `<button class="voto mb-op" data-acao="pal-op" data-b="${b}" data-k="${k}" aria-pressed="${j.esc[b] === k}"><span class="vn">${esc(o)}</span></button>`).join('')}</div>
+        </div>`).join('')}
+        <div class="linha-btns">
+          <button class="btn" data-acao="pal-outra">Outra pergunta</button>
+          <button class="btn btn-prim" data-acao="pal-debate">Abrir o debate</button>
+        </div>`;
+    } else if (j.fase === 'debate') {
+      const quem = j.ordem[j.k];
+      const p = j.jogadores[quem];
+      const ultimo = j.k >= j.ordem.length - 1;
+      const rodando = !!j.fala.fim;
+      let ctrl;
+      if (!j.tempo) ctrl = '';
+      else if (rodando) ctrl = `<div class="relogio-grande" id="pal-relogio">${relogioTxt(j.fala.fim - Date.now())}</div>`;
+      else if (j.fala.acabou) ctrl = '<p class="aviso" style="text-align:center">Tempo esgotado!</p>';
+      else ctrl = `<button class="btn btn-grande" data-acao="pal-falar">Começar a fala<span class="sub">${j.tempo} segundos</span></button>`;
+      h = `${topo}
+        <article class="mb-carta mini"><p>${palFrase(j.q, palCartas(j))}</p></article>
+        <div class="grupo" style="gap:6px">
+          <p class="eyebrow">Com a palavra · candidato ${j.k + 1} de ${j.ordem.length}</p>
+          <h2 class="vez-time" style="color:var(--acento)">${esc(p.nome)}</h2>
+          ${palPersonaHtml(p.persona)}
+        </div>
+        ${ctrl}
+        <button class="btn btn-prim btn-grande" style="margin-top:auto" data-acao="pal-proximo">${ultimo ? 'Ir para a votação' : `Próximo candidato<span class="sub">${esc(j.jogadores[j.ordem[j.k + 1]].nome)}</span>`}</button>`;
+    } else if (j.fase === 'votar') {
+      const total = j.votos.reduce((a, b) => a + b, 0);
+      const n = j.jogadores.length;
+      h = `${topo}
+        <article class="mb-carta mini"><p>${palFrase(j.q, palCartas(j))}</p></article>
+        <div class="grupo" style="gap:4px">
+          <p class="eyebrow">Votação</p>
+          <p class="instr">No 3, todo mundo aponta para quem mais convenceu. O mediador também vota, e ninguém vota em si mesmo. Depois, marque os votos.</p>
+        </div>
+        <button class="btn" data-acao="pal-contar">Contar 3, 2, 1</button>
+        <div class="grupo">${j.ordem.map((i) => `<div class="opcao"><span>${esc(j.jogadores[i].nome)}<small>${esc(j.jogadores[i].persona)}</small></span>${stepperHtml('pal-voto" data-i="' + i, j.votos[i], 0, n - 1, 1, j.votos[i] === 1 ? 'voto' : 'votos')}</div>`).join('')}</div>
+        <div class="rodape-fixo">
+          <button class="btn btn-prim btn-grande" data-acao="pal-apurar" ${total > n ? 'disabled' : ''}>${total > n ? `Votos demais: ${total} de ${n}` : `Confirmar ${total} de ${n} votos`}</button>
+        </div>`;
+    } else if (j.fase === 'resultado') {
+      const max = Math.max(...j.votos);
+      const venc = max ? j.ordem.filter((i) => j.votos[i] === max) : [];
+      h = `${topo}
+        <div class="grupo" style="gap:6px">
+          <p class="eyebrow">${venc.length ? 'Quem levou a rodada' : 'Ninguém convenceu'}</p>
+          <h2 class="resultado-titulo">${venc.length ? `${esc(juntarNomes(venc.map((i) => j.jogadores[i].nome)))} com ${max} ${max === 1 ? 'voto' : 'votos'}` : 'Zero votos'}</h2>
+        </div>
+        ${carta()}
+        <div class="grupo"><h3 class="rotulo">Placar</h3>${ranking(j.votos)}</div>
+        <button class="btn btn-prim btn-grande" data-acao="pal-proxima">${j.rodada >= j.total ? 'Ver quem foi eleito' : `Próxima rodada<span class="sub">mediador: ${esc(j.jogadores[(j.med + 1) % j.jogadores.length].nome)}</span>`}</button>
+        <button class="link" style="align-self:center" data-acao="pal-corrigir">Corrigir os votos</button>`;
+    } else if (j.fase === 'fim') {
+      const ord = j.jogadores.slice().sort((a, b) => b.pontos - a.pontos);
+      const max = ord[0].pontos;
+      const venc = ord.filter((p) => p.pontos === max);
+      h = `
+        <div class="grupo" style="gap:8px">
+          <p class="eyebrow">Fim da eleição · ${j.total} rodadas</p>
+          <h2 class="vitima">${esc(juntarNomes(venc.map((p) => p.nome)))}</h2>
+          <p class="lema">${venc.length > 1 ? 'empataram e vão governar juntos' : 'foi eleito'}, com ${max} ${max === 1 ? 'voto' : 'votos'}.</p>
+        </div>
+        ${palPersonaHtml(venc[0].persona, venc.length > 1 ? 'Um dos eleitos' : 'O eleito')}
+        <ol class="ranking">${ord.map((p) => `<li class="${p.pontos === max ? 'destaque' : ''}"><span>${esc(p.nome)}</span><b>${p.pontos}</b></li>`).join('')}</ol>
+        <button class="btn btn-prim btn-grande" data-acao="pal-revanche">Nova eleição<span class="sub">mesmas pessoas, personagens novos</span></button>
+        <button class="btn btn-fantasma" data-acao="pal-sair">Início</button>`;
+    }
+    tela.innerHTML = h;
+    if (j.fase === 'debate' && j.fala.fim) palTick();
+  };
+  function palRender() { const sc = $('#t-pal-jogo').scrollTop; RENDER['pal-jogo'](); $('#t-pal-jogo').scrollTop = sc; }
+  const ACOES_PAL = {
+    'pal-continuar': () => { if (PALQ.jogo) ir('pal-jogo'); },
+    'pal-tempo': (b) => { PALQ.cfg.tempo = +b.dataset.v; LS.set('pal.cfg', PALQ.cfg); RENDER['pal-config'](); },
+    'pal-voltas': (b) => { PALQ.cfg.voltas = +b.dataset.v; LS.set('pal.cfg', PALQ.cfg); RENDER['pal-config'](); },
+    'pal-trocar': () => { PALQ.cfg.trocar = !PALQ.cfg.trocar; LS.set('pal.cfg', PALQ.cfg); RENDER['pal-config'](); },
+    'pal-comecar': () => { audio(); palNovo(); },
+    'pal-trocar-persona': (b) => {
+      const j = PALQ.jogo, p = j.jogadores[+b.dataset.i];
+      if (!p || p.trocou) return;
+      const usadas = j.jogadores.map((x) => x.persona);
+      const livres = PAL_CONT.personas.filter((x) => !usadas.includes(x));
+      if (!livres.length) return;
+      p.persona = livres[Math.floor(Math.random() * livres.length)];
+      p.trocou = true;
+      SOM.tique();
+      palSalvar(); palRender();
+    },
+    'pal-iniciar': () => { const j = PALQ.jogo; j.fase = 'montar'; SOM.ja(); palSalvar(); RENDER['pal-jogo'](); $('#t-pal-jogo').scrollTop = 0; },
+    'pal-op': (b) => { const j = PALQ.jogo; j.esc[+b.dataset.b] = +b.dataset.k; palSalvar(); palRender(); },
+    'pal-outra': () => { palSortearPergunta(PALQ.jogo); palSalvar(); RENDER['pal-jogo'](); },
+    'pal-debate': () => { const j = PALQ.jogo; j.fase = 'debate'; j.k = 0; j.fala = { fim: null, acabou: false }; SOM.ja(); palSalvar(); RENDER['pal-jogo'](); $('#t-pal-jogo').scrollTop = 0; },
+    'pal-falar': () => { const j = PALQ.jogo; if (!j.tempo || j.fala.fim) return; j.fala.fim = Date.now() + j.tempo * 1000; pedirWake(); vibrar(30); palSalvar(); RENDER['pal-jogo'](); },
+    'pal-proximo': () => {
+      const j = PALQ.jogo;
+      palParar();
+      j.fala = { fim: null, acabou: false };
+      if (j.k >= j.ordem.length - 1) { j.fase = 'votar'; j.votos = j.jogadores.map(() => 0); }
+      else j.k++;
+      palSalvar(); RENDER['pal-jogo'](); $('#t-pal-jogo').scrollTop = 0;
+    },
+    'pal-contar': () => contagemRegressiva(() => {}),
+    'pal-voto': (b) => {
+      const j = PALQ.jogo, i = +b.dataset.i, n = j.jogadores.length;
+      j.votos[i] = Math.max(0, Math.min(n - 1, j.votos[i] + (+b.dataset.d)));
+      palSalvar(); palRender();
+    },
+    'pal-apurar': () => {
+      const j = PALQ.jogo;
+      j.ganhos = j.votos.slice();
+      j.jogadores.forEach((p, i) => { p.pontos += j.votos[i]; });
+      j.fase = 'resultado';
+      SOM.vitoria(); vibrar(60);
+      palSalvar(); RENDER['pal-jogo'](); $('#t-pal-jogo').scrollTop = 0;
+    },
+    'pal-corrigir': () => {
+      const j = PALQ.jogo;
+      if (j.ganhos) j.jogadores.forEach((p, i) => { p.pontos -= j.ganhos[i]; });
+      j.ganhos = null; j.fase = 'votar';
+      palSalvar(); RENDER['pal-jogo']();
+    },
+    'pal-proxima': () => {
+      const j = PALQ.jogo;
+      if (j.rodada >= j.total) { j.fase = 'fim'; palSalvar(); RENDER['pal-jogo'](); $('#t-pal-jogo').scrollTop = 0; SOM.vitoria(); confete(); return; }
+      j.rodada++;
+      j.med = (j.med + 1) % j.jogadores.length;
+      palNovaRodada(j); palSalvar(); RENDER['pal-jogo'](); $('#t-pal-jogo').scrollTop = 0;
+    },
+    'pal-revanche': () => {
+      const j = PALQ.jogo;
+      const novas = palPersonas(j.jogadores.length, j);
+      j.jogadores.forEach((p, i) => { p.pontos = 0; p.persona = novas[i]; p.trocou = false; });
+      j.rodada = 1;
+      palNovaRodada(j);
+      j.fase = 'apresentar';
+      palSalvar(); RENDER['pal-jogo'](); $('#t-pal-jogo').scrollTop = 0;
+    },
+    'pal-sair': () => { palParar(); PALQ.jogo = null; palSalvar(); ir('pal-home'); }
+  };
+
   // =================== Rede: cada um no seu celular ===================
   // O celular que cria a sala guarda o jogo e manda para cada pessoa só o que ela pode ver.
   // A conexão usa WebRTC via PeerJS: a internet só é usada para os aparelhos se encontrarem.
@@ -6225,7 +6580,7 @@ button.dp-tok:active { transform: scale(0.95); }
   const netNome = (id) => { const p = NET.host && NET.host.jogadores.find((x) => x.id === id); return p ? p.nome : '?'; };
   const netOnline = (id) => { const p = NET.host && NET.host.jogadores.find((x) => x.id === id); return !!(p && p.online); };
   const netCfgPadrao = () => ({
-    mb: { rodadas: 5 }, imp: { impostores: 1, tempo: 180, dica: true }, em: { meta: 8 }, dh: { voltas: 1 }, pto: { rodadas: 10, regra: 'perto' }
+    mb: { rodadas: 5 }, imp: { impostores: 1, tempo: 180, dica: true }, em: { meta: 8 }, dh: { voltas: 1 }, pto: { rodadas: 10, regra: 'perto' }, pal: { voltas: 1, tempo: 45 }
   });
   function netSalvarHost() {
     if (NET.papel === 'host' && NET.host) LS.set('net.host', { codigo: NET.codigo, host: NET.host, em: Date.now() });
@@ -6329,6 +6684,7 @@ button.dp-tok:active { transform: scale(0.95); }
       if (conn.open) { try { conn.send({ t: 'estado', v: netVisao(cid) }); } catch (e) { /* ok */ } }
     }
     NET.view = netVisao(NET.meuId);
+    if (NET.view && NET.view.restante != null) NET.prazo = Date.now() + NET.view.restante;
     if (S.tela === 'net') netRender();
   }
   function netHostAcao(pid, m) {
@@ -6346,6 +6702,8 @@ button.dp-tok:active { transform: scale(0.95); }
       if (m.k === 'dh-voltas' && DH_VOLTAS.includes(+m.v)) c.dh.voltas = +m.v;
       if (m.k === 'pto-rodadas' && PTO_NET_RODADAS.includes(+m.v)) c.pto.rodadas = +m.v;
       if (m.k === 'pto-regra' && ['perto', 'passou'].includes(m.v)) c.pto.regra = m.v;
+      if (m.k === 'pal-voltas' && [1, 2].includes(+m.v)) c.pal.voltas = +m.v;
+      if (m.k === 'pal-tempo' && PAL_TEMPOS.includes(+m.v)) c.pal.tempo = +m.v;
     } else if (souHost && m.a === 'comecar' && !H.jogo) netComecar();
     else if (souHost && m.a === 'sala') H.jogo = null;
     else if (souHost && m.a === 'remover' && !H.jogo) {
@@ -6379,6 +6737,10 @@ button.dp-tok:active { transform: scale(0.95); }
       const ids = H.jogadores.filter((p) => p.online).map((p) => p.id);
       H.jogo = { tipo: 'dh', juizes: embaralhar(ids.slice()), proxJuiz: 0, total: H.cfg.dh.voltas * ids.length, rodada: 1, deck: null, pos: 0 };
       dhNetRodada(H.jogo);
+    } else if (H.escolha === 'pal') {
+      const ids = H.jogadores.filter((p) => p.online).map((p) => p.id);
+      H.jogo = { tipo: 'pal', voltas: H.cfg.pal.voltas, tempo: H.cfg.pal.tempo, trocar: false, total: H.cfg.pal.voltas * ids.length, rodada: 1, mediadores: embaralhar(ids.slice()), proxMed: 0, persona: {}, trocou: {} };
+      palNetRodada(H.jogo);
     } else if (H.escolha === 'pto') {
       H.jogo = { tipo: 'pto', rodadas: H.cfg.pto.rodadas, regra: H.cfg.pto.regra, rodada: 1, deck: null, pos: 0 };
       ptoNetRodada(H.jogo);
@@ -6914,8 +7276,111 @@ button.dp-tok:active { transform: scale(0.95); }
     });
   }
 
-  const NET_ACOES = { mb: mbNetAcao, imp: impNetAcao, em: emNetAcao, dh: dhNetAcao, pto: ptoNetAcao };
-  const NET_VISOES = { mb: mbNetVisao, imp: impNetVisao, em: emNetVisao, dh: dhNetVisao, pto: ptoNetVisao };
+  // ----- Palanque em rede -----
+  function palNetRodada(J) {
+    const H = NET.host;
+    J.ids = H.jogadores.filter((p) => p.online).map((p) => p.id);
+    J.ids.forEach((id) => { if (H.pontos[id] == null) H.pontos[id] = 0; });
+    // Personagem para quem ainda não tem (ou para todos, se a troca a cada rodada estiver ligada)
+    const precisa = J.trocar && J.rodada > 1 ? J.ids : J.ids.filter((id) => !J.persona[id]);
+    if (J.trocar && J.rodada > 1) J.ids.forEach((id) => { delete J.persona[id]; });
+    precisa.forEach((id) => {
+      const usadas = new Set(Object.values(J.persona));
+      const livres = PAL_CONT.personas.filter((x) => !usadas.has(x));
+      J.persona[id] = livres[Math.floor(Math.random() * livres.length)] || PAL_CONT.personas[0];
+    });
+    // Mediador: o próximo da ordem que está conectado
+    let k = J.proxMed || 0, tent = 0;
+    while (tent++ < J.mediadores.length && !netOnline(J.mediadores[k % J.mediadores.length])) k++;
+    J.med = J.mediadores[k % J.mediadores.length];
+    J.proxMed = k + 1;
+    palSortearPergunta(J);
+    const i0 = J.ids.indexOf(J.med);
+    J.ordem = J.ids.slice(i0 + 1).concat(J.ids.slice(0, i0 + 1)).filter((id) => id !== J.med);
+    Object.assign(J, { fase: 'montar', k: 0, fimFala: null, votos: {}, contagem: {}, ganhos: {} });
+  }
+  const palFaltamVotos = (J) => J.ids.filter((id) => netOnline(id) && !J.votos[id]);
+  const palControla = (J, pid) => pid === J.med || !netOnline(J.med);
+  function palNetApurar(J) {
+    const H = NET.host;
+    J.contagem = {};
+    Object.values(J.votos).forEach((alvo) => { J.contagem[alvo] = (J.contagem[alvo] || 0) + 1; });
+    J.ganhos = Object.assign({}, J.contagem);
+    Object.keys(J.ganhos).forEach((id) => { H.pontos[id] = (H.pontos[id] || 0) + J.ganhos[id]; });
+    J.fase = 'resultado';
+    SOM.vitoria();
+  }
+  function palNetAcao(pid, m, souHost) {
+    const J = NET.host.jogo;
+    const ctrl = palControla(J, pid);
+    if (m.a === 'pal-persona' && J.fase !== 'fim' && J.ids.includes(pid) && !J.trocou[pid]) {
+      const usadas = new Set(Object.values(J.persona));
+      const livres = PAL_CONT.personas.filter((x) => !usadas.has(x));
+      if (livres.length) { J.persona[pid] = livres[Math.floor(Math.random() * livres.length)]; J.trocou[pid] = true; }
+    } else if (ctrl && m.a === 'pal-op' && J.fase === 'montar') {
+      const b = +m.b, k = +m.k;
+      if (J.ops[b] && J.ops[b][k] != null) J.esc[b] = k;
+    } else if (ctrl && m.a === 'pal-outra' && J.fase === 'montar') {
+      palSortearPergunta(J);
+    } else if (ctrl && m.a === 'pal-debate' && J.fase === 'montar') {
+      Object.assign(J, { fase: 'debate', k: 0, fimFala: null });
+      SOM.ja();
+    } else if (m.a === 'pal-falar' && J.fase === 'debate' && (ctrl || pid === J.ordem[J.k]) && J.tempo && !J.fimFala) {
+      J.fimFala = Date.now() + J.tempo * 1000;
+    } else if (m.a === 'pal-proximo' && J.fase === 'debate' && (ctrl || pid === J.ordem[J.k])) {
+      J.fimFala = null;
+      if (J.k >= J.ordem.length - 1) { J.fase = 'votar'; J.votos = {}; } else J.k++;
+    } else if (m.a === 'pal-voto' && J.fase === 'votar' && J.ids.includes(pid) && !J.votos[pid]) {
+      const alvo = String(m.alvo || '');
+      if (J.ordem.includes(alvo) && alvo !== pid) J.votos[pid] = alvo;
+      if (!palFaltamVotos(J).length) palNetApurar(J);
+    } else if (souHost && m.a === 'pal-seguir' && J.fase === 'votar' && Object.keys(J.votos).length) {
+      palNetApurar(J);
+    } else if (souHost && m.a === 'pal-proxima' && J.fase === 'resultado') {
+      if (J.rodada >= J.total) { J.fase = 'fim'; SOM.vitoria(); confete(); }
+      else { J.rodada++; palNetRodada(J); }
+    } else if (souHost && m.a === 'pal-revanche' && J.fase === 'fim') {
+      Object.keys(NET.host.pontos).forEach((id) => { NET.host.pontos[id] = 0; });
+      Object.assign(J, { rodada: 1, proxMed: 0, persona: {}, trocou: {} });
+      palNetRodada(J);
+    }
+  }
+  function palNetVisao(pid) {
+    const J = NET.host.jogo;
+    const v = {
+      jogo: 'pal', rodada: J.rodada, total: J.total, pergunta: J.q, q: J.q, cartas: palCartas(J),
+      med: netNome(J.med), souMed: pid === J.med, persona: J.persona[pid] || null, podeTrocar: !J.trocou[pid] && J.fase === 'montar'
+    };
+    if (J.fase === 'fim') {
+      const pl = netPlacar();
+      const max = pl.length ? pl[0].pontos : 0;
+      const eleitos = J.ids.filter((id) => (NET.host.pontos[id] || 0) === max);
+      return Object.assign(v, { tela: 'pal-fim', placar: pl, eleitos: eleitos.map(netNome), max, personaEleito: J.persona[eleitos[0]] || '' });
+    }
+    if (J.fase === 'resultado') {
+      const itens = J.ordem.map((id) => ({ nome: netNome(id), persona: J.persona[id], n: J.contagem[id] || 0 })).sort((a, b) => b.n - a.n);
+      return Object.assign(v, { tela: 'pal-resultado', itens, placar: netPlacar(J.ganhos), ultima: J.rodada >= J.total });
+    }
+    if (!J.ids.includes(pid)) return Object.assign(v, { tela: 'espera' });
+    if (J.fase === 'votar') {
+      return Object.assign(v, {
+        tela: 'pal-votar', candidatos: J.ordem.filter((id) => id !== pid).map((id) => ({ id, nome: netNome(id), persona: J.persona[id] })),
+        meuVoto: J.votos[pid] ? netNome(J.votos[pid]) : null, faltam: palFaltamVotos(J).map(netNome), algum: Object.keys(J.votos).length > 0
+      });
+    }
+    if (J.fase === 'debate') {
+      const cur = J.ordem[J.k];
+      return Object.assign(v, {
+        tela: 'pal-debate', fala: netNome(cur), personaFala: J.persona[cur], souEu: cur === pid, k: J.k, m: J.ordem.length,
+        ultimo: J.k >= J.ordem.length - 1, prox: J.ordem[J.k + 1] ? netNome(J.ordem[J.k + 1]) : '', tempo: J.tempo,
+        iniciou: !!J.fimFala, restante: J.fimFala ? Math.max(0, J.fimFala - Date.now()) : null, controla: palControla(J, pid) || cur === pid
+      });
+    }
+    return Object.assign(v, { tela: 'pal-montar', ops: J.ops, esc: J.esc, controla: palControla(J, pid) });
+  }
+
+  const NET_ACOES = { mb: mbNetAcao, imp: impNetAcao, em: emNetAcao, dh: dhNetAcao, pto: ptoNetAcao, pal: palNetAcao };
+  const NET_VISOES = { mb: mbNetVisao, imp: impNetVisao, em: emNetVisao, dh: dhNetVisao, pto: ptoNetVisao, pal: palNetVisao };
 
   // ----- Telas -----
   let netSel = [];
@@ -6947,7 +7412,8 @@ button.dp-tok:active { transform: scale(0.95); }
     { id: 'imp', nome: 'Impostor', svg: () => IMP_SVG, desc: 'Cada um vê a sua carta no celular, e o voto é secreto.' },
     { id: 'em', nome: 'Efeito Manada', svg: () => EM_SVG, desc: 'Todo mundo responde ao mesmo tempo. Ganha quem pensar igual à maioria.' },
     { id: 'dh', nome: 'Deus do Humor', svg: () => DH_SVG, desc: 'Cada um escreve a resposta mais engraçada e o juiz da rodada escolhe.' },
-    { id: 'pto', nome: 'Chute o número', svg: () => PTO_SVG, desc: 'Uma pergunta com resposta em número. Todo mundo chuta e quem chegar mais perto ganha.' }
+    { id: 'pto', nome: 'Chute o número', svg: () => PTO_SVG, desc: 'Uma pergunta com resposta em número. Todo mundo chuta e quem chegar mais perto ganha.' },
+    { id: 'pal', nome: 'Palanque', svg: () => PAL_SVG, desc: 'Cada um vê o seu personagem, o mediador monta a pergunta e o voto é secreto.' }
   ];
   const netJogoNome = (id) => { const g = NET_JOGOS.find((x) => x.id === id); return g ? g.nome : ''; };
   function netRender() {
@@ -7000,11 +7466,11 @@ button.dp-tok:active { transform: scale(0.95); }
       const el = document.getElementById(guarda.id);
       if (el && !el.disabled) { el.value = guarda.valor; el.focus(); try { el.setSelectionRange(guarda.ini, guarda.fim); } catch (e) { /* ok */ } }
     }
-    if (v && v.tela === 'imp-conversa' && v.restante != null) {
+    if (v && v.restante != null && $('#net-relogio')) {
       const tick = () => {
         const el = $('#net-relogio');
         if (!el) { clearInterval(NET.relogio); return; }
-        const r = NET.papel === 'host' && NET.host && NET.host.jogo && NET.host.jogo.fimDisc ? NET.host.jogo.fimDisc - Date.now() : NET.prazo - Date.now();
+        const r = NET.prazo - Date.now();
         el.textContent = relogioTxt(r);
         el.classList.toggle('urgente', r <= 10000);
         if (r <= 0) { clearInterval(NET.relogio); const a = $('#net-acabou'); if (a) a.hidden = false; }
@@ -7042,7 +7508,7 @@ button.dp-tok:active { transform: scale(0.95); }
       <div class="grupo" style="gap:10px">
         <span class="marca-jogo">${REDE_SVG}</span>
         <h2 class="vez-time" style="font-size:clamp(2rem,10vw,2.8rem)">Cada um no seu celular</h2>
-        <p class="instr">Uma pessoa cria a sala e os outros entram com o código. Precisa de internet só para os celulares se encontrarem. Funciona com Mentira Boa, Impostor, Efeito Manada, Deus do Humor e Chute o número.</p>
+        <p class="instr">Uma pessoa cria a sala e os outros entram com o código. Precisa de internet só para os celulares se encontrarem. Funciona com Mentira Boa, Impostor, Efeito Manada, Deus do Humor, Chute o número e Palanque.</p>
       </div>
       <div class="grupo">
         <label class="rotulo" for="net-nome">Seu nome</label>
@@ -7075,7 +7541,9 @@ button.dp-tok:active { transform: scale(0.95); }
         em: () => `<div class="grupo"><h3 class="rotulo">Vence quem fizer</h3>${segs('em-meta', EM_METAS.map((n) => [n, n + ' pontos']), v.cfg.em.meta)}</div>`,
         dh: () => `<div class="grupo"><h3 class="rotulo">Cada pessoa é juiz</h3>${segs('dh-voltas', DH_VOLTAS.map((n) => [n, n === 1 ? '1 vez' : n + ' vezes']), v.cfg.dh.voltas)}</div>`,
         pto: () => `<div class="grupo"><h3 class="rotulo">Perguntas</h3>${segs('pto-rodadas', PTO_NET_RODADAS.map((n) => [n, n]), v.cfg.pto.rodadas)}</div>
-          <div class="grupo"><h3 class="rotulo">Quem ganha</h3>${segs('pto-regra', [['perto', 'Mais perto'], ['passou', 'Sem passar']], v.cfg.pto.regra)}</div>`
+          <div class="grupo"><h3 class="rotulo">Quem ganha</h3>${segs('pto-regra', [['perto', 'Mais perto'], ['passou', 'Sem passar']], v.cfg.pto.regra)}</div>`,
+        pal: () => `<div class="grupo"><h3 class="rotulo">Tempo de fala</h3>${segs('pal-tempo', PAL_TEMPOS.map((t) => [t, t ? t + 's' : 'Livre']), v.cfg.pal.tempo)}</div>
+          <div class="grupo"><h3 class="rotulo">Cada pessoa é mediador</h3>${segs('pal-voltas', [[1, '1 vez'], [2, '2 vezes']], v.cfg.pal.voltas)}</div>`
       };
       return `
         <div class="net-codigo-box">
@@ -7390,6 +7858,76 @@ button.dp-tok:active { transform: scale(0.95); }
         ${souHost ? `<button class="btn btn-prim btn-grande" data-acao="net-host" data-a="pto-revanche">Jogar de novo</button>
           <button class="btn btn-fantasma" data-acao="net-host" data-a="sala">Voltar para a sala</button>` : `<div class="net-espera"><span class="net-pulso"></span><span>Esperando ${esc(host.nome)} escolher o próximo jogo.</span></div>`}`;
     }
+    // Palanque
+    const palCarta = (mini) => `<article class="mb-carta${mini ? ' mini' : ''}"><p>${palFrase(v.q, v.cartas)}</p></article>`;
+    const palMeu = () => v.persona ? `<div class="grupo" style="gap:6px"><h3 class="rotulo">Seu personagem</h3>${palPersonaHtml(v.persona)}
+      ${v.podeTrocar ? '<button class="link" style="align-self:flex-start" data-acao="net-host" data-a="pal-persona">Trocar meu personagem (só uma vez)</button>' : ''}</div>` : '';
+    if (v.tela === 'pal-montar') {
+      const topo = cab(`Rodada ${v.rodada} de ${v.total} · ${v.souMed ? 'você é o mediador' : `mediador: ${esc(v.med)}`}`);
+      if (v.controla) {
+        return `${topo}${palCarta()}
+          ${v.ops.map((ops, b) => `<div class="grupo">
+            <h3 class="rotulo">${v.ops.length > 1 ? `Lacuna ${b + 1}` : 'Complete com'}</h3>
+            <div class="mb-opcoes">${ops.map((o, k) => `<button class="voto mb-op" data-acao="net-host" data-a="pal-op" data-b="${b}" data-k="${k}" aria-pressed="${v.esc[b] === k}"><span class="vn">${esc(o)}</span></button>`).join('')}</div>
+          </div>`).join('')}
+          <div class="linha-btns">
+            <button class="btn" data-acao="net-host" data-a="pal-outra">Outra pergunta</button>
+            <button class="btn btn-prim" data-acao="net-host" data-a="pal-debate">Abrir o debate</button>
+          </div>
+          ${palMeu()}${voltarSala}`;
+      }
+      return `${topo}${palCarta()}
+        <div class="net-espera"><span class="net-pulso"></span><span>${esc(v.med)} está montando a pergunta.</span></div>
+        ${palMeu()}`;
+    }
+    if (v.tela === 'pal-debate') {
+      let relogio = '';
+      if (v.restante != null) relogio = `<div class="relogio-grande" id="net-relogio">${relogioTxt(v.restante)}</div><p class="aviso" id="net-acabou" style="text-align:center" hidden>Tempo esgotado!</p>`;
+      else if (v.tempo && v.controla) relogio = `<button class="btn btn-grande" data-acao="net-host" data-a="pal-falar">Começar a fala<span class="sub">${v.tempo} segundos</span></button>`;
+      return `${cab(`Rodada ${v.rodada} de ${v.total} · candidato ${v.k + 1} de ${v.m}`)}
+        ${palCarta(true)}
+        <div class="grupo" style="gap:6px">
+          <p class="eyebrow">Com a palavra</p>
+          <h2 class="vez-time" style="color:var(--acento)">${v.souEu ? 'Sua vez!' : esc(v.fala)}</h2>
+          ${palPersonaHtml(v.personaFala, v.souEu ? 'Você' : v.fala)}
+        </div>
+        ${relogio}
+        ${v.controla ? `<button class="btn btn-prim btn-grande" style="margin-top:auto" data-acao="net-host" data-a="pal-proximo">${v.ultimo ? 'Ir para a votação' : `Próximo candidato<span class="sub">${esc(v.prox)}</span>`}</button>` : `<div class="net-espera"><span class="net-pulso"></span><span>${esc(v.fala)} está discursando.</span></div>`}
+        ${voltarSala}`;
+    }
+    if (v.tela === 'pal-votar') {
+      const topo = cab(`Rodada ${v.rodada} de ${v.total} · votação`);
+      if (v.meuVoto) {
+        return `${topo}${palCarta(true)}
+          <div class="solucao"><span class="pp-tag">Seu voto</span><p>${esc(v.meuVoto)}</p></div>
+          ${netFaltamHtml(v.faltam, souHost && v.algum, 'pal-seguir')}${voltarSala}`;
+      }
+      const sel = netSel.pal;
+      return `${topo}${palCarta(true)}
+        <p class="instr">Vote em quem mais convenceu. O voto é secreto.</p>
+        <div class="mb-opcoes">${v.candidatos.map((c) => `<button class="voto mb-op" data-acao="net-pal-sel" data-id="${esc(c.id)}" aria-pressed="${sel === c.id}"><span class="vn">${esc(c.nome)}</span><span class="vs">${esc(c.persona)}</span></button>`).join('')}</div>
+        <div class="rodape-fixo"><button class="btn btn-prim btn-grande" data-acao="net-pal-votar" ${sel ? '' : 'disabled'}>${sel ? 'Confirmar voto' : 'Toque no seu candidato'}</button></div>
+        ${netFaltamHtml(v.faltam, souHost && v.algum, 'pal-seguir')}`;
+    }
+    if (v.tela === 'pal-resultado') {
+      const max = v.itens.length ? v.itens[0].n : 0;
+      const venc = max ? v.itens.filter((it) => it.n === max).map((it) => it.nome) : [];
+      return `<div class="grupo" style="gap:6px">${cab(venc.length ? 'Quem levou a rodada' : 'Ninguém convenceu')}
+          <h2 class="resultado-titulo">${venc.length ? `${esc(juntarNomes(venc))} com ${max} ${max === 1 ? 'voto' : 'votos'}` : 'Zero votos'}</h2></div>
+        ${palCarta()}
+        <ol class="ranking">${v.itens.map((it) => `<li class="${max && it.n === max ? 'destaque' : ''}"><span>${esc(it.nome)}<small class="pal-sub">${esc(it.persona)}</small></span><b>${it.n}</b></li>`).join('')}</ol>
+        <div class="grupo"><h3 class="rotulo">Placar</h3>${netPlacarHtml(v.placar)}</div>
+        ${souHost ? `<button class="btn btn-prim btn-grande" data-acao="net-host" data-a="pal-proxima">${v.ultima ? 'Ver quem foi eleito' : 'Próxima rodada'}</button>${voltarSala}` : `<div class="net-espera"><span class="net-pulso"></span><span>${esc(host.nome)} passa para a próxima.</span></div>`}`;
+    }
+    if (v.tela === 'pal-fim') {
+      return `<div class="grupo" style="gap:8px"><p class="eyebrow">Fim da eleição</p>
+          <h2 class="vitima">${esc(juntarNomes(v.eleitos))}</h2>
+          <p class="lema">${v.eleitos.length > 1 ? 'empataram e vão governar juntos' : 'foi eleito'}, com ${v.max} ${v.max === 1 ? 'voto' : 'votos'}.</p></div>
+        ${v.personaEleito ? palPersonaHtml(v.personaEleito, v.eleitos.length > 1 ? 'Um dos eleitos' : 'O eleito') : ''}
+        ${netPlacarHtml(v.placar)}
+        ${souHost ? `<button class="btn btn-prim btn-grande" data-acao="net-host" data-a="pal-revanche">Nova eleição</button>
+          <button class="btn btn-fantasma" data-acao="net-host" data-a="sala">Voltar para a sala</button>` : `<div class="net-espera"><span class="net-pulso"></span><span>Esperando ${esc(host.nome)} escolher o próximo jogo.</span></div>`}`;
+    }
     return '';
   }
   const REDE_SVG = `<svg class="arte-svg" viewBox="0 0 120 84" aria-hidden="true">
@@ -7423,6 +7961,7 @@ button.dp-tok:active { transform: scale(0.95); }
       if (d.k != null) m.k = d.k;
       if (d.id != null) m.id = d.id;
       if (d.ok != null) m.ok = d.ok === '1';
+      if (d.b != null) m.b = d.b;
       if (d.a === 'imp-votar' || d.a === 'imp-proxima' || d.a === 'comecar') { netSel = []; }
       netAcao(m);
     },
@@ -7445,6 +7984,8 @@ button.dp-tok:active { transform: scale(0.95); }
     'net-dh-enviar': () => { const el = $('#net-campo'); if (!el) return; NET.rascunho = el.value; netAcao({ a: 'dh-resp', txt: el.value }); SOM.contagem(); },
     'net-dh-sel': (b) => { netSel.dh = +b.dataset.i; netRender(); },
     'net-dh-escolher': () => { if (netSel.dh == null) return; netAcao({ a: 'dh-escolher', i: netSel.dh }); vibrar(30); },
+    'net-pal-sel': (b) => { netSel.pal = b.dataset.id; netRender(); },
+    'net-pal-votar': () => { if (!netSel.pal) return; netAcao({ a: 'pal-voto', alvo: netSel.pal }); vibrar(30); },
     'net-pto-enviar': () => { const el = $('#net-campo'); if (!el || !el.value.trim()) return; NET.rascunho = el.value; netAcao({ a: 'pto-chute', v: el.value }); SOM.contagem(); vibrar(30); }
   };
   document.addEventListener('keydown', (e) => {
@@ -7596,7 +8137,7 @@ button.dp-tok:active { transform: scale(0.95); }
     'zerar-hist': () => { USADAS = new Set(); salvarUsadas(); RENDER.palavras(); }
   };
 
-  Object.assign(ACOES, ACOES_DD, ACOES_IMP, ACOES_TER, ACOES_DES, ACOES_PTO, ACOES_LEI, ACOES_PP, ACOES_CRI, ACOES_MB, ACOES_EM, ACOES_DH, ACOES_DP, ACOES_UM, ACOES_QS, ACOES_NET, {
+  Object.assign(ACOES, ACOES_DD, ACOES_IMP, ACOES_TER, ACOES_DES, ACOES_PTO, ACOES_LEI, ACOES_PP, ACOES_CRI, ACOES_MB, ACOES_EM, ACOES_DH, ACOES_DP, ACOES_UM, ACOES_QS, ACOES_PAL, ACOES_NET, {
     'boas-n': (b) => { S.pessoas = +b.dataset.v; LS.set('pessoas', S.pessoas); vibrar(20); ir('lib'); },
     'boas-todos': () => { S.pessoas = null; LS.del('pessoas'); ir('lib'); }
   });
@@ -7629,7 +8170,7 @@ button.dp-tok:active { transform: scale(0.95); }
       if (S.tela === 'pp-jogo') ppPausar();
       if (S.tela === 'qs-jogo') qsPausar();
       desSalvar(); impSalvar(); terSalvar(); ptoSalvar(); leiSalvar(); ppSalvar(); criSalvar(); mbSalvar(); LS.set('pp.usadas', [...PP.usadas]);
-      emSalvar(); dhSalvar(); dpSalvar(); umSalvar(); qsSalvar();
+      emSalvar(); dhSalvar(); dpSalvar(); umSalvar(); qsSalvar(); palSalvar();
     }
   });
   window.addEventListener('resize', () => { if (S.tela === 'jogo') encaixarTexto(); if (S.tela === 'dd-jogo') ddEncaixar(); if (S.tela === 'pto-jogo') ddEncaixar('#pto-q'); if (S.tela === 'em-jogo') ddEncaixar('#em-q'); if (S.tela === 'qs-jogo') qsEncaixar(); });

@@ -2,9 +2,9 @@
 
 **Jogar:** https://hugocostax300.github.io/resenha/
 
-Biblioteca de 15 jogos de grupo para celular e tablet (PWA, Android primeiro): Boca Fechada, Dedo-Duro, Impostor, Termômetro, Desenha Aí, Passou do Ponto, Leilão, Palavra Proibida, Crime, Mentira Boa, Efeito Manada, Deus do Humor, Descubra a Pergunta, De 1 a 100 e Quem Sou Eu?.
+Biblioteca de 16 jogos de grupo para celular e tablet (PWA, Android primeiro): Boca Fechada, Dedo-Duro, Impostor, Termômetro, Desenha Aí, Passou do Ponto, Leilão, Palavra Proibida, Crime, Mentira Boa, Efeito Manada, Deus do Humor, Descubra a Pergunta, De 1 a 100, Quem Sou Eu? e Palanque.
 
-Ao abrir, o app pergunta quantas pessoas vão jogar e recomenda os jogos para o grupo. Mentira Boa, Impostor, Efeito Manada, Deus do Humor e Chute o número também têm o modo "Cada um no seu celular", em que cada pessoa joga no próprio aparelho (PeerJS/WebRTC).
+Ao abrir, o app pergunta quantas pessoas vão jogar e recomenda os jogos para o grupo. Mentira Boa, Impostor, Efeito Manada, Deus do Humor, Chute o número e Palanque também têm o modo "Cada um no seu celular", em que cada pessoa joga no próprio aparelho (PeerJS/WebRTC).
 
 ## Estrutura
 
@@ -20,7 +20,7 @@ Ao abrir, o app pergunta quantas pessoas vão jogar e recomenda os jogos para o 
 node build.js
 ```
 
-Depois de mudar o app, troque a versão do cache em `pwa-static/sw.js` (por exemplo `resenha-v10` para `resenha-v11`) para os celulares que já instalaram baixarem a atualização.
+Depois de mudar o app, troque a versão do cache em `pwa-static/sw.js` (por exemplo `resenha-v11` para `resenha-v12`) para os celulares que já instalaram baixarem a atualização.
 
 ## Publicar
 

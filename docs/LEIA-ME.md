@@ -1,6 +1,6 @@
 # Resenha — jogos de grupo
 
-Quinze jogos num app só: **Boca Fechada** (mímica em times), **Dedo-Duro** (quem é mais provável de...), **Impostor** (todos sabem a palavra, menos um), **Termômetro** (dica numa escala), **Desenha Aí** (desenho na tela), **Passou do Ponto** (chute o número sem passar da resposta), **Leilão** (duplas disputam quem acerta com menos dicas, com o modo 5 palavras e 12 dicas), **Palavra Proibida** (dicas sem falar as palavras proibidas), **Crime** (mistérios resolvidos com perguntas de sim ou não), **Mentira Boa** (invente a mentira mais convincente), **Efeito Manada** (responda igual à maioria e fuja da vaca rosa), **Deus do Humor** (a resposta mais engraçada leva o ponto), **Descubra a Pergunta** (revele palavras e responda com o mínimo de pistas), **De 1 a 100** (encaixe palavras numa lista de 1 a 100) e **Quem Sou Eu?** (celular na testa). Ao abrir, o app pergunta quantas pessoas vão jogar e recomenda os jogos certos para esse grupo. Cinco jogos também funcionam com cada um no seu celular.
+Dezesseis jogos num app só: **Boca Fechada** (mímica em times), **Dedo-Duro** (quem é mais provável de...), **Impostor** (todos sabem a palavra, menos um), **Termômetro** (dica numa escala), **Desenha Aí** (desenho na tela), **Passou do Ponto** (chute o número sem passar da resposta), **Leilão** (duplas disputam quem acerta com menos dicas, com o modo 5 palavras e 12 dicas), **Palavra Proibida** (dicas sem falar as palavras proibidas), **Crime** (mistérios resolvidos com perguntas de sim ou não), **Mentira Boa** (invente a mentira mais convincente), **Efeito Manada** (responda igual à maioria e fuja da vaca rosa), **Deus do Humor** (a resposta mais engraçada leva o ponto), **Descubra a Pergunta** (revele palavras e responda com o mínimo de pistas), **De 1 a 100** (encaixe palavras numa lista de 1 a 100), **Quem Sou Eu?** (celular na testa) e **Palanque** (debate absurdo de candidatos malucos). Ao abrir, o app pergunta quantas pessoas vão jogar e recomenda os jogos certos para esse grupo. Seis jogos também funcionam com cada um no seu celular.
 
 Pasta pronta para virar app no Android. Depois da primeira abertura, o jogo roda sem internet.
 
@@ -25,7 +25,7 @@ O ícone aparece junto dos outros apps e abre em tela cheia, sem a barra do nave
 
 ## Cada um no seu celular (modo em rede)
 
-Mentira Boa, Impostor, Efeito Manada, Deus do Humor e Chute o número (o Passou do Ponto em rede) também podem ser jogados com um celular por pessoa:
+Mentira Boa, Impostor, Efeito Manada, Deus do Humor, Chute o número (o Passou do Ponto em rede) e Palanque também podem ser jogados com um celular por pessoa:
 
 1. Todo mundo abre o Resenha instalado (pelo link do GitHub Pages).
 2. Uma pessoa toca em **Cada um no seu celular** > **Criar sala**. Aparece um código de 4 letras e um QR code.
@@ -65,6 +65,7 @@ O celular vai na testa, deitado, com a tela virada para o grupo. Incline para ba
 - `manada-fonte.js` — perguntas do Efeito Manada, uma por linha (não é carregado pelo jogo)
 - `humor-fonte.js` — frases do Deus do Humor, uma por linha, com `____` onde entra a resposta (não é carregado pelo jogo)
 - `descubra-fonte.js` — perguntas do Descubra a Pergunta, no formato `pergunta|resposta` (não é carregado pelo jogo)
+- `palanque-fonte.js` — cartas do Palanque: personalidades, perguntas com `____` e lacunas (não é carregado pelo jogo)
 
 ## Editar palavras e perguntas
 
@@ -87,8 +88,10 @@ Em `mentiras-fonte.js`, cada linha é `pergunta com ____|resposta verdadeira|men
 
 Em `manada-fonte.js`, `humor-fonte.js` e `descubra-fonte.js`, cada linha é uma pergunta ou frase. Copie para os blocos `const MANADA`, `const HUMOR` e `const DESCUBRA` do `index.html`.
 
+Em `palanque-fonte.js`, as cartas ficam em três blocos: `# Personalidades`, `# Perguntas` (com `____` onde entra a carta) e `# Lacunas` (já com o artigo, como "os pombos da praça"). Copie para o bloco `const PALANQUE` do `index.html`.
+
 Impostor, Desenha Aí, Leilão, Quem Sou Eu? e as palavras de partida do De 1 a 100 usam as mesmas palavras do Boca Fechada.
 
 ## Atualizar o app nos aparelhos
 
-Suba o `index.html` novo e troque `resenha-v10` por `resenha-v11` no `sw.js`.
+Suba o `index.html` novo e troque `resenha-v11` por `resenha-v12` no `sw.js`.
