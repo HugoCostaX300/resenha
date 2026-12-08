@@ -8,7 +8,7 @@
 <meta name="description" content="Truco espanhol online de 2 a 6 pessoas (1x1, 2x2, 3x3), apostado em moedas, com loja de habilidades e copo envenenado.">
 <link rel="icon" type="image/png" href="../icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Asap:wght@400;600;700&family=Rye&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Asap:wght@400;600;700&family=Rye&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
 <style>
 /* VOICE: bar de beira de estrada à meia-noite, perigoso e debochado
    IDEA: a mesa de feltro gasto, cartas espanholas clássicas, a mão do jogador em leque
@@ -209,17 +209,23 @@ body.morte .app{filter:sepia(.85) saturate(.55) brightness(.6);transition:filter
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs>
-<radialGradient id="gOro" cx=".4" cy=".35"><stop offset="0" stop-color="#fff1b0"/><stop offset=".55" stop-color="#f2c230"/><stop offset="1" stop-color="#b8780a"/></radialGradient>
-<linearGradient id="gCopa" x1="0" x2="1"><stop offset="0" stop-color="#b8780a"/><stop offset=".35" stop-color="#ffe27a"/><stop offset="1" stop-color="#c98a0e"/></linearGradient>
-<linearGradient id="gLam" x1="0" x2="1"><stop offset="0" stop-color="#6d8fc4"/><stop offset=".5" stop-color="#dce8f8"/><stop offset="1" stop-color="#5a7db5"/></linearGradient>
-<linearGradient id="gBas" x1="0" x2="1"><stop offset="0" stop-color="#2f6b2a"/><stop offset=".45" stop-color="#7cc25e"/><stop offset="1" stop-color="#2a5a24"/></linearGradient>
-<symbol id="s-oros" viewBox="-20 -20 40 40"><circle r="18.5" fill="url(#gOro)" stroke="#1a1a1a" stroke-width="1.5"/><circle r="15" fill="none" stroke="#b5161b" stroke-width="1.3" stroke-dasharray="2.2 1.8"/><circle r="10" fill="#f6d35a" stroke="#1a1a1a" stroke-width="1.1"/><path d="M0-9.5V-5M0 9.5V5M-9.5 0H-5M9.5 0H5M-6.7-6.7L-3.6-3.6M6.7 6.7L3.6 3.6M-6.7 6.7L-3.6 3.6M6.7-6.7L3.6-3.6" stroke="#b5161b" stroke-width="1.4"/><circle r="3.6" fill="#d6301f" stroke="#1a1a1a" stroke-width="1"/></symbol>
-<symbol id="s-copas" viewBox="-20 -20 40 40"><g stroke="#1a1a1a" stroke-width="1.4" stroke-linejoin="round"><path d="M-14.5-18H14.5Q15.5-3 4 2.5Q2 4.5 2 7.5H-2Q-2 4.5-4 2.5Q-15.5-3-14.5-18Z" fill="url(#gCopa)"/><path d="M-14.6-18H14.6L14.4-13.5H-14.4Z" fill="#d6301f"/><ellipse cy="-5" rx="3.2" ry="4" fill="#2c5aa0"/><rect x="-2.2" y="7" width="4.4" height="5" fill="#f2c230"/><ellipse cy="9.5" rx="4.5" ry="2" fill="#d6301f"/><path d="M-11 18.5Q-10 12.5 0 12Q10 12.5 11 18.5Z" fill="url(#gCopa)"/></g></symbol>
-<symbol id="s-espadas" viewBox="-10 -40 20 80"><g stroke="#1a1a1a" stroke-width="1.2" stroke-linejoin="round"><path d="M0-39L3.6-31V13H-3.6V-31Z" fill="url(#gLam)"/><path d="M0-30V11" stroke="#2c5aa0" stroke-width=".9"/><path d="M-9.5 15Q-9.5 19-5.5 18H5.5Q9.5 19 9.5 15Q9.5 11.5 6 13H-6Q-9.5 11.5-9.5 15Z" fill="#f2c230"/><rect x="-2.3" y="18" width="4.6" height="12" fill="#d6301f"/><path d="M-2.3 21H2.3M-2.3 24H2.3M-2.3 27H2.3" stroke-width=".7"/><circle cy="33" r="3.6" fill="#f2c230"/></g></symbol>
-<symbol id="s-bastos" viewBox="-10 -40 20 80"><g stroke="#1a1a1a" stroke-width="1.2" stroke-linejoin="round"><path d="M-2.6 38Q-4.6 10-6.8-18Q-8-36 0-37Q8-36 6.8-18Q4.6 10 2.6 38Z" fill="url(#gBas)"/><path d="M5.5-14Q11-17 12-23Q6-22.5 5.3-18Z" fill="#3d8a3a"/><path d="M-5.3 2Q-11 0-12.5-6Q-6.5-5.5-5.6-2Z" fill="#3d8a3a"/><ellipse cx="-2.2" cy="-24" rx="1.8" ry="2.4" fill="#7a4a1f"/><ellipse cx="2.4" cy="-8" rx="1.6" ry="2.2" fill="#7a4a1f"/><ellipse cx="-1.6" cy="12" rx="1.4" ry="2" fill="#7a4a1f"/><path d="M-3.4 30H3.4" stroke="#d6301f" stroke-width="2.4"/></g></symbol>
-<pattern id="pt" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#2c4f94"/><circle cx="6" cy="6" r="3.2" fill="#d6301f"/><circle cx="0" cy="0" r="1.6" fill="#f2c230"/><circle cx="12" cy="12" r="1.6" fill="#f2c230"/></pattern>
-<radialGradient id="gPapel" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#fdf8ec"/><stop offset="1" stop-color="#ecdcb8"/></radialGradient>
-<symbol id="verso" viewBox="0 0 100 150"><rect x="1" y="1" width="98" height="148" rx="9" fill="#fbf6e9" stroke="#c9b48a"/><rect x="6" y="6" width="88" height="138" rx="5" fill="url(#pt)" stroke="#1a1a1a" stroke-width="1.5"/><rect x="11" y="11" width="78" height="128" rx="4" fill="none" stroke="#f2c230" stroke-width="2"/><ellipse cx="50" cy="75" rx="20" ry="26" fill="#fbf6e9" stroke="#1a1a1a" stroke-width="1.5"/><use href="#s-oros" x="36" y="61" width="28" height="28"/></symbol>
+<radialGradient id="gOro" cx=".38" cy=".32"><stop offset="0" stop-color="#f6dd8e"/><stop offset=".5" stop-color="#c9952f"/><stop offset="1" stop-color="#6b4510"/></radialGradient>
+<radialGradient id="gOro2" cx=".6" cy=".65"><stop offset="0" stop-color="#e2b850"/><stop offset="1" stop-color="#7a5012"/></radialGradient>
+<linearGradient id="gCopa" x1="0" x2="1"><stop offset="0" stop-color="#6b4510"/><stop offset=".32" stop-color="#f0cf7a"/><stop offset=".6" stop-color="#b8862b"/><stop offset="1" stop-color="#4a2e08"/></linearGradient>
+<linearGradient id="gLam" x1="0" x2="1"><stop offset="0" stop-color="#2c3644"/><stop offset=".45" stop-color="#d7dde4"/><stop offset=".55" stop-color="#8d99a8"/><stop offset="1" stop-color="#1e2631"/></linearGradient>
+<linearGradient id="gBas" x1="0" x2="1"><stop offset="0" stop-color="#24140a"/><stop offset=".4" stop-color="#8a5a30"/><stop offset=".7" stop-color="#5a3519"/><stop offset="1" stop-color="#1c0f07"/></linearGradient>
+<radialGradient id="gPapel" cx=".5" cy=".42" r=".78"><stop offset="0" stop-color="#f4ead0"/><stop offset=".62" stop-color="#e6d3a6"/><stop offset="1" stop-color="#bf9c5e"/></radialGradient>
+<radialGradient id="gBorda" cx=".5" cy=".5" r=".72"><stop offset=".72" stop-color="#4a2a0a" stop-opacity="0"/><stop offset="1" stop-color="#3a1e06" stop-opacity=".45"/></radialGradient>
+<radialGradient id="gFundo" cx=".5" cy=".4" r=".75"><stop offset="0" stop-color="#5a3824"/><stop offset=".6" stop-color="#2a170e"/><stop offset="1" stop-color="#0c0604"/></radialGradient>
+<radialGradient id="gBrilho"><stop offset="0" stop-color="#ff5a2a" stop-opacity=".9"/><stop offset="1" stop-color="#ff5a2a" stop-opacity="0"/></radialGradient>
+<pattern id="pManchas" width="47" height="61" patternUnits="userSpaceOnUse"><g fill="#6b4a1f"><circle cx="8" cy="12" r="3.2" opacity=".07"/><circle cx="31" cy="7" r="1.2" opacity=".12"/><circle cx="40" cy="38" r="5" opacity=".05"/><circle cx="17" cy="47" r="1.6" opacity=".1"/><circle cx="24" cy="28" r=".7" opacity=".18"/><circle cx="4" cy="33" r=".9" opacity=".15"/><circle cx="36" cy="55" r="2.2" opacity=".07"/><circle cx="44" cy="20" r=".6" opacity=".2"/></g></pattern>
+<symbol id="s-oros" viewBox="-20 -20 40 40"><circle r="18.6" fill="url(#gOro)" stroke="#120a06" stroke-width="1.6"/><circle r="16.9" fill="none" stroke="#4a2e08" stroke-width="1.5" stroke-dasharray=".1 2.3" stroke-linecap="round"/><circle r="15.2" fill="none" stroke="#4a2e08" stroke-width=".9"/><circle r="11.2" fill="url(#gOro2)" stroke="#120a06" stroke-width="1"/><path d="M0.00 -9.50L1.45 -3.51L6.72 -6.72L3.51 -1.45L9.50 0.00L3.51 1.45L6.72 6.72L1.45 3.51L0.00 9.50L-1.45 3.51L-6.72 6.72L-3.51 1.45L-9.50 0.00L-3.51 -1.45L-6.72 -6.72L-1.45 -3.51Z" fill="#6e0f13" stroke="#120a06" stroke-width=".7" stroke-linejoin="round"/><circle r="2.4" fill="#e8c062" stroke="#120a06" stroke-width=".6"/><path d="M13.5-11A18 18 0 0 1-11 13.5A15.5 15.5 0 0 0 13.5-11Z" fill="#000" opacity=".25"/></symbol>
+<symbol id="s-copas" viewBox="-20 -20 40 40"><g stroke="#120a06" stroke-width="1.3" stroke-linejoin="round"><path d="M-13.5-17H13.5Q14-4 3.6 1.6Q1.9 3.2 1.9 6.5H-1.9Q-1.9 3.2-3.6 1.6Q-14-4-13.5-17Z" fill="url(#gCopa)"/><path d="M-12.6-11.5H12.6" stroke="#4a2e08" stroke-width="1.1" fill="none"/><path d="M-12-9H12" stroke="#4a2e08" stroke-width="1.6" stroke-dasharray=".1 2" stroke-linecap="round" fill="none"/><ellipse cy="-4" rx="2.6" ry="3.3" fill="#6e0f13"/><ellipse cy="-17" rx="13.5" ry="2.6" fill="#3a0508"/><path d="M8.5-15.6Q9.6-11 8.6-8.5Q7.4-11 8.5-15.6Z" fill="#7d1015" stroke-width=".6"/><rect x="-2.1" y="6" width="4.2" height="6.5" fill="url(#gCopa)"/><ellipse cy="9.2" rx="4" ry="1.9" fill="url(#gOro)"/><path d="M-11.5 18.6Q-10.5 13 0 12.4Q10.5 13 11.5 18.6Z" fill="url(#gCopa)"/></g><path d="M4-16.5H13.4Q13.8-4 3.6 1.6Q8.5-6 4-16.5Z" fill="#000" opacity=".22"/></symbol>
+<symbol id="s-espadas" viewBox="-10 -40 20 80"><g stroke="#120a06" stroke-width="1.1" stroke-linejoin="round"><path d="M0-39.5L3.4-32V12.5H-3.4V-32Z" fill="url(#gLam)"/><path d="M0-31V10.5" stroke="#1a222c" stroke-width=".8"/><path d="M-9.6 13Q-9.4 17-5.2 15.8H5.2Q9.4 17 9.6 13Q9.2 10.6 6 12.4H-6Q-9.2 10.6-9.6 13Z" fill="url(#gOro)"/><circle cx="-9.2" cy="12.6" r="1.2" fill="url(#gOro)"/><circle cx="9.2" cy="12.6" r="1.2" fill="url(#gOro)"/><rect x="-2.2" y="15.8" width="4.4" height="13" fill="#2a1a10"/><path d="M-2.2 18.5L2.2 20.5M-2.2 21.5L2.2 23.5M-2.2 24.5L2.2 26.5" stroke="#8a6a44" stroke-width=".7"/><circle cy="32" r="3.5" fill="url(#gOro)"/><circle cy="32" r="1.2" fill="#6e0f13" stroke-width=".5"/></g></symbol>
+<symbol id="s-bastos" viewBox="-10 -40 20 80"><g stroke="#120a06" stroke-width="1.1" stroke-linejoin="round"><path d="M5.6-13L10.2-17.6Q12-16.4 10.8-14.6L6.2-9.6Z" fill="url(#gBas)"/><path d="M-5.4 1.5L-10.4-1.8Q-12 0-10.6 1.6L-5.2 5.4Z" fill="url(#gBas)"/><path d="M-2.5 38Q-4.2 12-6.8-16Q-8.2-35.5 0-37.2Q8.2-35.5 6.8-16Q4.2 12 2.5 38Z" fill="url(#gBas)"/><path d="M-3.8-30Q-2.6-20-3.6-8M2.4-26Q3.6-14 2-2M-1.4 6Q-0.6 18-1.2 30" fill="none" stroke="#1c0f07" stroke-width=".6" opacity=".7"/><ellipse cx="-2.6" cy="-23" rx="2" ry="2.6" fill="#1c0f07" stroke="#a87a48" stroke-width=".6"/><ellipse cx="2.4" cy="-6" rx="1.7" ry="2.2" fill="#1c0f07" stroke="#a87a48" stroke-width=".6"/><ellipse cx="-1.6" cy="13" rx="1.4" ry="1.9" fill="#1c0f07" stroke="#a87a48" stroke-width=".6"/><path d="M-3.6 28.5H3.6V31.5H-3.6Z" fill="#3a3632"/><circle cx="-1.6" cy="30" r=".5" fill="#9a948c" stroke="none"/><circle cx="1.6" cy="30" r=".5" fill="#9a948c" stroke="none"/></g></symbol>
+<pattern id="pt" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#3a0c0e"/><path d="M0 0H9M0 0V9" stroke="#b8862b" stroke-width=".6" opacity=".45"/><circle cx="4.5" cy="4.5" r=".9" fill="#b8862b" opacity=".55"/></pattern>
+<g id="caveira"><path d="M-8 2Q-9-10 0-10Q9-10 8 2Q7 6 5 7V11H-5V7Q-7 6-8 2Z" fill="#e6dabd" stroke="#120a06" stroke-width="1.2" stroke-linejoin="round"/><path d="M4-9Q9-6 8 2Q7 6 5 7V11H2Q7 2 4-9Z" fill="#000" opacity=".22"/><ellipse cx="-3.4" cy="-1" rx="2.7" ry="3" fill="#120a06"/><ellipse cx="3.4" cy="-1" rx="2.7" ry="3" fill="#120a06"/><circle cx="-3.2" cy="-.6" r=".9" fill="#ff5a2a"/><circle cx="3.6" cy="-.6" r=".9" fill="#ff5a2a"/><path d="M0 2.6L-1.4 5.2H1.4Z" fill="#120a06"/><path d="M-5 8.6H5M-3 7V11M-1 7V11M1 7V11M3 7V11" stroke="#120a06" stroke-width=".6"/></g>
+<symbol id="verso" viewBox="0 0 100 150"><rect x="1" y="1" width="98" height="148" rx="6" fill="#1e0607" stroke="#120a06" stroke-width="1.4"/><rect x="6" y="6" width="88" height="138" rx="2" fill="url(#pt)"/><rect x="6" y="6" width="88" height="138" rx="2" fill="none" stroke="#b8862b" stroke-width="1.3"/><rect x="9" y="9" width="82" height="132" rx="1" fill="none" stroke="#b8862b" stroke-width=".5"/><path d="M6 2.5L9.5 6L6 9.5L2.5 6ZM94 2.5L97.5 6L94 9.5L90.5 6ZM6 140.5L9.5 144L6 147.5L2.5 144ZM94 140.5L97.5 144L94 147.5L90.5 144Z" fill="#b8862b"/><ellipse cx="50" cy="75" rx="24" ry="33" fill="#0c0405" stroke="#b8862b" stroke-width="1.5"/><ellipse cx="50" cy="75" rx="20.5" ry="29.5" fill="none" stroke="#b8862b" stroke-width=".5"/><g stroke="#120a06" stroke-width="1" fill="#e6dabd"><path d="M36 92L64 58M36 58L64 92" stroke="#e6dabd" stroke-width="3.4" stroke-linecap="round"/><circle cx="35" cy="57" r="2.4"/><circle cx="37.5" cy="55.5" r="2.4"/><circle cx="65" cy="57" r="2.4"/><circle cx="62.5" cy="55.5" r="2.4"/><circle cx="35" cy="93" r="2.4"/><circle cx="37.5" cy="94.5" r="2.4"/><circle cx="65" cy="93" r="2.4"/><circle cx="62.5" cy="94.5" r="2.4"/></g><use href="#caveira" transform="translate(50 74) scale(1.55)"/><path d="M50 108L52 112L50 116L48 112Z" fill="#b8862b"/><path d="M50 34L52 38L50 42L48 38Z" fill="#b8862b"/></symbol>
 </defs>
 </svg>
 <div class="app">
@@ -264,8 +270,8 @@ function baralho(){const d=[];for(const s of SUITS)for(const n of [1,2,3,4,5,6,7
 const nome=c=>`${FIG[c.n]||c.n} de ${SN[c.s]}`;
 
 // ---------- Arte das cartas (baralho espanhol) ----------
-const ROUPA={oros:['#2c5aa0','#f2c230'],copas:['#d6301f','#f2c230'],espadas:['#2c5aa0','#d6301f'],bastos:['#3d8a3a','#d6301f']};
-const TINTA={oros:'#9a6a00',copas:'#b5161b',espadas:'#1f4a8c',bastos:'#2f6b2a'};
+const ROUPA={oros:['#7a5312','#2a1c0c'],copas:['#7d1418','#2a0a0c'],espadas:['#25406a','#121c2e'],bastos:['#2f5228','#14220f']};
+const TINTA={oros:'#7a4f0a',copas:'#7d1015',espadas:'#1d2f4a',bastos:'#23421f'};
 const longo=s=>s==='espadas'||s==='bastos';
 const PR={1:[[50,75,58]],2:[[50,44,30],[50,106,30]],3:[[50,36,27],[50,75,27],[50,114,27]],4:[[32,46,26],[68,46,26],[32,104,26],[68,104,26]],
  5:[[32,40,24],[68,40,24],[50,75,24],[32,110,24],[68,110,24]],6:[[32,38,23],[68,38,23],[32,75,23],[68,75,23],[32,112,23],[68,112,23]],
@@ -279,60 +285,75 @@ function simb(s,x,y,t,r=0){ // t = tamanho (diâmetro ou comprimento)
  if(longo(s))return `<use href="#s-${s}" x="${x-t/8}" y="${y-t/2}" width="${t/4}" height="${t}"${r?` transform="rotate(${r} ${x} ${y})"`:''}/>`;
  return `<use href="#s-${s}" x="${x-t/2}" y="${y-t/2}" width="${t}" height="${t}"/>`;
 }
+const K='#120a06',OURO='#c9952f';
+const cav=(x,y,e=1)=>`<use href="#caveira" transform="translate(${x} ${y}) scale(${e})"/>`;
+const capuz=(cx,cy,cor)=>`<path d="M${cx-11} ${cy+4}Q${cx-11} ${cy-16} ${cx} ${cy-19}Q${cx+11} ${cy-16} ${cx+11} ${cy+4}Q${cx+11} ${cy+12} ${cx+7} ${cy+14}H${cx-7}Q${cx-11} ${cy+12} ${cx-11} ${cy+4}Z" fill="${cor}"/><path d="M${cx} ${cy-19}Q${cx+5} ${cy-26} ${cx+11} ${cy-23}Q${cx+6} ${cy-21} ${cx+4} ${cy-16}Z" fill="${cor}"/><ellipse cx="${cx}" cy="${cy+1}" rx="6.8" ry="8.2" fill="${K}"/><circle cx="${cx-2.6}" cy="${cy}" r="3.4" fill="url(#gBrilho)" stroke="none"/><circle cx="${cx+2.6}" cy="${cy}" r="3.4" fill="url(#gBrilho)" stroke="none"/><circle cx="${cx-2.6}" cy="${cy}" r="1.1" fill="#ffb070" stroke="none"/><circle cx="${cx+2.6}" cy="${cy}" r="1.1" fill="#ffb070" stroke="none"/>`;
 function figura(c){
  const[a,b]=ROUPA[c.s],s=c.s,L=longo(s);
- let h=`<g stroke="#1a1a1a" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round">`;
- const rosto=(cx,cy)=>`<circle cx="${cx}" cy="${cy}" r="8.5" fill="#f4cfa6"/><circle cx="${cx-3}" cy="${cy-1}" r=".9" fill="#1a1a1a" stroke="none"/><circle cx="${cx+3}" cy="${cy-1}" r=".9" fill="#1a1a1a" stroke="none"/><path d="M${cx-2.5} ${cy+4}Q${cx} ${cy+5.5} ${cx+2.5} ${cy+4}" fill="none" stroke-width="1"/>`;
- if(c.n===10){ // Sota: pajem em pé
-  h+=`<rect x="41" y="98" width="7.5" height="28" fill="${b}"/><rect x="51.5" y="98" width="7.5" height="28" fill="${b}"/>
-  <path d="M37 126H49V131H35Z M51 126H63L65 131H51Z" fill="#1a1a1a"/>
-  <path d="M35 104L39 62Q50 56 61 62L65 104Q50 99 35 104Z" fill="${a}"/>
-  <path d="M38 80H62V85H38Z" fill="${b}"/><path d="M50 62V104" fill="none" stroke-dasharray="1 3"/>
-  <path d="M42 61L50 69L58 61Q50 57 42 61Z" fill="#fff"/>
-  <path d="M39 64L31 86L36 88L42 72Z" fill="${a}"/><path d="M61 64L68 82L64 85L58 72Z" fill="${a}"/>
-  ${rosto(50,49)}<path d="M41 48Q41 39 50 39Q59 39 59 48Q56 44 50 44Q44 44 41 48Z" fill="#8a5a2b"/>
-  <path d="M38 42Q50 30 62 42Q50 38 38 42Z" fill="${b}"/><path d="M58 38Q70 28 66 21Q63 32 55 36Z" fill="#fff"/>`;
+ let h=`<g stroke="${K}" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round">`;
+ if(c.n===10){ // Sota: encapuzado
+  h+=`<path d="M33 131L38 66Q50 58 62 66L67 131Z" fill="${a}"/>
+  <path d="M44 70L41 129M50 68V130M56 70L59 129" fill="none" stroke-width=".7" opacity=".55"/>
+  <path d="M33 131H67" stroke="${OURO}" stroke-width="1.6"/>
+  <path d="M38 86H62V91H38Z" fill="${b}"/><rect x="47.5" y="85.5" width="5" height="6" fill="url(#gOro)" stroke-width=".7"/>
+  <path d="M38 68L30 90L35 92L42 74Z" fill="${b}"/><path d="M62 68L69 86L65 89L58 74Z" fill="${b}"/>
+  <circle cx="33" cy="91" r="2.6" fill="#e6dabd"/><circle cx="67" cy="87.5" r="2.6" fill="#e6dabd"/>
+  ${capuz(50,52,b)}`;
   h+='</g>'+(L?simb(s,68,72,64,-8):simb(s,31,90,20));
  }
- else if(c.n===11){ // Cavalo: cavaleiro montado
-  h+=`<path d="M24 98Q14 104 16 118Q22 108 27 104Z" fill="#6b4220"/>
-  <path d="M30 112V130M39 114V131M60 114V131M68 111V129" stroke="#6b4220" stroke-width="4.5"/>
-  <path d="M28 132H34M37 133H43M58 133H64M66 131H72" stroke-width="2.5"/>
-  <ellipse cx="48" cy="104" rx="25" ry="12" fill="#b9814a"/>
-  <path d="M64 98Q70 80 79 74L88 80Q86 86 81 87Q76 96 73 108Z" fill="#b9814a"/><path d="M66 92Q70 80 78 74L75 72Q66 78 63 92Z" fill="#6b4220"/>
-  <circle cx="82" cy="78" r=".9" fill="#1a1a1a" stroke="none"/>
-  <path d="M33 94H61L59 114H35Z" fill="${a}"/><path d="M33 94H61" stroke="${b}" stroke-width="3"/>
-  <path d="M40 96L43 66Q50 60 57 66L60 96Z" fill="${b}"/><path d="M50 66V96" fill="none" stroke-dasharray="1 3"/>
-  <path d="M43 70L35 82L39 85L46 76Z" fill="${b}"/>
-  ${rosto(50,53)}<path d="M38 47Q50 41 62 47Q50 44 38 47Z" fill="${a}"/><path d="M42 46Q42 34 50 34Q58 34 58 46Z" fill="${a}"/>`;
+ else if(c.n===11){ // Cavalo: cavaleiro encapuzado em cavalo negro
+  h+=`<path d="M25 98Q12 103 15 121Q18 112 22 110Q20 106 28 104Z" fill="#0a0604"/>
+  <path d="M30 112V130M39 114V131M60 114V131M68 111V129" stroke="#1d1510" stroke-width="4.6"/>
+  <path d="M28 132H34M37 133H43M58 133H64M66 131H72" stroke-width="2.6"/>
+  <ellipse cx="48" cy="104" rx="25" ry="12" fill="#1d1510"/>
+  <path d="M30 100Q48 94 66 100" fill="none" stroke="#5a4330" stroke-width=".8"/>
+  <path d="M64 98Q70 80 79 74L88 80Q86 86 81 87Q76 96 73 108Z" fill="#1d1510"/>
+  <path d="M66 94Q66 80 77 72L73 69Q62 74 61 92Z" fill="#0a0604"/><path d="M73 69L71 64L76 70M69 72L65 68L71 75" fill="none" stroke="#0a0604" stroke-width="1.4"/>
+  <circle cx="82" cy="78" r="4" fill="url(#gBrilho)" stroke="none"/><circle cx="82" cy="78" r="1.2" fill="#ffb070" stroke="none"/>
+  <path d="M33 94H61L59 114H35Z" fill="${a}"/><path d="M33 94H61M35 114H59" stroke="${OURO}" stroke-width="1.4"/>
+  <path d="M40 96L43 66Q50 60 57 66L60 96Z" fill="${b}"/>
+  <path d="M43 70L35 82L39 85L46 76Z" fill="${b}"/><circle cx="35.5" cy="82.5" r="2.4" fill="#e6dabd"/>
+  ${capuz(50,52,a)}`;
   h+='</g>'+(L?simb(s,62,62,56,10):simb(s,33,78,20));
  }
- else{ // Rei: manto longo, coroa, barba
-  h+=`<path d="M32 130L37 64Q50 57 63 64L68 130Z" fill="${a}"/>
-  <path d="M35 66Q27 100 30 130H38L40 70Z" fill="${b}"/><path d="M65 66Q73 100 70 130H62L60 70Z" fill="${b}"/>
-  <path d="M46 64H54V130H46Z" fill="#fbf6e9"/><path d="M50 72v1M50 84v1M50 96v1M50 108v1M50 120v1" stroke-width="2.2"/>
-  <path d="M32 130H68" stroke-width="2"/>
-  <path d="M40 64Q50 72 60 64Q50 60 40 64Z" fill="#fbf6e9"/>
-  ${rosto(50,48)}<path d="M41.5 50Q41 63 50 66Q59 63 58.5 50Q55 55 50 55Q45 55 41.5 50Z" fill="#d9d2c4"/>
-  <path d="M40 42L41 30L45.5 35.5L50 27L54.5 35.5L59 30L60 42Z" fill="#f2c230"/><circle cx="50" cy="36" r="1.6" fill="#d6301f"/>`;
-  h+='</g>'+(L?simb(s,69,74,66,-6):simb(s,30,88,21));
+ else{ // Rei: rei caveira
+  h+=`<circle cx="50" cy="44" r="17" fill="none" stroke="${OURO}" stroke-width=".8" stroke-dasharray="1 2.2" opacity=".7"/>
+  <path d="M30 131L36 66Q50 58 64 66L70 131Z" fill="${a}"/>
+  <path d="M34 68Q24 100 27 131H37L39 72Z" fill="${b}"/><path d="M66 68Q76 100 73 131H63L61 72Z" fill="${b}"/>
+  <path d="M45 66H55V131H45Z" fill="#160d08"/>
+  <path d="M50 76v.1M50 88v.1M50 100v.1M50 112v.1M50 124v.1" stroke="${OURO}" stroke-width="2.6"/>
+  <path d="M30 131H70" stroke="${OURO}" stroke-width="1.6"/><path d="M36 66L30 131M64 66L70 131" stroke="${OURO}" stroke-width="1" fill="none"/>
+  <path d="M36 66Q50 77 64 66Q58 60 50 62Q42 60 36 66Z" fill="#e6dabd"/>
+  <path d="M41 66v2.5M47 69v2.5M53 69v2.5M59 66v2.5" stroke-width="1.6"/>
+  ${cav(50,47,1.05)}
+  <path d="M40 38L41 25L45.5 31L50 22L54.5 31L59 25L60 38Z" fill="url(#gOro)"/><path d="M40 38H60" stroke-width="1.6"/>
+  <circle cx="41" cy="25" r="1.3" fill="url(#gOro)"/><circle cx="50" cy="22" r="1.3" fill="url(#gOro)"/><circle cx="59" cy="25" r="1.3" fill="url(#gOro)"/>
+  <circle cx="50" cy="33.5" r="2" fill="#6e0f13" stroke-width=".7"/>`;
+  h+='</g>'+(L?simb(s,69,74,66,-6):simb(s,30,88,21))+`<circle cx="${L?66:30}" cy="${L?92:98}" r="2.6" fill="#e6dabd" stroke="${K}" stroke-width="1"/>`;
  }
  return h;
 }
+const SELO={'1espadas':'I','1bastos':'II','7espadas':'III','7oros':'IV'};
+function moldura(g){ // linha interna com as "pausas" do baralho espanhol (pinta)
+ const xs=[[],[50],[41,59],[34,50,66]][g];let h='';
+ for(const y of[6,144]){let x0=6;for(const x of xs){h+=`M${x0} ${y}H${x-4}`;x0=x+4}h+=`M${x0} ${y}H94`}
+ return `<path d="${h}M6 6V144M94 6V144" fill="none" stroke="${K}" stroke-width="1.2"/><path d="M8.5 8.5H91.5V141.5H8.5Z" fill="none" stroke="${K}" stroke-width=".45" opacity=".7"/>`}
 function cartaSVG(c){
- const t=TINTA[c.s],g={oros:0,copas:1,espadas:2,bastos:3}[c.s];
- let h=`<svg viewBox="0 0 100 150" role="img" aria-label="${nome(c)}"><rect x="1" y="1" width="98" height="148" rx="9" fill="url(#gPapel)" stroke="#bda97f" stroke-width="1.5"/>
- <rect x="7" y="7" width="86" height="136" rx="3" fill="none" stroke="#1a1a1a" stroke-width="1.3"/>`;
- for(const x of [[],[50],[41,59],[35,50,65]][g])h+=`<rect x="${x-4}" y="5" width="8" height="4" fill="#fbf6e9"/><rect x="${x-4}" y="141" width="8" height="4" fill="#fbf6e9"/>`;
- h+=`<text x="10" y="26" font-family="Rye,serif" font-size="17" fill="${t}">${c.n}</text><text x="90" y="124" font-family="Rye,serif" font-size="17" fill="${t}" text-anchor="end" transform="rotate(180 ${c.n>9?80:85} 130)">${c.n}</text>`;
- if(c.n===1){
-  h+=`<g opacity=".35" stroke="${t}" stroke-width=".8">${Array.from({length:16},(_,i)=>{const a=i*Math.PI/8;return `<path d="M${50+Math.cos(a)*24} ${75+Math.sin(a)*24}L${50+Math.cos(a)*38} ${75+Math.sin(a)*38}"/>`}).join('')}</g>`;
-  const pr=c.s==='espadas'||c.s==='bastos';
-  h+= longo(c.s)?simb(c.s,50,75,120,0):simb(c.s,50,75,58);
-  if(pr)h+=`<path d="M26 118Q50 110 74 118L72 126Q50 118 28 126Z" fill="#d6301f" stroke="#1a1a1a" stroke-width="1"/>`;
+ const t=TINTA[c.s],g={oros:0,copas:1,espadas:2,bastos:3}[c.s],fig=c.n>=10,L=longo(c.s);
+ const F=`font-family="'IM Fell English SC',Georgia,serif"`;
+ const idx=`<text x="${c.n>9?13.5:12.5}" y="24" ${F} font-size="18" text-anchor="middle" fill="${t}" stroke="${t}" stroke-width=".4">${c.n}</text>${L?simb(c.s,12.5,35,14,0):simb(c.s,12.5,33,8.5)}`;
+ let h=`<svg viewBox="0 0 100 150" role="img" aria-label="${nome(c)}"><rect x="1" y="1" width="98" height="148" rx="6" fill="url(#gPapel)"/><rect x="1" y="1" width="98" height="148" rx="6" fill="url(#pManchas)"/><rect x="1" y="1" width="98" height="148" rx="6" fill="url(#gBorda)" stroke="#3a2612" stroke-width="1.4"/>${moldura(g)}`;
+ if(fig){h+=`<rect x="21" y="11" width="58" height="128" rx="2" fill="url(#gFundo)" stroke="${OURO}" stroke-width="1"/><rect x="23.5" y="13.5" width="53" height="123" fill="none" stroke="${OURO}" stroke-width=".4" opacity=".6"/>
+  <svg x="21" y="11" width="58" height="128" viewBox="21 11 58 128"><g transform="translate(50 76) scale(${c.n===11?.84:.92}) translate(${c.n===11?-54:-50} -76)">${figura(c)}</g></svg>`}
+ else if(c.n===1){
+  h+=`<g stroke="${K}" stroke-width=".6" opacity=".55">${Array.from({length:24},(_,i)=>{const a=i*Math.PI/12,r2=i%2?33:40;return `<path d="M${(50+Math.cos(a)*23).toFixed(1)} ${(75+Math.sin(a)*23).toFixed(1)}L${(50+Math.cos(a)*r2).toFixed(1)} ${(75+Math.sin(a)*r2).toFixed(1)}"/>`}).join('')}</g><circle cx="50" cy="75" r="21" fill="none" stroke="${K}" stroke-width=".5" opacity=".5"/>`;
+  h+= L?simb(c.s,50,72,116,0):simb(c.s,50,75,56);
+  if(L)h+=`<path d="M22 121Q50 112 78 121L76 131Q50 122 24 131Z" fill="#7d1015" stroke="${K}" stroke-width="1"/><path d="M22 121L16 124L20 127L24 131M78 121L84 124L80 127L76 131" fill="#5a0a0e" stroke="${K}" stroke-width="1"/><text x="50" y="128" ${F} font-size="7.5" text-anchor="middle" fill="#f0d9a0" letter-spacing="1">ANCHO</text>`;
  }
- else if(c.n<=7){if(longo(c.s))for(const[x,y,r,l]of PL[c.n])h+=simb(c.s,x,y,l,r);else for(const[x,y,d]of PR[c.n])h+=simb(c.s,x,y,d)}
- else h+=figura(c);
+ else{if(L)for(const[x,y,r,l]of PL[c.n])h+=simb(c.s,x,y,l,r);else for(const[x,y,d]of PR[c.n])h+=simb(c.s,x,y,d)}
+ h+=idx+`<g transform="rotate(180 50 75)">${idx}</g>`;
+ const sl=SELO[c.n+c.s];
+ if(sl)h+=`<g transform="translate(86 17)"><path d="M0-7.2L2.4-6.6L4.8-5.2L6.6-3L7.2 0L6.6 3L4.9 5.3L2.4 6.8L0 7.2L-2.6 6.7L-4.9 5.1L-6.7 2.8L-7.1 0L-6.6-2.7L-5.1-5.1L-2.7-6.8Z" fill="#8a1015" stroke="#4a0508" stroke-width=".8"/><circle r="4.9" fill="none" stroke="#c0393e" stroke-width=".6"/><text y="2.3" ${F} font-size="6.4" text-anchor="middle" fill="#f0d9a0">${sl}</text></g>`;
  return h+'</svg>';
 }
 const verso=()=>`<svg viewBox="0 0 100 150"><use href="#verso" width="100" height="150"/></svg>`;
