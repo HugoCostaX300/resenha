@@ -55,6 +55,12 @@
   --vaca: #ff8fc7;
   --pal: #f7a072;
   --pal-tinta: #3a1606;
+  --qd: #ffa8a8;
+  --qd-tinta: #3a0808;
+  --t5: #fde68a;
+  --t5-tinta: #2e2400;
+  --hf: #9d8df1;
+  --hf-tinta: #140a3a;
   --vaca-tinta: #3a0420;
   --escala-a: #7cc4ff;
   --escala-b: #ffb06b;
@@ -523,6 +529,21 @@ input:focus, textarea:focus, select:focus { border-color: var(--holofote); outli
 .qs { --acento: var(--qs); --acento-tinta: var(--qs-tinta); }
 .um { --acento: var(--um); --acento-tinta: var(--um-tinta); }
 .pal { --acento: var(--pal); --acento-tinta: var(--pal-tinta); }
+.qd { --acento: var(--qd); --acento-tinta: var(--qd-tinta); }
+.t5 { --acento: var(--t5); --acento-tinta: var(--t5-tinta); }
+.hf { --acento: var(--hf); --acento-tinta: var(--hf-tinta); }
+.t5-lista { display: flex; flex-direction: column; gap: 8px; }
+.t5-item { display: flex; align-items: center; gap: 12px; min-height: 56px; text-align: left; }
+.t5-item .vn { font-size: 1.1rem; }
+.t5-num { display: inline-flex; align-items: center; justify-content: center; min-width: 38px; height: 32px; border-radius: 10px; background: var(--palco-3); font-weight: 800; font-variant-numeric: tabular-nums; }
+.t5-item[aria-pressed="true"] .t5-num { background: var(--acento); color: var(--acento-tinta); }
+.t5-rank { display: flex; flex-direction: column; gap: 6px; padding: 0; margin: 0; list-style: none; }
+.t5-rank li { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 12px; background: var(--palco-2); font-weight: 700; }
+.t5-rank li.certo { box-shadow: inset 0 0 0 2px var(--acento); }
+.t5-opcoes { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+.t5-opcoes li { padding: 8px 12px; border-radius: 99px; background: var(--palco-2); font-weight: 700; }
+.qd-linha { display: flex; flex-direction: column; gap: 6px; padding: 12px; border-radius: 14px; background: var(--palco-2); }
+.qd-sel { height: 50px; font-size: 1.05rem; }
 .acento .btn-prim { background: var(--acento); color: var(--acento-tinta); }
 .acento :focus-visible { outline-color: var(--acento); }
 .acento .seg[aria-pressed="true"] { background: var(--acento); border-color: var(--acento); color: var(--acento-tinta); }
@@ -951,6 +972,15 @@ button.dp-tok:active { transform: scale(0.95); }
   <section class="tela acento pal" id="t-pal-home" hidden></section>
   <section class="tela acento pal" id="t-pal-config" hidden></section>
   <section class="tela acento pal" id="t-pal-jogo" hidden></section>
+  <section class="tela acento qd" id="t-qd-home" hidden></section>
+  <section class="tela acento qd" id="t-qd-config" hidden></section>
+  <section class="tela acento qd" id="t-qd-jogo" hidden></section>
+  <section class="tela acento t5" id="t-t5-home" hidden></section>
+  <section class="tela acento t5" id="t-t5-config" hidden></section>
+  <section class="tela acento t5" id="t-t5-jogo" hidden></section>
+  <section class="tela acento hf" id="t-hf-home" hidden></section>
+  <section class="tela acento hf" id="t-hf-config" hidden></section>
+  <section class="tela acento hf" id="t-hf-jogo" hidden></section>
 
   <section class="tela" id="t-net" hidden></section>
 
@@ -1086,6 +1116,9 @@ button.dp-tok:active { transform: scale(0.95); }
 /*__HUMOR__*/
 /*__DESCUBRA__*/
 /*__PALANQUE__*/
+/*__QUEMDISSE__*/
+/*__TOP5__*/
+/*__HISTORIAS__*/
 </script>
 <script>
 /*__PWA__*/
@@ -1247,7 +1280,8 @@ button.dp-tok:active { transform: scale(0.95); }
   const TELAS = ['boas', 'lib', 'home', 'config', 'vez', 'jogo', 'revisao', 'fim', 'palavras', 'regras', 'dd-home', 'dd-config', 'dd-jogo', 'dd-fim',
     'imp-home', 'imp-config', 'imp-jogo', 'ter-home', 'ter-config', 'ter-jogo', 'des-home', 'des-config', 'des-jogo',
     'pto-home', 'pto-config', 'pto-jogo', 'lei-home', 'lei-config', 'lei-jogo', 'pp-home', 'pp-config', 'pp-jogo', 'cri-home', 'cri-config', 'cri-jogo', 'mb-home', 'mb-config', 'mb-jogo',
-    'em-home', 'em-config', 'em-jogo', 'dh-home', 'dh-config', 'dh-jogo', 'dp-home', 'dp-config', 'dp-jogo', 'um-home', 'um-config', 'um-jogo', 'qs-home', 'qs-config', 'qs-jogo', 'pal-home', 'pal-config', 'pal-jogo', 'net'];
+    'em-home', 'em-config', 'em-jogo', 'dh-home', 'dh-config', 'dh-jogo', 'dp-home', 'dp-config', 'dp-jogo', 'um-home', 'um-config', 'um-jogo', 'qs-home', 'qs-config', 'qs-jogo', 'pal-home', 'pal-config', 'pal-jogo',
+    'qd-home', 'qd-config', 'qd-jogo', 't5-home', 't5-config', 't5-jogo', 'hf-home', 'hf-config', 'hf-jogo', 'net'];
   const RENDER = {};
   function ir(tela) {
     S.tela = tela;
@@ -1844,7 +1878,8 @@ button.dp-tok:active { transform: scale(0.95); }
   const FAIXAS = {
     'home': [4, 20], 'dd-home': [3, 20], 'imp-home': [4, 15], 'ter-home': [3, 16], 'des-home': [4, 16],
     'pto-home': [2, 10], 'lei-home': [4, 4], 'pp-home': [4, 16], 'cri-home': [2, 10], 'mb-home': [3, 8],
-    'em-home': [3, 20], 'dh-home': [3, 10], 'dp-home': [3, 10], 'um-home': [2, 10], 'qs-home': [2, 12], 'pal-home': [3, 8]
+    'em-home': [3, 20], 'dh-home': [3, 10], 'dp-home': [3, 10], 'um-home': [2, 10], 'qs-home': [2, 12], 'pal-home': [3, 8],
+    'qd-home': [3, 10], 't5-home': [2, 10], 'hf-home': [3, 10]
   };
   S.pessoas = LS.get('pessoas', null);
   RENDER.boas = function () {
@@ -1872,7 +1907,10 @@ button.dp-tok:active { transform: scale(0.95); }
       { tela: 'dp-home', cor: 'var(--dp)', arte: DP_SVG, nome: 'Descubra a Pergunta', desc: 'Revele palavras e responda com o mínimo de pistas', meta: `${DP_LISTA.length} perguntas · 3 a 10 pessoas`, rolando: DP.jogo && DP.jogo.fase !== 'fim' },
       { tela: 'um-home', cor: 'var(--um)', arte: UM_SVG, nome: 'De 1 a 100', desc: 'Encaixe palavras numa lista que vai de 1 a 100', meta: 'Cooperativo · 2 a 10 pessoas', rolando: UM.jogo && UM.jogo.fase !== 'fim' },
       { tela: 'qs-home', cor: 'var(--qs)', arte: QS_SVG, nome: 'Quem Sou Eu?', desc: 'Celular na testa, a roda dá as dicas', meta: `${fmtNum(totalPal)} palavras · 2 a 12 pessoas`, rolando: QS.jogo && QS.jogo.fase !== 'fim' },
-      { tela: 'pal-home', cor: 'var(--pal)', arte: PAL_SVG, nome: 'Palanque', desc: 'Candidatos malucos num debate absurdo', meta: `${PAL_CONT.personas.length} personagens · 3 a 8 pessoas`, rolando: PALQ.jogo && PALQ.jogo.fase !== 'fim' }
+      { tela: 'pal-home', cor: 'var(--pal)', arte: PAL_SVG, nome: 'Palanque', desc: 'Candidatos malucos num debate absurdo', meta: `${PAL_CONT.personas.length} personagens · 3 a 8 pessoas`, rolando: PALQ.jogo && PALQ.jogo.fase !== 'fim' },
+      { tela: 'qd-home', cor: 'var(--qd)', arte: QD_SVG, nome: 'Quem Disse?', desc: 'Descubra quem escreveu cada resposta', meta: `${QD_LISTA.length} perguntas · 3 a 10 pessoas`, rolando: QD.jogo && QD.jogo.fase !== 'fim' },
+      { tela: 't5-home', cor: 'var(--t5)', arte: T5_SVG, nome: 'Top 5', desc: 'Acerte o ranking secreto dos amigos', meta: `${T5_LISTA.length} temas · 2 a 10 pessoas`, rolando: T5.jogo && T5.jogo.fase !== 'fim' },
+      { tela: 'hf-home', cor: 'var(--hf)', arte: HF_SVG, nome: 'História Falsa', desc: 'Todos contam a verdade, menos um', meta: `${HF_LISTA.length} temas · 3 a 10 pessoas`, rolando: HF.jogo && HF.jogo.fase !== 'fim' }
     ];
     const tile = (g, nota) => `
       <button class="jogo-tile${nota ? ' fora' : ''}" style="--tile-cor:${g.cor}" data-acao="ir" data-tela="${g.tela}">
@@ -6556,6 +6594,580 @@ button.dp-tok:active { transform: scale(0.95); }
     'pal-sair': () => { palParar(); PALQ.jogo = null; palSalvar(); ir('pal-home'); }
   };
 
+  // =================== Quem Disse? ===================
+  const QD_SVG = `<svg class="arte-svg" viewBox="0 0 120 84" aria-hidden="true">
+    <path class="a1" d="M14 10 H78 Q88 10 88 20 V46 Q88 56 78 56 H40 L24 70 V56 H14 Q4 56 4 46 V20 Q4 10 14 10 Z"/>
+    <path class="a2" opacity=".35" d="M60 30 H106 Q116 30 116 40 V60 Q116 70 106 70 H100 V80 L88 70 H60 Q50 70 50 60 V40 Q50 30 60 30 Z"/>
+  </svg>`;
+  const QD_LISTA = QUEMDISSE.split('\n').map((l) => l.trim()).filter(Boolean);
+  const QD_RODADAS = [3, 5, 8];
+  const QD = { cfg: null, jogo: null, usadas: new Set(LS.get('qd.usadas', [])) };
+  (function () {
+    const c = Object.assign({ rodadas: 5 }, LS.get('qd.cfg', {}));
+    if (!QD_RODADAS.includes(c.rodadas)) c.rodadas = 5;
+    QD.cfg = c;
+    const j = LS.get('qd.jogo', null);
+    QD.jogo = j && Array.isArray(j.jogadores) && j.q ? j : null;
+  })();
+  const qdSalvar = () => { if (QD.jogo) LS.set('qd.jogo', QD.jogo); else LS.del('qd.jogo'); };
+  function qdSortear(j) { j.q = sortearSemRepetir(QD_LISTA, QD.usadas, (x) => x, j); LS.set('qd.usadas', [...QD.usadas]); }
+  function qdProxima(j) {
+    qdSortear(j);
+    Object.assign(j, { fase: 'pergunta', k: 0, respostas: {}, ordem: [], a: 0, acertos: [], ganhos: j.jogadores.map(() => 0) });
+  }
+  function qdNovo() {
+    const { nomes } = validarNomes(3);
+    QD.jogo = { jogadores: nomes.map((nome) => ({ nome, pontos: 0 })), total: QD.cfg.rodadas, rodada: 1, deck: null, pos: 0 };
+    qdProxima(QD.jogo);
+    qdSalvar();
+    ir('qd-jogo');
+  }
+  function rankingHtml(jogadores, ganhos) {
+    const ord = jogadores.map((p, i) => ({ p, i })).sort((a, b) => b.p.pontos - a.p.pontos);
+    return `<ol class="ranking">${ord.map(({ p, i }) => `<li><span>${esc(p.nome)}${ganhos && ganhos[i] ? `<small>+${ganhos[i]}</small>` : ''}</span><b>${p.pontos}</b></li>`).join('')}</ol>`;
+  }
+  function fimJogoHtml(j, rodadasTxt, frase, acaoRevanche, acaoSair) {
+    const ord = j.jogadores.slice().sort((a, b) => b.pontos - a.pontos);
+    const max = ord[0].pontos;
+    const venc = ord.filter((p) => p.pontos === max);
+    return `
+      <div class="grupo" style="gap:8px">
+        <p class="eyebrow">Fim de jogo · ${rodadasTxt}</p>
+        <h2 class="vitima">${esc(juntarNomes(venc.map((p) => p.nome)))}</h2>
+        <p class="lema">${frase(venc.length > 1)}, com ${max} ${max === 1 ? 'ponto' : 'pontos'}.</p>
+      </div>
+      <ol class="ranking">${ord.map((p) => `<li class="${p.pontos === max ? 'destaque' : ''}"><span>${esc(p.nome)}</span><b>${p.pontos}</b></li>`).join('')}</ol>
+      <button class="btn btn-prim btn-grande" data-acao="${acaoRevanche}">Jogar de novo<span class="sub">mesmas pessoas</span></button>
+      <button class="btn btn-fantasma" data-acao="${acaoSair}">Início</button>`;
+  }
+
+  RENDER['qd-home'] = function () {
+    const j = QD.jogo, rolando = j && j.fase !== 'fim';
+    $('#t-qd-home').innerHTML = homeHtml({
+      id: 'qd', arte: QD_SVG, titulo: '<span>Quem</span><span>Disse?</span>',
+      lema: 'Todo mundo responde sobre si mesmo, escondido. Descubra quem escreveu cada resposta.',
+      stats: `<b>${QD_LISTA.length}</b> perguntas · 3 a 10 pessoas`,
+      passos: [
+        'Aparece uma pergunta sobre a vida de cada um, tipo "um talento inútil que você tem".',
+        'O celular passa pela roda e cada um escreve a sua resposta, escondido.',
+        'As respostas aparecem uma por vez, sem nome. No 3, todo mundo aponta para quem acha que escreveu.',
+        'Quem acerta ganha 1 ponto. O autor ganha 1 ponto para cada pessoa que errou.'
+      ],
+      rolando, sub: rolando ? `Rodada ${j.rodada} de ${j.total}` : '', extra: true
+    });
+  };
+  RENDER['qd-config'] = function () {
+    const c = QD.cfg;
+    $('#t-qd-config').innerHTML = `<div class="conteudo">
+      <header class="barra">
+        <button class="btn-icone" data-acao="ir" data-tela="qd-home" aria-label="Voltar">‹</button>
+        <h2>Novo jogo</h2>
+      </header>
+      ${jogadoresHtml()}
+      <div class="grupo">
+        <h3 class="rotulo">Perguntas</h3>
+        <div class="segmentos">${QD_RODADAS.map((n) => `<button class="seg" data-acao="qd-rodadas" data-v="${n}" aria-pressed="${c.rodadas === n}">${n}</button>`).join('')}</div>
+      </div>
+      <div class="rodape-fixo">
+        <button class="btn btn-prim btn-grande" id="qd-comecar" data-acao="qd-comecar">Começar<span class="sub" id="qd-sub"></span></button>
+        <p class="aviso" id="qd-aviso" role="status"></p>
+      </div>
+    </div>`;
+    qdRodape();
+  };
+  function qdRodape() {
+    const btn = $('#qd-comecar');
+    if (!btn) return;
+    const { nomes, aviso } = validarNomes(3);
+    btn.disabled = !!aviso;
+    $('#qd-sub').textContent = `${nomes.length} pessoas · ${QD.cfg.rodadas} perguntas`;
+    $('#qd-aviso').textContent = aviso;
+    const q = $('#' + S.tela + '-qtd-jog'); if (q) q.textContent = `${nomes.length} de ${DD_MAX_JOG}`;
+  }
+  RODAPE['qd-config'] = qdRodape;
+
+  RENDER['qd-jogo'] = function () {
+    const j = QD.jogo;
+    if (!j) { ir('qd-home'); return; }
+    const tela = $('#t-qd-jogo');
+    const topo = topoJogo('qd-home', `Quem Disse? · rodada <b>${j.rodada}</b> de ${j.total}`);
+    const carta = `<article class="mb-carta"><p>${esc(j.q)}</p></article>`;
+    const n = j.jogadores.length;
+    let h = '';
+    if (j.fase === 'pergunta') {
+      h = `${topo}${carta}
+        <p class="instr">Leiam a pergunta. O celular vai passar por todo mundo, e cada um responde sobre si mesmo, escondido.</p>
+        <div class="linha-btns" style="margin-top:auto">
+          <button class="btn" data-acao="qd-trocar">Trocar pergunta</button>
+          <button class="btn btn-prim" data-acao="qd-escrever">Começar</button>
+        </div>`;
+    } else if (j.fase === 'escrever-passe') {
+      const p = j.jogadores[j.k];
+      h = `${topo}
+        <div class="passe">
+          <p class="eyebrow">Hora de responder · ${j.k + 1} de ${n}</p>
+          <p class="instr">Passe o celular para</p>
+          <h2 class="vez-time" style="color:var(--acento)">${esc(p.nome)}</h2>
+          <p class="instr">Responda com sinceridade, mas sem se entregar demais.</p>
+        </div>
+        <button class="btn btn-prim btn-grande" style="margin-top:auto" data-acao="qd-sou">Sou ${esc(p.nome)}</button>`;
+    } else if (j.fase === 'escrever') {
+      const p = j.jogadores[j.k];
+      h = `${topo}
+        <p class="eyebrow">${esc(p.nome)}, só você está vendo</p>
+        ${carta}
+        <div class="grupo">
+          <label class="rotulo" for="qd-resp">Sua resposta</label>
+          <input id="qd-resp" class="campo-texto" maxlength="80" autocomplete="off" placeholder="Sobre você" value="">
+          <p class="aviso" id="qd-erro" role="status"></p>
+        </div>
+        <button class="btn btn-prim btn-grande" style="margin-top:auto" data-acao="qd-enviar">Enviar e esconder</button>`;
+    } else if (j.fase === 'adivinhar' || j.fase === 'revelado') {
+      const dono = j.ordem[j.a];
+      const txt = j.respostas[dono];
+      const rev = j.fase === 'revelado';
+      h = `${topo}
+        <p class="eyebrow">Resposta ${j.a + 1} de ${j.ordem.length}</p>
+        <article class="mb-carta"><p class="instr" style="margin:0 0 6px">${esc(j.q)}</p><p><b class="lacuna-cheia">${esc(txt)}</b></p></article>`;
+      if (!rev) {
+        h += `<p class="instr">Leia em voz alta. Quem escreveu também aponta, para não se entregar. No 3, todo mundo aponta para quem acha que escreveu.</p>
+          <button class="btn" data-acao="qd-contar">Contar 3, 2, 1</button>
+          <button class="btn btn-prim btn-grande" style="margin-top:auto" data-acao="qd-revelar">Revelar quem escreveu</button>`;
+      } else {
+        h += `<div class="grupo" style="gap:4px"><p class="eyebrow">Quem escreveu</p><h2 class="vez-time" style="color:var(--acento)">${esc(j.jogadores[dono].nome)}</h2></div>
+          <div class="grupo"><h3 class="rotulo">Quem acertou?</h3>
+            <div class="mb-opcoes">${j.jogadores.map((p, i) => i === dono ? '' : `<button class="voto mb-op" data-acao="qd-acertou" data-i="${i}" aria-pressed="${j.acertos.includes(i)}"><span class="vn">${esc(p.nome)}</span></button>`).join('')}</div>
+            <p class="instr" style="font-size:.88rem">${esc(j.jogadores[dono].nome)} ganha 1 ponto para cada pessoa que errou: ${n - 1 - j.acertos.length} agora.</p>
+          </div>
+          <button class="btn btn-prim btn-grande" data-acao="qd-proxima-resp">${j.a >= j.ordem.length - 1 ? 'Ver placar' : 'Próxima resposta'}</button>`;
+      }
+    } else if (j.fase === 'resultado') {
+      h = `${topo}
+        <div class="grupo" style="gap:6px"><p class="eyebrow">Fim da rodada</p><h2 class="resultado-titulo">Placar</h2></div>
+        ${carta}
+        <div class="mb-rev">${j.ordem.map((i) => `<div class="mb-item"><div class="mb-item-topo"><span class="mb-texto">${esc(j.respostas[i])}</span><span class="mb-autor">${esc(j.jogadores[i].nome)}</span></div></div>`).join('')}</div>
+        ${rankingHtml(j.jogadores, j.ganhos)}
+        <button class="btn btn-prim btn-grande" data-acao="qd-proxima">${j.rodada >= j.total ? 'Ver resultado' : 'Próxima pergunta'}</button>`;
+    } else if (j.fase === 'fim') {
+      h = fimJogoHtml(j, `${j.total} perguntas`, (v) => v ? 'conhecem o grupo como ninguém' : 'conhece o grupo como ninguém', 'qd-revanche', 'qd-sair');
+    }
+    tela.innerHTML = h;
+    if (j.fase === 'escrever') { const el = $('#qd-resp'); if (el) el.focus(); }
+  };
+  function qdRender() { const sc = $('#t-qd-jogo').scrollTop; RENDER['qd-jogo'](); $('#t-qd-jogo').scrollTop = sc; }
+  const ACOES_QD = {
+    'qd-continuar': () => { if (QD.jogo) ir('qd-jogo'); },
+    'qd-rodadas': (b) => { QD.cfg.rodadas = +b.dataset.v; LS.set('qd.cfg', QD.cfg); RENDER['qd-config'](); },
+    'qd-comecar': () => { audio(); qdNovo(); },
+    'qd-trocar': () => { qdSortear(QD.jogo); qdSalvar(); RENDER['qd-jogo'](); },
+    'qd-escrever': () => { const j = QD.jogo; j.fase = 'escrever-passe'; j.k = 0; qdSalvar(); RENDER['qd-jogo'](); },
+    'qd-sou': () => { QD.jogo.fase = 'escrever'; vibrar(30); RENDER['qd-jogo'](); },
+    'qd-enviar': () => {
+      const j = QD.jogo, el = $('#qd-resp');
+      if (!el || j.fase !== 'escrever') return;
+      const txt = el.value.trim().replace(/\s+/g, ' ').slice(0, 80);
+      if (!txt) { const e = $('#qd-erro'); if (e) e.textContent = 'Escreva alguma coisa.'; el.focus(); return; }
+      j.respostas[j.k] = txt;
+      j.k++;
+      if (j.k < j.jogadores.length) j.fase = 'escrever-passe';
+      else { j.ordem = embaralhar(j.jogadores.map((_, i) => i)); j.a = 0; j.acertos = []; j.fase = 'adivinhar'; }
+      SOM.contagem();
+      qdSalvar(); RENDER['qd-jogo']();
+    },
+    'qd-contar': () => contagemRegressiva(() => {}),
+    'qd-revelar': () => { const j = QD.jogo; j.fase = 'revelado'; j.acertos = []; SOM.ja(); vibrar(40); qdSalvar(); RENDER['qd-jogo'](); },
+    'qd-acertou': (b) => {
+      const j = QD.jogo, i = +b.dataset.i;
+      j.acertos = j.acertos.includes(i) ? j.acertos.filter((x) => x !== i) : j.acertos.concat(i);
+      qdSalvar(); qdRender();
+    },
+    'qd-proxima-resp': () => {
+      const j = QD.jogo, dono = j.ordem[j.a];
+      const erros = j.jogadores.length - 1 - j.acertos.length;
+      j.acertos.forEach((i) => { j.jogadores[i].pontos++; j.ganhos[i]++; });
+      j.jogadores[dono].pontos += erros; j.ganhos[dono] += erros;
+      if (j.a >= j.ordem.length - 1) { j.fase = 'resultado'; SOM.vitoria(); }
+      else { j.a++; j.acertos = []; j.fase = 'adivinhar'; }
+      qdSalvar(); RENDER['qd-jogo'](); $('#t-qd-jogo').scrollTop = 0;
+    },
+    'qd-proxima': () => {
+      const j = QD.jogo;
+      if (j.rodada >= j.total) { j.fase = 'fim'; qdSalvar(); RENDER['qd-jogo'](); SOM.vitoria(); confete(); return; }
+      j.rodada++; qdProxima(j); qdSalvar(); RENDER['qd-jogo'](); $('#t-qd-jogo').scrollTop = 0;
+    },
+    'qd-revanche': () => { const j = QD.jogo; j.jogadores.forEach((p) => { p.pontos = 0; }); j.rodada = 1; qdProxima(j); qdSalvar(); RENDER['qd-jogo'](); },
+    'qd-sair': () => { QD.jogo = null; qdSalvar(); ir('qd-home'); }
+  };
+
+  // =================== Top 5 ===================
+  const T5_SVG = `<svg class="arte-svg" viewBox="0 0 120 84" aria-hidden="true">
+    <rect class="a1" x="44" y="14" width="32" height="66" rx="4"/>
+    <rect class="a1" x="8" y="34" width="32" height="46" rx="4" opacity=".75"/>
+    <rect class="a1" x="80" y="48" width="32" height="32" rx="4" opacity=".55"/>
+    <path class="a2" opacity=".35" d="M60 2 L64 10 L72 11 L66 16 L68 24 L60 20 L52 24 L54 16 L48 11 L56 10 Z"/>
+  </svg>`;
+  const T5_LISTA = TOP5.split('\n').map((l) => l.trim()).filter(Boolean).map((l) => { const p = l.split('|').map((x) => x.trim()); return { tema: p[0], itens: p.slice(1, 6) }; }).filter((x) => x.itens.length === 5);
+  const T5_VOLTAS = [1, 2];
+  const T5 = { cfg: null, jogo: null, usadas: new Set(LS.get('t5.usadas', [])), sel: [] };
+  (function () {
+    const c = Object.assign({ voltas: 1 }, LS.get('t5.cfg', {}));
+    if (!T5_VOLTAS.includes(c.voltas)) c.voltas = 1;
+    T5.cfg = c;
+    const j = LS.get('t5.jogo', null);
+    T5.jogo = j && Array.isArray(j.jogadores) && j.item ? j : null;
+  })();
+  const t5Salvar = () => { if (T5.jogo) LS.set('t5.jogo', T5.jogo); else LS.del('t5.jogo'); };
+  function t5Sortear(j) {
+    const it = sortearSemRepetir(T5_LISTA, T5.usadas, (x) => x.tema, j);
+    LS.set('t5.usadas', [...T5.usadas]);
+    j.item = { tema: it.tema, itens: embaralhar(it.itens.slice()) };
+  }
+  const t5Acertos = (a, b) => a.reduce((s, x, i) => s + (b && b[i] === x ? 1 : 0), 0);
+  function t5Proxima(j) {
+    t5Sortear(j);
+    const n = j.jogadores.length;
+    j.ordem = Array.from({ length: n - 1 }, (_, k) => (j.dono + 1 + k) % n);
+    Object.assign(j, { fase: 'tema', k: 0, secreta: null, palpites: {}, ganhos: j.jogadores.map(() => 0) });
+    T5.sel = [];
+  }
+  function t5Novo() {
+    const { nomes } = validarNomes(2);
+    const n = nomes.length;
+    T5.jogo = { jogadores: nomes.map((nome) => ({ nome, pontos: 0 })), total: T5.cfg.voltas * n, rodada: 1, dono: Math.floor(Math.random() * n), deck: null, pos: 0 };
+    t5Proxima(T5.jogo);
+    t5Salvar();
+    ir('t5-jogo');
+  }
+  // Lista para tocar na ordem: o primeiro toque é o 1º lugar
+  function t5OrdenarHtml(itens, sel, acao) {
+    return `<div class="t5-lista">${itens.map((it, i) => {
+      const pos = sel.indexOf(i);
+      return `<button class="voto t5-item" data-acao="${acao}" data-i="${i}" aria-pressed="${pos >= 0}"><span class="t5-num">${pos >= 0 ? pos + 1 + 'º' : ''}</span><span class="vn">${esc(it)}</span></button>`;
+    }).join('')}</div>`;
+  }
+  function t5RankHtml(itens, ordem, ref) {
+    return `<ol class="t5-rank">${ordem.map((i, pos) => `<li class="${ref && ref[pos] === i ? 'certo' : ''}"><span class="t5-num">${pos + 1}º</span><span>${esc(itens[i])}</span></li>`).join('')}</ol>`;
+  }
+  const t5Tema = (item) => `<article class="mb-carta"><p class="instr" style="margin:0 0 4px">Do que mais gosta (1º) ao que menos gosta (5º)</p><p><b>${esc(item.tema)}</b></p></article>`;
+
+  RENDER['t5-home'] = function () {
+    const j = T5.jogo, rolando = j && j.fase !== 'fim';
+    $('#t-t5-home').innerHTML = homeHtml({
+      id: 't5', arte: T5_SVG, titulo: '<span>Top</span><span>5</span>',
+      lema: 'Você conhece mesmo os seus amigos? Acerte o ranking secreto de cada um.',
+      stats: `<b>${T5_LISTA.length}</b> temas · 2 a 10 pessoas`,
+      passos: [
+        'A cada rodada, uma pessoa recebe um tema com 5 opções, tipo "sabores de pizza".',
+        'Ela ordena escondido, do que mais gosta ao que menos gosta.',
+        'O celular passa pelos outros, e cada um tenta acertar a ordem dessa pessoa.',
+        'Cada posição certa vale 1 ponto. A vez muda a cada rodada e, no fim, vence quem fez mais pontos.'
+      ],
+      rolando, sub: rolando ? `Rodada ${j.rodada} de ${j.total}` : '', extra: true
+    });
+  };
+  RENDER['t5-config'] = function () {
+    const c = T5.cfg;
+    $('#t-t5-config').innerHTML = `<div class="conteudo">
+      <header class="barra">
+        <button class="btn-icone" data-acao="ir" data-tela="t5-home" aria-label="Voltar">‹</button>
+        <h2>Novo jogo</h2>
+      </header>
+      ${jogadoresHtml()}
+      <div class="grupo">
+        <h3 class="rotulo">Vez de cada pessoa</h3>
+        <div class="segmentos">${T5_VOLTAS.map((n) => `<button class="seg" data-acao="t5-voltas" data-v="${n}" aria-pressed="${c.voltas === n}">${n === 1 ? '1 vez' : n + ' vezes'}</button>`).join('')}</div>
+      </div>
+      <div class="rodape-fixo">
+        <button class="btn btn-prim btn-grande" id="t5-comecar" data-acao="t5-comecar">Começar<span class="sub" id="t5-sub"></span></button>
+        <p class="aviso" id="t5-aviso" role="status"></p>
+      </div>
+    </div>`;
+    t5Rodape();
+  };
+  function t5Rodape() {
+    const btn = $('#t5-comecar');
+    if (!btn) return;
+    const { nomes, aviso } = validarNomes(2);
+    btn.disabled = !!aviso;
+    $('#t5-sub').textContent = `${nomes.length} pessoas · ${nomes.length * T5.cfg.voltas} rodadas`;
+    $('#t5-aviso').textContent = aviso;
+    const q = $('#' + S.tela + '-qtd-jog'); if (q) q.textContent = `${nomes.length} de ${DD_MAX_JOG}`;
+  }
+  RODAPE['t5-config'] = t5Rodape;
+
+  RENDER['t5-jogo'] = function () {
+    const j = T5.jogo;
+    if (!j) { ir('t5-home'); return; }
+    const tela = $('#t-t5-jogo');
+    const topo = topoJogo('t5-home', `Top 5 · rodada <b>${j.rodada}</b> de ${j.total}`);
+    const dono = j.jogadores[j.dono];
+    let h = '';
+    if (j.fase === 'tema') {
+      h = `${topo}
+        <div class="grupo" style="gap:4px"><p class="eyebrow">O ranking desta rodada é de</p><h2 class="vez-time" style="color:var(--acento)">${esc(dono.nome)}</h2></div>
+        ${t5Tema(j.item)}
+        <ul class="t5-opcoes">${j.item.itens.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+        <div class="linha-btns" style="margin-top:auto">
+          <button class="btn" data-acao="t5-trocar">Trocar tema</button>
+          <button class="btn btn-prim" data-acao="t5-iniciar">Começar</button>
+        </div>`;
+    } else if (j.fase === 'dono-passe' || j.fase === 'palpite-passe') {
+      const dn = j.fase === 'dono-passe';
+      const alvo = dn ? dono : j.jogadores[j.ordem[j.k]];
+      h = `${topo}
+        <div class="passe">
+          <p class="eyebrow">${dn ? 'Ranking secreto' : `Palpite · ${j.k + 1} de ${j.ordem.length}`}</p>
+          <p class="instr">Passe o celular para</p>
+          <h2 class="vez-time" style="color:var(--acento)">${esc(alvo.nome)}</h2>
+          <p class="instr">${dn ? 'Monte o seu ranking sem ninguém ver.' : `Tente adivinhar a ordem de ${esc(dono.nome)}.`}</p>
+        </div>
+        <button class="btn btn-prim btn-grande" style="margin-top:auto" data-acao="t5-sou">Sou ${esc(alvo.nome)}</button>`;
+    } else if (j.fase === 'dono-ordenar' || j.fase === 'palpite') {
+      const dn = j.fase === 'dono-ordenar';
+      const quem = dn ? dono : j.jogadores[j.ordem[j.k]];
+      h = `${topo}
+        <p class="eyebrow">${esc(quem.nome)}, ${dn ? 'o seu ranking' : `qual é o ranking de ${esc(dono.nome)}?`}</p>
+        ${t5Tema(j.item)}
+        <p class="instr">Toque na ordem: o primeiro toque é o 1º lugar. Toque de novo para tirar.</p>
+        ${t5OrdenarHtml(j.item.itens, T5.sel, 't5-tap')}
+        <div class="rodape-fixo">
+          <button class="btn btn-prim btn-grande" data-acao="t5-confirmar" ${T5.sel.length < 5 ? 'disabled' : ''}>${T5.sel.length < 5 ? `Faltam ${5 - T5.sel.length}` : 'Confirmar e esconder'}</button>
+        </div>`;
+    } else if (j.fase === 'resultado') {
+      h = `${topo}
+        <div class="grupo" style="gap:6px"><p class="eyebrow">O ranking de ${esc(dono.nome)}</p><h2 class="resultado-titulo">${esc(j.item.tema)}</h2></div>
+        ${t5RankHtml(j.item.itens, j.secreta)}
+        <div class="mb-rev">${j.ordem.map((i) => {
+          const p = j.palpites[i], ac = t5Acertos(j.secreta, p);
+          return `<div class="mb-item"><div class="mb-item-topo"><span class="mb-texto">${p.map((x) => esc(j.item.itens[x])).join(' · ')}</span><span class="mb-autor">${esc(j.jogadores[i].nome)} · ${ac} ${ac === 1 ? 'acerto' : 'acertos'}</span></div></div>`;
+        }).join('')}</div>
+        <div class="grupo"><h3 class="rotulo">Placar</h3>${rankingHtml(j.jogadores, j.ganhos)}</div>
+        <button class="btn btn-prim btn-grande" data-acao="t5-proxima">${j.rodada >= j.total ? 'Ver resultado' : `Próxima rodada<span class="sub">vez de ${esc(j.jogadores[(j.dono + 1) % j.jogadores.length].nome)}</span>`}</button>`;
+    } else if (j.fase === 'fim') {
+      h = fimJogoHtml(j, `${j.total} rodadas`, (v) => v ? 'são quem mais conhece o grupo' : 'é quem mais conhece o grupo', 't5-revanche', 't5-sair');
+    }
+    tela.innerHTML = h;
+  };
+  function t5Render() { const sc = $('#t-t5-jogo').scrollTop; RENDER['t5-jogo'](); $('#t-t5-jogo').scrollTop = sc; }
+  function t5Tocar(sel, i) {
+    const pos = sel.indexOf(i);
+    if (pos >= 0) sel.splice(pos, 1); else if (sel.length < 5) sel.push(i);
+    SOM.tique();
+  }
+  const ACOES_T5 = {
+    't5-continuar': () => { if (T5.jogo) ir('t5-jogo'); },
+    't5-voltas': (b) => { T5.cfg.voltas = +b.dataset.v; LS.set('t5.cfg', T5.cfg); RENDER['t5-config'](); },
+    't5-comecar': () => { audio(); t5Novo(); },
+    't5-trocar': () => { t5Sortear(T5.jogo); t5Salvar(); RENDER['t5-jogo'](); },
+    't5-iniciar': () => { T5.jogo.fase = 'dono-passe'; t5Salvar(); RENDER['t5-jogo'](); },
+    't5-sou': () => { const j = T5.jogo; j.fase = j.fase === 'dono-passe' ? 'dono-ordenar' : 'palpite'; T5.sel = []; vibrar(30); RENDER['t5-jogo'](); },
+    't5-tap': (b) => { t5Tocar(T5.sel, +b.dataset.i); t5Render(); },
+    't5-confirmar': () => {
+      const j = T5.jogo;
+      if (T5.sel.length !== 5) return;
+      if (j.fase === 'dono-ordenar') { j.secreta = T5.sel.slice(); j.k = 0; j.fase = 'palpite-passe'; }
+      else if (j.fase === 'palpite') {
+        j.palpites[j.ordem[j.k]] = T5.sel.slice();
+        j.k++;
+        if (j.k < j.ordem.length) j.fase = 'palpite-passe';
+        else {
+          j.ordem.forEach((i) => { const ac = t5Acertos(j.secreta, j.palpites[i]); j.jogadores[i].pontos += ac; j.ganhos[i] = ac; });
+          j.fase = 'resultado'; SOM.vitoria(); vibrar(60);
+        }
+      }
+      T5.sel = [];
+      SOM.contagem();
+      t5Salvar(); RENDER['t5-jogo'](); $('#t-t5-jogo').scrollTop = 0;
+    },
+    't5-proxima': () => {
+      const j = T5.jogo;
+      if (j.rodada >= j.total) { j.fase = 'fim'; t5Salvar(); RENDER['t5-jogo'](); SOM.vitoria(); confete(); return; }
+      j.rodada++; j.dono = (j.dono + 1) % j.jogadores.length;
+      t5Proxima(j); t5Salvar(); RENDER['t5-jogo'](); $('#t-t5-jogo').scrollTop = 0;
+    },
+    't5-revanche': () => { const j = T5.jogo; j.jogadores.forEach((p) => { p.pontos = 0; }); j.rodada = 1; t5Proxima(j); t5Salvar(); RENDER['t5-jogo'](); },
+    't5-sair': () => { T5.jogo = null; t5Salvar(); ir('t5-home'); }
+  };
+
+  // =================== História Falsa ===================
+  const HF_SVG = `<svg class="arte-svg" viewBox="0 0 120 84" aria-hidden="true">
+    <circle class="a1" cx="40" cy="42" r="30"/>
+    <path class="a1" d="M64 38 L116 30 L116 40 L64 50 Z"/>
+    <circle class="a2" opacity=".35" cx="30" cy="34" r="5"/>
+    <path class="a2" opacity=".35" d="M24 56 Q40 66 54 54" fill="none" stroke-width="5" stroke="currentColor"/>
+  </svg>`;
+  const HF_LISTA = HISTORIAS.split('\n').map((l) => l.trim()).filter(Boolean);
+  const HF_RODADAS = [3, 5, 8];
+  const HF = { cfg: null, jogo: null, usadas: new Set(LS.get('hf.usadas', [])) };
+  (function () {
+    const c = Object.assign({ rodadas: 5 }, LS.get('hf.cfg', {}));
+    if (!HF_RODADAS.includes(c.rodadas)) c.rodadas = 5;
+    HF.cfg = c;
+    const j = LS.get('hf.jogo', null);
+    HF.jogo = j && Array.isArray(j.jogadores) && j.q ? j : null;
+  })();
+  const hfSalvar = () => { if (HF.jogo) LS.set('hf.jogo', HF.jogo); else LS.del('hf.jogo'); };
+  function hfSortear(j) { j.q = sortearSemRepetir(HF_LISTA, HF.usadas, (x) => x, j); LS.set('hf.usadas', [...HF.usadas]); }
+  function hfProxima(j) {
+    hfSortear(j);
+    const n = j.jogadores.length;
+    const ini = Math.floor(Math.random() * n);
+    Object.assign(j, { fase: 'tema', k: 0, mentiroso: Math.floor(Math.random() * n), fala: Array.from({ length: n }, (_, k) => (ini + k) % n), acusado: null, ganhos: j.jogadores.map(() => 0) });
+  }
+  function hfNovo() {
+    const { nomes } = validarNomes(3);
+    HF.jogo = { jogadores: nomes.map((nome) => ({ nome, pontos: 0 })), total: HF.cfg.rodadas, rodada: 1, deck: null, pos: 0 };
+    hfProxima(HF.jogo);
+    hfSalvar();
+    ir('hf-jogo');
+  }
+  const hfCarta = (q) => `<article class="mb-carta"><p class="instr" style="margin:0 0 4px">Conte uma história sobre</p><p><b>${esc(q)}</b></p></article>`;
+  function hfPapelHtml(mentira) {
+    return mentira
+      ? `<div class="segredo impostor"><span class="sg-nota">Nesta rodada você é</span><span class="sg-palavra">Mentiroso</span><span class="sg-nota">Invente uma história sobre o tema e conte como se fosse verdade.</span></div>`
+      : `<div class="segredo"><span class="sg-nota">Nesta rodada você conta</span><span class="sg-palavra">A verdade</span><span class="sg-nota">Conte uma história real sua sobre o tema. Pode caprichar nos detalhes.</span></div>`;
+  }
+
+  RENDER['hf-home'] = function () {
+    const j = HF.jogo, rolando = j && j.fase !== 'fim';
+    $('#t-hf-home').innerHTML = homeHtml({
+      id: 'hf', arte: HF_SVG, titulo: '<span>História</span><span>Falsa</span>',
+      lema: 'Todo mundo conta uma história real. Menos um, que inventa tudo.',
+      stats: `<b>${HF_LISTA.length}</b> temas · 3 a 10 pessoas`,
+      passos: [
+        'Aparece um tema, tipo "a vez que você passou mais vergonha em público".',
+        'O celular passa pela roda e mostra o papel de cada um. Só uma pessoa é o mentiroso.',
+        'Cada um conta a sua história. O mentiroso inventa a dele. Vale fazer perguntas.',
+        'No 3, todo mundo aponta para o mentiroso. Se o grupo acertar, todos ganham 1 ponto. Se errar, o mentiroso ganha 2.'
+      ],
+      rolando, sub: rolando ? `Rodada ${j.rodada} de ${j.total}` : '', extra: true
+    });
+  };
+  RENDER['hf-config'] = function () {
+    const c = HF.cfg;
+    $('#t-hf-config').innerHTML = `<div class="conteudo">
+      <header class="barra">
+        <button class="btn-icone" data-acao="ir" data-tela="hf-home" aria-label="Voltar">‹</button>
+        <h2>Novo jogo</h2>
+      </header>
+      ${jogadoresHtml()}
+      <div class="grupo">
+        <h3 class="rotulo">Rodadas</h3>
+        <div class="segmentos">${HF_RODADAS.map((n) => `<button class="seg" data-acao="hf-rodadas" data-v="${n}" aria-pressed="${c.rodadas === n}">${n}</button>`).join('')}</div>
+      </div>
+      <div class="rodape-fixo">
+        <button class="btn btn-prim btn-grande" id="hf-comecar" data-acao="hf-comecar">Começar<span class="sub" id="hf-sub"></span></button>
+        <p class="aviso" id="hf-aviso" role="status"></p>
+      </div>
+    </div>`;
+    hfRodape();
+  };
+  function hfRodape() {
+    const btn = $('#hf-comecar');
+    if (!btn) return;
+    const { nomes, aviso } = validarNomes(3);
+    btn.disabled = !!aviso;
+    $('#hf-sub').textContent = `${nomes.length} pessoas · ${HF.cfg.rodadas} rodadas`;
+    $('#hf-aviso').textContent = aviso;
+    const q = $('#' + S.tela + '-qtd-jog'); if (q) q.textContent = `${nomes.length} de ${DD_MAX_JOG}`;
+  }
+  RODAPE['hf-config'] = hfRodape;
+
+  RENDER['hf-jogo'] = function () {
+    const j = HF.jogo;
+    if (!j) { ir('hf-home'); return; }
+    const tela = $('#t-hf-jogo');
+    const topo = topoJogo('hf-home', `História Falsa · rodada <b>${j.rodada}</b> de ${j.total}`);
+    const n = j.jogadores.length;
+    let h = '';
+    if (j.fase === 'tema') {
+      h = `${topo}${hfCarta(j.q)}
+        <p class="instr">Leiam o tema. Cada um vai ver o seu papel escondido: verdade ou mentira.</p>
+        <div class="linha-btns" style="margin-top:auto">
+          <button class="btn" data-acao="hf-trocar">Trocar tema</button>
+          <button class="btn btn-prim" data-acao="hf-papeis">Ver os papéis</button>
+        </div>`;
+    } else if (j.fase === 'papel-passe') {
+      const p = j.jogadores[j.k];
+      h = `${topo}
+        <div class="passe">
+          <p class="eyebrow">Papéis · ${j.k + 1} de ${n}</p>
+          <p class="instr">Passe o celular para</p>
+          <h2 class="vez-time" style="color:var(--acento)">${esc(p.nome)}</h2>
+          <p class="instr">Veja o seu papel sem ninguém olhar.</p>
+        </div>
+        <button class="btn btn-prim btn-grande" style="margin-top:auto" data-acao="hf-sou">Sou ${esc(p.nome)}</button>`;
+    } else if (j.fase === 'papel') {
+      h = `${topo}
+        <p class="eyebrow">${esc(j.jogadores[j.k].nome)}</p>
+        ${hfCarta(j.q)}
+        ${hfPapelHtml(j.k === j.mentiroso)}
+        <button class="btn btn-prim btn-grande" style="margin-top:auto" data-acao="hf-visto">Entendi, esconder</button>`;
+    } else if (j.fase === 'contar') {
+      h = `${topo}${hfCarta(j.q)}
+        <div class="grupo"><h3 class="rotulo">Ordem das histórias</h3>
+          <ol class="t5-rank">${j.fala.map((i, k) => `<li><span class="t5-num">${k + 1}º</span><span>${esc(j.jogadores[i].nome)}</span></li>`).join('')}</ol>
+        </div>
+        <p class="instr">Cada um conta a sua história. Depois, vale fazer perguntas para pegar o mentiroso.</p>
+        <button class="btn btn-prim btn-grande" style="margin-top:auto" data-acao="hf-votar">Ir para a votação</button>`;
+    } else if (j.fase === 'votar') {
+      h = `${topo}
+        <div class="grupo" style="gap:4px"><p class="eyebrow">Votação</p>
+          <p class="instr">No 3, todo mundo aponta para quem acha que mentiu. Depois, toque em quem levou mais votos.</p></div>
+        <button class="btn" data-acao="hf-contar">Contar 3, 2, 1</button>
+        <div class="mb-opcoes">${j.jogadores.map((p, i) => `<button class="voto mb-op" data-acao="hf-acusar" data-i="${i}" aria-pressed="${j.acusado === i}"><span class="vn">${esc(p.nome)}</span></button>`).join('')}</div>
+        <div class="rodape-fixo"><button class="btn btn-prim btn-grande" data-acao="hf-revelar" ${j.acusado == null ? 'disabled' : ''}>${j.acusado == null ? 'Toque no mais votado' : 'Revelar o mentiroso'}</button></div>`;
+    } else if (j.fase === 'resultado') {
+      const pegou = j.acusado === j.mentiroso;
+      h = `${topo}
+        <div class="grupo" style="gap:6px"><p class="eyebrow">${pegou ? 'Pegaram o mentiroso!' : 'O mentiroso escapou!'}</p>
+          <h2 class="resultado-titulo">${esc(j.jogadores[j.mentiroso].nome)} inventou tudo</h2>
+          <p class="instr">${pegou ? 'Todo mundo menos o mentiroso ganha 1 ponto.' : `${esc(j.jogadores[j.acusado].nome)} foi acusado sem culpa. O mentiroso ganha 2 pontos.`}</p></div>
+        ${hfCarta(j.q)}
+        <div class="grupo"><h3 class="rotulo">Placar</h3>${rankingHtml(j.jogadores, j.ganhos)}</div>
+        <button class="btn btn-prim btn-grande" data-acao="hf-proxima">${j.rodada >= j.total ? 'Ver resultado' : 'Próxima rodada'}</button>`;
+    } else if (j.fase === 'fim') {
+      h = fimJogoHtml(j, `${j.total} rodadas`, (v) => v ? 'são os melhores contadores de história' : 'é o melhor contador de história', 'hf-revanche', 'hf-sair');
+    }
+    tela.innerHTML = h;
+  };
+  const ACOES_HF = {
+    'hf-continuar': () => { if (HF.jogo) ir('hf-jogo'); },
+    'hf-rodadas': (b) => { HF.cfg.rodadas = +b.dataset.v; LS.set('hf.cfg', HF.cfg); RENDER['hf-config'](); },
+    'hf-comecar': () => { audio(); hfNovo(); },
+    'hf-trocar': () => { hfSortear(HF.jogo); hfSalvar(); RENDER['hf-jogo'](); },
+    'hf-papeis': () => { const j = HF.jogo; j.fase = 'papel-passe'; j.k = 0; hfSalvar(); RENDER['hf-jogo'](); },
+    'hf-sou': () => { HF.jogo.fase = 'papel'; vibrar(30); RENDER['hf-jogo'](); },
+    'hf-visto': () => {
+      const j = HF.jogo;
+      j.k++;
+      j.fase = j.k < j.jogadores.length ? 'papel-passe' : 'contar';
+      if (j.fase === 'contar') SOM.ja();
+      hfSalvar(); RENDER['hf-jogo'](); $('#t-hf-jogo').scrollTop = 0;
+    },
+    'hf-votar': () => { const j = HF.jogo; j.fase = 'votar'; j.acusado = null; hfSalvar(); RENDER['hf-jogo'](); $('#t-hf-jogo').scrollTop = 0; },
+    'hf-contar': () => contagemRegressiva(() => {}),
+    'hf-acusar': (b) => { HF.jogo.acusado = +b.dataset.i; hfSalvar(); const sc = $('#t-hf-jogo').scrollTop; RENDER['hf-jogo'](); $('#t-hf-jogo').scrollTop = sc; },
+    'hf-revelar': () => {
+      const j = HF.jogo;
+      if (j.acusado == null) return;
+      if (j.acusado === j.mentiroso) j.jogadores.forEach((p, i) => { if (i !== j.mentiroso) { p.pontos++; j.ganhos[i] = 1; } });
+      else { j.jogadores[j.mentiroso].pontos += 2; j.ganhos[j.mentiroso] = 2; }
+      j.fase = 'resultado'; SOM.vitoria(); vibrar(60);
+      hfSalvar(); RENDER['hf-jogo'](); $('#t-hf-jogo').scrollTop = 0;
+    },
+    'hf-proxima': () => {
+      const j = HF.jogo;
+      if (j.rodada >= j.total) { j.fase = 'fim'; hfSalvar(); RENDER['hf-jogo'](); SOM.vitoria(); confete(); return; }
+      j.rodada++; hfProxima(j); hfSalvar(); RENDER['hf-jogo'](); $('#t-hf-jogo').scrollTop = 0;
+    },
+    'hf-revanche': () => { const j = HF.jogo; j.jogadores.forEach((p) => { p.pontos = 0; }); j.rodada = 1; hfProxima(j); hfSalvar(); RENDER['hf-jogo'](); },
+    'hf-sair': () => { HF.jogo = null; hfSalvar(); ir('hf-home'); }
+  };
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && e.target && e.target.id === 'qd-resp') { e.preventDefault(); ACOES_QD['qd-enviar'](); }
+  });
+
   // =================== Rede: cada um no seu celular ===================
   // O celular que cria a sala guarda o jogo e manda para cada pessoa só o que ela pode ver.
   // A conexão usa WebRTC via PeerJS: a internet só é usada para os aparelhos se encontrarem.
@@ -6580,7 +7192,7 @@ button.dp-tok:active { transform: scale(0.95); }
   const netNome = (id) => { const p = NET.host && NET.host.jogadores.find((x) => x.id === id); return p ? p.nome : '?'; };
   const netOnline = (id) => { const p = NET.host && NET.host.jogadores.find((x) => x.id === id); return !!(p && p.online); };
   const netCfgPadrao = () => ({
-    mb: { rodadas: 5 }, imp: { impostores: 1, tempo: 180, dica: true }, em: { meta: 8 }, dh: { voltas: 1 }, pto: { rodadas: 10, regra: 'perto' }, pal: { voltas: 1, tempo: 45 }
+    mb: { rodadas: 5 }, imp: { impostores: 1, tempo: 180, dica: true }, em: { meta: 8 }, dh: { voltas: 1 }, pto: { rodadas: 10, regra: 'perto' }, pal: { voltas: 1, tempo: 45 }, qd: { rodadas: 5 }, t5: { voltas: 1 }, hf: { rodadas: 5 }
   });
   function netSalvarHost() {
     if (NET.papel === 'host' && NET.host) LS.set('net.host', { codigo: NET.codigo, host: NET.host, em: Date.now() });
@@ -6704,6 +7316,9 @@ button.dp-tok:active { transform: scale(0.95); }
       if (m.k === 'pto-regra' && ['perto', 'passou'].includes(m.v)) c.pto.regra = m.v;
       if (m.k === 'pal-voltas' && [1, 2].includes(+m.v)) c.pal.voltas = +m.v;
       if (m.k === 'pal-tempo' && PAL_TEMPOS.includes(+m.v)) c.pal.tempo = +m.v;
+      if (m.k === 'qd-rodadas' && QD_RODADAS.includes(+m.v)) c.qd.rodadas = +m.v;
+      if (m.k === 't5-voltas' && T5_VOLTAS.includes(+m.v)) c.t5.voltas = +m.v;
+      if (m.k === 'hf-rodadas' && HF_RODADAS.includes(+m.v)) c.hf.rodadas = +m.v;
     } else if (souHost && m.a === 'comecar' && !H.jogo) netComecar();
     else if (souHost && m.a === 'sala') H.jogo = null;
     else if (souHost && m.a === 'remover' && !H.jogo) {
@@ -6713,7 +7328,7 @@ button.dp-tok:active { transform: scale(0.95); }
   }
   function netAvisoComecar() {
     const H = NET.host, on = H.jogadores.filter((p) => p.online).length;
-    const min = H.escolha === 'pto' ? 2 : 3;
+    const min = H.escolha === 'pto' || H.escolha === 't5' ? 2 : 3;
     if (on < min) return `Precisa de pelo menos ${min} pessoas conectadas (agora: ${on}).`;
     if (H.escolha === 'imp' && H.cfg.imp.impostores === 2 && on < 6) return 'Com 2 impostores, joguem com 6 pessoas ou mais.';
     return '';
@@ -6741,6 +7356,16 @@ button.dp-tok:active { transform: scale(0.95); }
       const ids = H.jogadores.filter((p) => p.online).map((p) => p.id);
       H.jogo = { tipo: 'pal', voltas: H.cfg.pal.voltas, tempo: H.cfg.pal.tempo, trocar: false, total: H.cfg.pal.voltas * ids.length, rodada: 1, mediadores: embaralhar(ids.slice()), proxMed: 0, persona: {}, trocou: {} };
       palNetRodada(H.jogo);
+    } else if (H.escolha === 'qd') {
+      H.jogo = { tipo: 'qd', rodadas: H.cfg.qd.rodadas, rodada: 1, deck: null, pos: 0 };
+      qdNetRodada(H.jogo);
+    } else if (H.escolha === 't5') {
+      const ids = H.jogadores.filter((p) => p.online).map((p) => p.id);
+      H.jogo = { tipo: 't5', donos: embaralhar(ids.slice()), proxDono: 0, total: H.cfg.t5.voltas * ids.length, rodada: 1, deck: null, pos: 0 };
+      t5NetRodada(H.jogo);
+    } else if (H.escolha === 'hf') {
+      H.jogo = { tipo: 'hf', rodadas: H.cfg.hf.rodadas, rodada: 1, deck: null, pos: 0 };
+      hfNetRodada(H.jogo);
     } else if (H.escolha === 'pto') {
       H.jogo = { tipo: 'pto', rodadas: H.cfg.pto.rodadas, regra: H.cfg.pto.regra, rodada: 1, deck: null, pos: 0 };
       ptoNetRodada(H.jogo);
@@ -7379,8 +8004,195 @@ button.dp-tok:active { transform: scale(0.95); }
     return Object.assign(v, { tela: 'pal-montar', ops: J.ops, esc: J.esc, controla: palControla(J, pid) });
   }
 
-  const NET_ACOES = { mb: mbNetAcao, imp: impNetAcao, em: emNetAcao, dh: dhNetAcao, pto: ptoNetAcao, pal: palNetAcao };
-  const NET_VISOES = { mb: mbNetVisao, imp: impNetVisao, em: emNetVisao, dh: dhNetVisao, pto: ptoNetVisao, pal: palNetVisao };
+  // ----- Quem Disse? em rede -----
+  function qdNetRodada(J) {
+    const H = NET.host;
+    J.ids = H.jogadores.filter((p) => p.online).map((p) => p.id);
+    J.ids.forEach((id) => { if (H.pontos[id] == null) H.pontos[id] = 0; });
+    qdSortear(J);
+    Object.assign(J, { fase: 'escrever', respostas: {}, opcoes: [], votos: {}, ganhos: {} });
+  }
+  const qdFaltamEscrever = (J) => J.ids.filter((id) => netOnline(id) && J.respostas[id] == null);
+  const qdFaltamVotar = (J) => J.ids.filter((id) => netOnline(id) && J.votos[id] == null);
+  function qdNetIrVotar(J) {
+    J.opcoes = embaralhar(Object.keys(J.respostas).map((id) => ({ t: J.respostas[id], dono: id })));
+    J.fase = 'votar';
+  }
+  function qdNetApurar(J) {
+    const H = NET.host, g = {};
+    const add = (id, n) => { if (!n) return; g[id] = (g[id] || 0) + n; H.pontos[id] = (H.pontos[id] || 0) + n; };
+    J.opcoes.forEach((o, i) => {
+      o.acertaram = [];
+      let erros = 0;
+      Object.keys(J.votos).forEach((vid) => {
+        if (vid === o.dono) return;
+        if (J.votos[vid][i] === o.dono) { o.acertaram.push(vid); add(vid, 1); } else erros++;
+      });
+      add(o.dono, erros);
+    });
+    J.ganhos = g;
+    J.fase = 'resultado';
+    SOM.vitoria();
+  }
+  function qdNetAcao(pid, m, souHost) {
+    const J = NET.host.jogo;
+    if (m.a === 'qd-resp' && J.fase === 'escrever' && J.ids.includes(pid) && J.respostas[pid] == null) {
+      const txt = String(m.txt || '').trim().replace(/\s+/g, ' ').slice(0, 80);
+      if (txt) J.respostas[pid] = txt;
+      if (!qdFaltamEscrever(J).length && Object.keys(J.respostas).length >= 2) qdNetIrVotar(J);
+    } else if (souHost && m.a === 'qd-seguir' && J.fase === 'escrever' && Object.keys(J.respostas).length >= 2) {
+      qdNetIrVotar(J);
+    } else if (souHost && m.a === 'qd-trocar' && J.fase === 'escrever' && !Object.keys(J.respostas).length) {
+      qdSortear(J);
+    } else if (m.a === 'qd-voto' && J.fase === 'votar' && J.ids.includes(pid) && J.votos[pid] == null && m.g && typeof m.g === 'object') {
+      const g = {};
+      J.opcoes.forEach((o, i) => { const a = m.g[i]; if (o.dono !== pid && typeof a === 'string' && J.ids.includes(a) && a !== pid) g[i] = a; });
+      J.votos[pid] = g;
+      if (!qdFaltamVotar(J).length) qdNetApurar(J);
+    } else if (souHost && m.a === 'qd-seguir-voto' && J.fase === 'votar' && Object.keys(J.votos).length) {
+      qdNetApurar(J);
+    } else if (souHost && m.a === 'qd-proxima' && J.fase === 'resultado') {
+      if (J.rodada >= J.rodadas) { J.fase = 'fim'; SOM.vitoria(); confete(); }
+      else { J.rodada++; qdNetRodada(J); }
+    } else if (souHost && m.a === 'qd-revanche' && J.fase === 'fim') {
+      Object.keys(NET.host.pontos).forEach((id) => { NET.host.pontos[id] = 0; });
+      J.rodada = 1; qdNetRodada(J);
+    }
+  }
+  function qdNetVisao(pid) {
+    const J = NET.host.jogo;
+    const v = { jogo: 'qd', rodada: J.rodada, rodadas: J.rodadas, pergunta: J.q };
+    if (J.fase === 'fim') return Object.assign(v, { tela: 'qd-fim', placar: netPlacar() });
+    if (J.fase === 'resultado') {
+      return Object.assign(v, { tela: 'qd-resultado', ultima: J.rodada >= J.rodadas, placar: netPlacar(J.ganhos),
+        itens: J.opcoes.map((o) => ({ t: o.t, autor: netNome(o.dono), acertaram: o.acertaram.map(netNome), meu: o.dono === pid })) });
+    }
+    if (!J.ids.includes(pid)) return Object.assign(v, { tela: 'espera' });
+    if (J.fase === 'votar') {
+      return Object.assign(v, {
+        tela: 'qd-votar', votou: J.votos[pid] != null, faltam: qdFaltamVotar(J).map(netNome),
+        opcoes: J.opcoes.map((o, i) => ({ i, t: o.t, minha: o.dono === pid })),
+        nomes: J.ids.filter((id) => id !== pid).map((id) => ({ id, nome: netNome(id) }))
+      });
+    }
+    return Object.assign(v, {
+      tela: 'qd-escrever', enviada: J.respostas[pid] != null ? J.respostas[pid] : null,
+      faltam: qdFaltamEscrever(J).map(netNome), podeTrocar: !Object.keys(J.respostas).length, algum: Object.keys(J.respostas).length >= 2
+    });
+  }
+
+  // ----- Top 5 em rede -----
+  function t5NetRodada(J) {
+    const H = NET.host;
+    J.ids = H.jogadores.filter((p) => p.online).map((p) => p.id);
+    J.ids.forEach((id) => { if (H.pontos[id] == null) H.pontos[id] = 0; });
+    let k = J.proxDono || 0, tent = 0;
+    while (tent++ < J.donos.length && !netOnline(J.donos[k % J.donos.length])) k++;
+    J.dono = J.donos[k % J.donos.length];
+    J.proxDono = k + 1;
+    t5Sortear(J);
+    Object.assign(J, { fase: 'ordenar', secreta: null, palpites: {}, ganhos: {} });
+  }
+  const t5Faltam = (J) => J.ids.filter((id) => id !== J.dono && netOnline(id) && J.palpites[id] == null);
+  function t5NetApurar(J) {
+    const H = NET.host;
+    J.ganhos = {};
+    Object.keys(J.palpites).forEach((id) => { const ac = t5Acertos(J.secreta, J.palpites[id]); J.ganhos[id] = ac; H.pontos[id] = (H.pontos[id] || 0) + ac; });
+    J.fase = 'resultado';
+    SOM.vitoria();
+  }
+  const t5Valida = (o) => Array.isArray(o) && o.length === 5 && new Set(o).size === 5 && o.every((x) => Number.isInteger(x) && x >= 0 && x < 5);
+  function t5NetAcao(pid, m, souHost) {
+    const J = NET.host.jogo;
+    if (m.a === 't5-ordem' && J.fase === 'ordenar' && J.ids.includes(pid) && t5Valida(m.o)) {
+      if (pid === J.dono && !J.secreta) J.secreta = m.o.slice();
+      else if (pid !== J.dono && J.palpites[pid] == null) J.palpites[pid] = m.o.slice();
+      if (J.secreta && !t5Faltam(J).length && Object.keys(J.palpites).length) t5NetApurar(J);
+    } else if (souHost && m.a === 't5-seguir' && J.fase === 'ordenar' && J.secreta && Object.keys(J.palpites).length) {
+      t5NetApurar(J);
+    } else if (souHost && m.a === 't5-trocar' && J.fase === 'ordenar' && !J.secreta && !Object.keys(J.palpites).length) {
+      t5Sortear(J);
+    } else if (souHost && m.a === 't5-pular' && J.fase === 'ordenar' && !netOnline(J.dono)) {
+      t5NetRodada(J);
+    } else if (souHost && m.a === 't5-proxima' && J.fase === 'resultado') {
+      if (J.rodada >= J.total) { J.fase = 'fim'; SOM.vitoria(); confete(); }
+      else { J.rodada++; t5NetRodada(J); }
+    } else if (souHost && m.a === 't5-revanche' && J.fase === 'fim') {
+      Object.keys(NET.host.pontos).forEach((id) => { NET.host.pontos[id] = 0; });
+      J.rodada = 1; J.proxDono = 0; t5NetRodada(J);
+    }
+  }
+  function t5NetVisao(pid) {
+    const J = NET.host.jogo;
+    const v = { jogo: 't5', rodada: J.rodada, total: J.total, pergunta: J.item.tema, item: J.item, dono: netNome(J.dono), souDono: pid === J.dono };
+    if (J.fase === 'fim') return Object.assign(v, { tela: 't5-fim', placar: netPlacar() });
+    if (J.fase === 'resultado') {
+      return Object.assign(v, { tela: 't5-resultado', ultima: J.rodada >= J.total, secreta: J.secreta, placar: netPlacar(J.ganhos),
+        palpites: Object.keys(J.palpites).map((id) => ({ nome: netNome(id), o: J.palpites[id], ac: J.ganhos[id] || 0 })).sort((a, b) => b.ac - a.ac) });
+    }
+    if (!J.ids.includes(pid)) return Object.assign(v, { tela: 'espera' });
+    const faltam = t5Faltam(J).map(netNome);
+    if (!J.secreta) faltam.unshift(netNome(J.dono));
+    return Object.assign(v, {
+      tela: 't5-ordenar', enviado: pid === J.dono ? !!J.secreta : J.palpites[pid] != null, faltam,
+      podeTrocar: !J.secreta && !Object.keys(J.palpites).length, algum: !!J.secreta && Object.keys(J.palpites).length > 0, donoSaiu: !netOnline(J.dono)
+    });
+  }
+
+  // ----- História Falsa em rede -----
+  function hfNetRodada(J) {
+    const H = NET.host;
+    J.ids = H.jogadores.filter((p) => p.online).map((p) => p.id);
+    J.ids.forEach((id) => { if (H.pontos[id] == null) H.pontos[id] = 0; });
+    hfSortear(J);
+    Object.assign(J, { fase: 'contar', mentiroso: J.ids[Math.floor(Math.random() * J.ids.length)], fala: embaralhar(J.ids.slice()), votos: {}, ganhos: {} });
+  }
+  const hfFaltam = (J) => J.ids.filter((id) => netOnline(id) && J.votos[id] == null);
+  function hfNetApurar(J) {
+    const H = NET.host, g = {};
+    const add = (id, n) => { if (!n) return; g[id] = (g[id] || 0) + n; H.pontos[id] = (H.pontos[id] || 0) + n; };
+    Object.keys(J.votos).forEach((vid) => { if (vid === J.mentiroso) return; if (J.votos[vid] === J.mentiroso) add(vid, 1); else add(J.mentiroso, 1); });
+    J.ganhos = g;
+    J.fase = 'resultado';
+    SOM.vitoria();
+  }
+  function hfNetAcao(pid, m, souHost) {
+    const J = NET.host.jogo;
+    if (souHost && m.a === 'hf-trocar' && J.fase === 'contar') hfSortear(J);
+    else if (souHost && m.a === 'hf-votacao' && J.fase === 'contar') J.fase = 'votar';
+    else if (m.a === 'hf-voto' && J.fase === 'votar' && J.ids.includes(pid) && J.votos[pid] == null && J.ids.includes(m.alvo) && m.alvo !== pid) {
+      J.votos[pid] = m.alvo;
+      if (!hfFaltam(J).length) hfNetApurar(J);
+    } else if (souHost && m.a === 'hf-seguir' && J.fase === 'votar' && Object.keys(J.votos).length) hfNetApurar(J);
+    else if (souHost && m.a === 'hf-proxima' && J.fase === 'resultado') {
+      if (J.rodada >= J.rodadas) { J.fase = 'fim'; SOM.vitoria(); confete(); }
+      else { J.rodada++; hfNetRodada(J); }
+    } else if (souHost && m.a === 'hf-revanche' && J.fase === 'fim') {
+      Object.keys(NET.host.pontos).forEach((id) => { NET.host.pontos[id] = 0; });
+      J.rodada = 1; hfNetRodada(J);
+    }
+  }
+  function hfNetVisao(pid) {
+    const J = NET.host.jogo;
+    const v = { jogo: 'hf', rodada: J.rodada, rodadas: J.rodadas, pergunta: J.q };
+    if (J.fase === 'fim') return Object.assign(v, { tela: 'hf-fim', placar: netPlacar() });
+    if (J.fase === 'resultado') {
+      const cont = {};
+      Object.values(J.votos).forEach((a) => { cont[a] = (cont[a] || 0) + 1; });
+      return Object.assign(v, { tela: 'hf-resultado', ultima: J.rodada >= J.rodadas, mentiroso: netNome(J.mentiroso), placar: netPlacar(J.ganhos),
+        votos: Object.keys(J.votos).map((vid) => ({ de: netNome(vid), em: netNome(J.votos[vid]), certo: J.votos[vid] === J.mentiroso })) });
+    }
+    if (!J.ids.includes(pid)) return Object.assign(v, { tela: 'espera' });
+    const base = { mentira: pid === J.mentiroso, fala: J.fala.map(netNome) };
+    if (J.fase === 'votar') {
+      return Object.assign(v, base, { tela: 'hf-votar', votou: J.votos[pid] != null, faltam: hfFaltam(J).map(netNome),
+        alvos: J.ids.filter((id) => id !== pid).map((id) => ({ id, nome: netNome(id) })) });
+    }
+    return Object.assign(v, base, { tela: 'hf-contar' });
+  }
+
+  const NET_ACOES = { mb: mbNetAcao, imp: impNetAcao, em: emNetAcao, dh: dhNetAcao, pto: ptoNetAcao, pal: palNetAcao, qd: qdNetAcao, t5: t5NetAcao, hf: hfNetAcao };
+  const NET_VISOES = { mb: mbNetVisao, imp: impNetVisao, em: emNetVisao, dh: dhNetVisao, pto: ptoNetVisao, pal: palNetVisao, qd: qdNetVisao, t5: t5NetVisao, hf: hfNetVisao };
 
   // ----- Telas -----
   let netSel = [];
@@ -7413,7 +8225,10 @@ button.dp-tok:active { transform: scale(0.95); }
     { id: 'em', nome: 'Efeito Manada', svg: () => EM_SVG, desc: 'Todo mundo responde ao mesmo tempo. Ganha quem pensar igual à maioria.' },
     { id: 'dh', nome: 'Deus do Humor', svg: () => DH_SVG, desc: 'Cada um escreve a resposta mais engraçada e o juiz da rodada escolhe.' },
     { id: 'pto', nome: 'Chute o número', svg: () => PTO_SVG, desc: 'Uma pergunta com resposta em número. Todo mundo chuta e quem chegar mais perto ganha.' },
-    { id: 'pal', nome: 'Palanque', svg: () => PAL_SVG, desc: 'Cada um vê o seu personagem, o mediador monta a pergunta e o voto é secreto.' }
+    { id: 'pal', nome: 'Palanque', svg: () => PAL_SVG, desc: 'Cada um vê o seu personagem, o mediador monta a pergunta e o voto é secreto.' },
+    { id: 'qd', nome: 'Quem Disse?', svg: () => QD_SVG, desc: 'Cada um responde sobre si mesmo e tenta descobrir quem escreveu cada resposta.' },
+    { id: 't5', nome: 'Top 5', svg: () => T5_SVG, desc: 'Um monta o ranking secreto e os outros tentam acertar a ordem, cada um no seu celular.' },
+    { id: 'hf', nome: 'História Falsa', svg: () => HF_SVG, desc: 'Cada um vê no celular se conta a verdade ou se é o mentiroso. O voto é secreto.' }
   ];
   const netJogoNome = (id) => { const g = NET_JOGOS.find((x) => x.id === id); return g ? g.nome : ''; };
   function netRender() {
@@ -7543,7 +8358,10 @@ button.dp-tok:active { transform: scale(0.95); }
         pto: () => `<div class="grupo"><h3 class="rotulo">Perguntas</h3>${segs('pto-rodadas', PTO_NET_RODADAS.map((n) => [n, n]), v.cfg.pto.rodadas)}</div>
           <div class="grupo"><h3 class="rotulo">Quem ganha</h3>${segs('pto-regra', [['perto', 'Mais perto'], ['passou', 'Sem passar']], v.cfg.pto.regra)}</div>`,
         pal: () => `<div class="grupo"><h3 class="rotulo">Tempo de fala</h3>${segs('pal-tempo', PAL_TEMPOS.map((t) => [t, t ? t + 's' : 'Livre']), v.cfg.pal.tempo)}</div>
-          <div class="grupo"><h3 class="rotulo">Cada pessoa é mediador</h3>${segs('pal-voltas', [[1, '1 vez'], [2, '2 vezes']], v.cfg.pal.voltas)}</div>`
+          <div class="grupo"><h3 class="rotulo">Cada pessoa é mediador</h3>${segs('pal-voltas', [[1, '1 vez'], [2, '2 vezes']], v.cfg.pal.voltas)}</div>`,
+        qd: () => `<div class="grupo"><h3 class="rotulo">Perguntas</h3>${segs('qd-rodadas', QD_RODADAS.map((n) => [n, n]), v.cfg.qd.rodadas)}</div>`,
+        t5: () => `<div class="grupo"><h3 class="rotulo">Vez de cada pessoa</h3>${segs('t5-voltas', T5_VOLTAS.map((n) => [n, n === 1 ? '1 vez' : n + ' vezes']), v.cfg.t5.voltas)}</div>`,
+        hf: () => `<div class="grupo"><h3 class="rotulo">Rodadas</h3>${segs('hf-rodadas', HF_RODADAS.map((n) => [n, n]), v.cfg.hf.rodadas)}</div>`
       };
       return `
         <div class="net-codigo-box">
@@ -7815,6 +8633,114 @@ button.dp-tok:active { transform: scale(0.95); }
         ${souHost ? `<button class="btn btn-prim btn-grande" data-acao="net-host" data-a="dh-revanche">Jogar de novo</button>
           <button class="btn btn-fantasma" data-acao="net-host" data-a="sala">Voltar para a sala</button>` : `<div class="net-espera"><span class="net-pulso"></span><span>Esperando ${esc(host.nome)} escolher o próximo jogo.</span></div>`}`;
     }
+    // Quem Disse?
+    if (v.tela === 'qd-escrever') {
+      const topo = cab(`Pergunta ${v.rodada} de ${v.rodadas} · responda sobre você`);
+      const carta = `<article class="mb-carta"><p>${esc(v.pergunta)}</p></article>`;
+      if (v.enviada != null) {
+        return `${topo}${carta}<div class="solucao"><span class="pp-tag">Sua resposta</span><p>${esc(v.enviada)}</p></div>
+          ${netFaltamHtml(v.faltam, souHost && v.algum, 'qd-seguir')}${voltarSala}`;
+      }
+      return `${topo}${carta}
+        <div class="grupo">
+          <label class="rotulo" for="net-campo">Sua resposta</label>
+          <input id="net-campo" class="campo-texto" maxlength="80" autocomplete="off" placeholder="Sobre você" value="${esc(NET.rascunho || '')}">
+        </div>
+        <button class="btn btn-prim btn-grande" data-acao="net-qd-enviar">Enviar</button>
+        ${souHost && v.podeTrocar ? '<button class="link" style="align-self:center" data-acao="net-host" data-a="qd-trocar">Trocar pergunta</button>' : ''}
+        ${netFaltamHtml(v.faltam, souHost && v.algum, 'qd-seguir')}`;
+    }
+    if (v.tela === 'qd-votar') {
+      const topo = cab(`Pergunta ${v.rodada} de ${v.rodadas} · quem disse?`);
+      const carta = `<article class="mb-carta"><p>${esc(v.pergunta)}</p></article>`;
+      if (v.votou) return `${topo}${carta}<p class="instr">Palpites enviados.</p>${netFaltamHtml(v.faltam, souHost, 'qd-seguir-voto')}${voltarSala}`;
+      netSel.qd = netSel.qd || {};
+      const outras = v.opcoes.filter((o) => !o.minha);
+      const prontos = outras.every((o) => netSel.qd[o.i]);
+      return `${topo}${carta}
+        <p class="instr">Escolha quem você acha que escreveu cada resposta.</p>
+        <div class="pilha">${outras.map((o) => `<div class="qd-linha">
+          <span class="mb-texto">${esc(o.t)}</span>
+          <select class="campo-texto qd-sel" data-i="${o.i}" aria-label="Quem escreveu: ${esc(o.t)}">
+            <option value="">Quem?</option>
+            ${v.nomes.map((p) => `<option value="${esc(p.id)}" ${netSel.qd[o.i] === p.id ? 'selected' : ''}>${esc(p.nome)}</option>`).join('')}
+          </select></div>`).join('')}</div>
+        <div class="rodape-fixo"><button class="btn btn-prim btn-grande" data-acao="net-qd-votar" ${prontos ? '' : 'disabled'}>${prontos ? 'Enviar palpites' : 'Escolha um nome para cada resposta'}</button></div>
+        ${netFaltamHtml(v.faltam, souHost, 'qd-seguir-voto')}`;
+    }
+    if (v.tela === 'qd-resultado') {
+      return `${cab(`Pergunta ${v.rodada} de ${v.rodadas}`)}
+        <article class="mb-carta"><p>${esc(v.pergunta)}</p></article>
+        <div class="mb-rev">${v.itens.map((it) => `<div class="mb-item">
+          <div class="mb-item-topo"><span class="mb-texto">${esc(it.t)}</span><span class="mb-autor">${esc(it.autor)}</span></div>
+          <p class="mb-votos">${it.acertaram.length ? `Acertaram: ${esc(juntarNomes(it.acertaram))}` : 'Ninguém acertou'}</p></div>`).join('')}</div>
+        <div class="grupo"><h3 class="rotulo">Placar</h3>${netPlacarHtml(v.placar)}</div>
+        ${souHost ? `<button class="btn btn-prim btn-grande" data-acao="net-host" data-a="qd-proxima">${v.ultima ? 'Ver resultado' : 'Próxima pergunta'}</button>${voltarSala}` : `<div class="net-espera"><span class="net-pulso"></span><span>${esc(host.nome)} passa para a próxima.</span></div>`}`;
+    }
+    // Top 5
+    if (v.tela === 't5-ordenar') {
+      const topo = cab(`Rodada ${v.rodada} de ${v.total} · ranking de ${esc(v.dono)}`);
+      if (v.enviado) {
+        return `${topo}${t5Tema(v.item)}<p class="instr">${v.souDono ? 'Seu ranking está guardado.' : 'Palpite enviado.'}</p>
+          ${netFaltamHtml(v.faltam, souHost && v.algum, 't5-seguir')}${voltarSala}`;
+      }
+      netSel.t5 = netSel.t5 || [];
+      const sel = netSel.t5;
+      return `${topo}
+        ${v.souDono ? '<h2 class="vez-time" style="color:var(--acento)">O ranking é seu</h2>' : ''}
+        ${t5Tema(v.item)}
+        <p class="instr">${v.souDono ? 'Toque na ordem do que você mais gosta para o que menos gosta.' : `Toque na ordem que você acha que ${esc(v.dono)} escolheu.`} O primeiro toque é o 1º lugar.</p>
+        ${t5OrdenarHtml(v.item.itens, sel, 'net-t5-tap')}
+        <div class="rodape-fixo"><button class="btn btn-prim btn-grande" data-acao="net-t5-enviar" ${sel.length < 5 ? 'disabled' : ''}>${sel.length < 5 ? `Faltam ${5 - sel.length}` : 'Enviar'}</button></div>
+        ${souHost && v.podeTrocar ? '<button class="link" style="align-self:center" data-acao="net-host" data-a="t5-trocar">Trocar tema</button>' : ''}
+        ${souHost && v.donoSaiu ? `<button class="link" style="align-self:center" data-acao="net-host" data-a="t5-pular">${esc(v.dono)} saiu · pular a vez</button>` : ''}
+        ${netFaltamHtml(v.faltam, souHost && v.algum, 't5-seguir')}`;
+    }
+    if (v.tela === 't5-resultado') {
+      return `<div class="grupo" style="gap:6px">${cab(`O ranking de ${esc(v.dono)}`)}<h2 class="resultado-titulo">${esc(v.item.tema)}</h2></div>
+        ${t5RankHtml(v.item.itens, v.secreta)}
+        <div class="mb-rev">${v.palpites.map((p) => `<div class="mb-item"><div class="mb-item-topo"><span class="mb-texto">${p.o.map((x) => esc(v.item.itens[x])).join(' · ')}</span><span class="mb-autor">${esc(p.nome)} · ${p.ac} ${p.ac === 1 ? 'acerto' : 'acertos'}</span></div></div>`).join('')}</div>
+        <div class="grupo"><h3 class="rotulo">Placar</h3>${netPlacarHtml(v.placar)}</div>
+        ${souHost ? `<button class="btn btn-prim btn-grande" data-acao="net-host" data-a="t5-proxima">${v.ultima ? 'Ver resultado' : 'Próxima rodada'}</button>${voltarSala}` : `<div class="net-espera"><span class="net-pulso"></span><span>${esc(host.nome)} passa para a próxima.</span></div>`}`;
+    }
+    // História Falsa
+    if (v.tela === 'hf-contar') {
+      return `${cab(`Rodada ${v.rodada} de ${v.rodadas}`)}${hfCarta(v.pergunta)}
+        ${hfPapelHtml(v.mentira)}
+        <div class="grupo"><h3 class="rotulo">Ordem das histórias</h3>
+          <ol class="t5-rank">${v.fala.map((nm, k) => `<li><span class="t5-num">${k + 1}º</span><span>${esc(nm)}</span></li>`).join('')}</ol></div>
+        ${souHost ? `<button class="btn btn-prim btn-grande" data-acao="net-host" data-a="hf-votacao">Ir para a votação</button>
+          <button class="link" style="align-self:center" data-acao="net-host" data-a="hf-trocar">Trocar tema</button>${voltarSala}` : `<div class="net-espera"><span class="net-pulso"></span><span>Contem as histórias. ${esc(host.nome)} abre a votação.</span></div>`}`;
+    }
+    if (v.tela === 'hf-votar') {
+      const topo = cab(`Rodada ${v.rodada} de ${v.rodadas} · quem mentiu?`);
+      if (v.votou) return `${topo}${hfCarta(v.pergunta)}<p class="instr">Voto enviado.</p>${netFaltamHtml(v.faltam, souHost, 'hf-seguir')}${voltarSala}`;
+      const sel = netSel.hf;
+      return `${topo}${hfCarta(v.pergunta)}
+        ${v.mentira ? '<p class="instr">Você é o mentiroso. Vote em alguém para não se entregar.</p>' : ''}
+        <div class="mb-opcoes">${v.alvos.map((p) => `<button class="voto mb-op" data-acao="net-hf-sel" data-id="${esc(p.id)}" aria-pressed="${sel === p.id}"><span class="vn">${esc(p.nome)}</span></button>`).join('')}</div>
+        <div class="rodape-fixo"><button class="btn btn-prim btn-grande" data-acao="net-hf-votar" ${sel ? '' : 'disabled'}>${sel ? 'Votar' : 'Toque em quem mentiu'}</button></div>
+        ${netFaltamHtml(v.faltam, souHost, 'hf-seguir')}`;
+    }
+    if (v.tela === 'hf-resultado') {
+      return `<div class="grupo" style="gap:6px">${cab('O mentiroso era')}<h2 class="resultado-titulo">${esc(v.mentiroso)}</h2></div>
+        ${hfCarta(v.pergunta)}
+        <div class="mb-rev">${v.votos.map((x) => `<div class="mb-item ${x.certo ? 'dh-vencedora' : ''}"><div class="mb-item-topo"><span class="mb-texto">${esc(x.de)} votou em ${esc(x.em)}</span><span class="mb-autor">${x.certo ? 'acertou' : ''}</span></div></div>`).join('')}</div>
+        <div class="grupo"><h3 class="rotulo">Placar</h3>${netPlacarHtml(v.placar)}</div>
+        ${souHost ? `<button class="btn btn-prim btn-grande" data-acao="net-host" data-a="hf-proxima">${v.ultima ? 'Ver resultado' : 'Próxima rodada'}</button>${voltarSala}` : `<div class="net-espera"><span class="net-pulso"></span><span>${esc(host.nome)} passa para a próxima.</span></div>`}`;
+    }
+    if (v.tela === 'qd-fim' || v.tela === 't5-fim' || v.tela === 'hf-fim') {
+      const max = v.placar.length ? v.placar[0].pontos : 0;
+      const venc = v.placar.filter((p) => p.pontos === max).map((p) => p.nome);
+      const frase = { 'qd-fim': ['conhecem o grupo como ninguém', 'conhece o grupo como ninguém'], 't5-fim': ['são quem mais conhece o grupo', 'é quem mais conhece o grupo'], 'hf-fim': ['são os melhores contadores de história', 'é o melhor contador de história'] }[v.tela];
+      const rev = v.tela.replace('-fim', '-revanche');
+      return `<div class="grupo" style="gap:8px"><p class="eyebrow">Fim de jogo</p>
+          <h2 class="vitima">${esc(juntarNomes(venc))}</h2>
+          <p class="lema">${venc.length > 1 ? frase[0] : frase[1]}, com ${max} ${max === 1 ? 'ponto' : 'pontos'}.</p></div>
+        ${netPlacarHtml(v.placar)}
+        ${souHost ? `<button class="btn btn-prim btn-grande" data-acao="net-host" data-a="${rev}">Jogar de novo</button>
+          <button class="btn btn-fantasma" data-acao="net-host" data-a="sala">Voltar para a sala</button>` : `<div class="net-espera"><span class="net-pulso"></span><span>Esperando ${esc(host.nome)} escolher o próximo jogo.</span></div>`}`;
+    }
     // Chute o número
     const ptoCarta = () => `<article class="carta-dd mini" style="--b-cor:var(--pto)">
         <div class="carta-faixa"><span>${PTO_ICONES[v.cat] || ''} ${esc(v.cat || '')}</span><span>${v.regra === 'passou' ? 'Sem passar' : 'Mais perto'}</span></div>
@@ -7986,6 +8912,12 @@ button.dp-tok:active { transform: scale(0.95); }
     'net-dh-escolher': () => { if (netSel.dh == null) return; netAcao({ a: 'dh-escolher', i: netSel.dh }); vibrar(30); },
     'net-pal-sel': (b) => { netSel.pal = b.dataset.id; netRender(); },
     'net-pal-votar': () => { if (!netSel.pal) return; netAcao({ a: 'pal-voto', alvo: netSel.pal }); vibrar(30); },
+    'net-qd-enviar': () => { const el = $('#net-campo'); if (!el || !el.value.trim()) return; NET.rascunho = el.value; netAcao({ a: 'qd-resp', txt: el.value }); SOM.contagem(); },
+    'net-qd-votar': () => { netAcao({ a: 'qd-voto', g: Object.assign({}, netSel.qd || {}) }); SOM.contagem(); vibrar(30); },
+    'net-t5-tap': (b) => { netSel.t5 = netSel.t5 || []; t5Tocar(netSel.t5, +b.dataset.i); netRender(); },
+    'net-t5-enviar': () => { const o = (netSel.t5 || []).slice(); if (o.length !== 5) return; netAcao({ a: 't5-ordem', o }); SOM.contagem(); vibrar(30); },
+    'net-hf-sel': (b) => { netSel.hf = b.dataset.id; netRender(); },
+    'net-hf-votar': () => { if (!netSel.hf) return; netAcao({ a: 'hf-voto', alvo: netSel.hf }); vibrar(30); },
     'net-pto-enviar': () => { const el = $('#net-campo'); if (!el || !el.value.trim()) return; NET.rascunho = el.value; netAcao({ a: 'pto-chute', v: el.value }); SOM.contagem(); vibrar(30); }
   };
   document.addEventListener('keydown', (e) => {
@@ -7994,7 +8926,7 @@ button.dp-tok:active { transform: scale(0.95); }
     if (id === 'net-campo') {
       e.preventDefault();
       const v = NET.view;
-      const mapa = { 'mb-escrever': 'net-mb-enviar', 'imp-chute': 'net-imp-chute', 'em-escrever': 'net-em-enviar', 'dh-escrever': 'net-dh-enviar', 'pto-chutar': 'net-pto-enviar' };
+      const mapa = { 'mb-escrever': 'net-mb-enviar', 'imp-chute': 'net-imp-chute', 'em-escrever': 'net-em-enviar', 'dh-escrever': 'net-dh-enviar', 'pto-chutar': 'net-pto-enviar', 'qd-escrever': 'net-qd-enviar' };
       if (v && mapa[v.tela]) ACOES_NET[mapa[v.tela]]();
     }
     if (id === 'net-codigo') { e.preventDefault(); ACOES_NET['net-entrar'](); }
@@ -8012,6 +8944,14 @@ button.dp-tok:active { transform: scale(0.95); }
         if (dig !== e.target.value) e.target.value = dig;
       }
       NET.rascunho = e.target.value;
+    }
+  });
+  document.addEventListener('change', (e) => {
+    const el = e.target;
+    if (el && el.classList && el.classList.contains('qd-sel')) {
+      netSel.qd = netSel.qd || {};
+      if (el.value) netSel.qd[el.dataset.i] = el.value; else delete netSel.qd[el.dataset.i];
+      netRender();
     }
   });
   document.addEventListener('visibilitychange', () => {
@@ -8137,7 +9077,7 @@ button.dp-tok:active { transform: scale(0.95); }
     'zerar-hist': () => { USADAS = new Set(); salvarUsadas(); RENDER.palavras(); }
   };
 
-  Object.assign(ACOES, ACOES_DD, ACOES_IMP, ACOES_TER, ACOES_DES, ACOES_PTO, ACOES_LEI, ACOES_PP, ACOES_CRI, ACOES_MB, ACOES_EM, ACOES_DH, ACOES_DP, ACOES_UM, ACOES_QS, ACOES_PAL, ACOES_NET, {
+  Object.assign(ACOES, ACOES_DD, ACOES_IMP, ACOES_TER, ACOES_DES, ACOES_PTO, ACOES_LEI, ACOES_PP, ACOES_CRI, ACOES_MB, ACOES_EM, ACOES_DH, ACOES_DP, ACOES_UM, ACOES_QS, ACOES_PAL, ACOES_QD, ACOES_T5, ACOES_HF, ACOES_NET, {
     'boas-n': (b) => { S.pessoas = +b.dataset.v; LS.set('pessoas', S.pessoas); vibrar(20); ir('lib'); },
     'boas-todos': () => { S.pessoas = null; LS.del('pessoas'); ir('lib'); }
   });

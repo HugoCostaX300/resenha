@@ -13,6 +13,9 @@ const manada = fs.readFileSync(path.join(__dirname, 'src/manada.js'), 'utf8');
 const humor = fs.readFileSync(path.join(__dirname, 'src/humor.js'), 'utf8');
 const descubra = fs.readFileSync(path.join(__dirname, 'src/descubra.js'), 'utf8');
 const palanque = fs.readFileSync(path.join(__dirname, 'src/palanque.js'), 'utf8');
+const quemdisse = fs.readFileSync(path.join(__dirname, 'src/quemdisse.js'), 'utf8');
+const top5 = fs.readFileSync(path.join(__dirname, 'src/top5.js'), 'utf8');
+const historias = fs.readFileSync(path.join(__dirname, 'src/historias.js'), 'utf8');
 const [head, corpo] = src.split('<!--CORPO-->');
 
 function montar(pwa) {
@@ -38,6 +41,9 @@ function montar(pwa) {
     .replace('/*__HUMOR__*/', () => humor)
     .replace('/*__DESCUBRA__*/', () => descubra)
     .replace('/*__PALANQUE__*/', () => palanque)
+    .replace('/*__QUEMDISSE__*/', () => quemdisse)
+    .replace('/*__TOP5__*/', () => top5)
+    .replace('/*__HISTORIAS__*/', () => historias)
     .replace('/*__PWA__*/', pwa ? 'var PWA = true;' : 'var PWA = false;');
   if (!pwa) return h + '\n' + b;
   return `<!doctype html>
@@ -64,7 +70,7 @@ fs.writeFileSync(path.join(docs, 'index.html'), montar(true));
 for (const f of fs.readdirSync(path.join(__dirname, 'pwa-static'))) {
   fs.copyFileSync(path.join(__dirname, 'pwa-static', f), path.join(docs, f));
 }
-for (const f of ['palavras', 'perguntas', 'escalas', 'numeros', 'proibidas', 'crimes', 'mentiras', 'manada', 'humor', 'descubra', 'palanque']) {
+for (const f of ['palavras', 'perguntas', 'escalas', 'numeros', 'proibidas', 'crimes', 'mentiras', 'manada', 'humor', 'descubra', 'palanque', 'quemdisse', 'top5', 'historias']) {
   fs.copyFileSync(path.join(__dirname, 'src', f + '.js'), path.join(docs, f + '-fonte.js'));
 }
 console.log('ok', fs.statSync(path.join(docs, 'index.html')).size, 'bytes');
