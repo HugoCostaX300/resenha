@@ -1,5 +1,5 @@
 // Service worker: guarda o jogo e as fontes para funcionar sem internet.
-const CACHE = 'resenha-v14';
+const CACHE = 'resenha-v15';
 const ARQUIVOS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './peerjs.min.js', './qrcode.js'];
 
 self.addEventListener('install', (e) => {

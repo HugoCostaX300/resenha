@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Truco Maldito</title>
+<meta name="claude:search" content="Jogo de truco com baralho espanhol de 40 cartas desenhado à moda clássica (estilo gaúcho/argentino, com envido e flor) contra rivais de um bar sombrio de beira de estrada. Sua mão fica em leque no pé da tela e as cartas voam para a mesa. As mãos valem fichas como no pôquer: truco multiplica a aposta e falta envido é all-in. Quem perde uma mão trucada bebe de uma bandeja de copos onde um é veneno.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Asap:wght@400;600;700&family=Rye&display=swap" rel="stylesheet">
+<style>
+/* VOICE: bar de beira de estrada à meia-noite, perigoso e debochado
+   IDEA: a mesa de feltro gasto, cartas espanholas clássicas, a mão do jogador em leque
+   PICTURE: a própria mesa: rival no topo segurando as cartas, vazas no feltro, sua mão embaixo
+   COLOUR and TYPE: feltro verde-garrafa, madeira sangue velho, osso, vermelhão; Alfa Slab One + Asap, Rye nos índices das cartas
+   LAYOUT: tela única em coluna: topo, rival, mesa, ações, mão fixa no pé */
+:root{color-scheme:dark;--wood:#2a120d;--wood2:#3d1b13;--felt:#11463a;--felt2:#0a2c25;--bone:#f3ead6;--ink:#f3ead6;--dim:#b9ab90;--red:#e2442b;--gold:#e9b43c;--bg:#170a07;
+ --cw:min(29vw,126px,17dvh);--sw:min(21vw,92px,10.4dvh)}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:radial-gradient(120% 70% at 50% 0%,#3a1810,var(--bg) 70%);color:var(--ink);font:16px/1.45 Asap,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Alfa Slab One",Georgia,serif;font-weight:400}
+.app{max-width:760px;margin:0 auto;min-height:100dvh;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto;padding:0 10px}
+.top{display:flex;align-items:center;gap:8px;padding:8px 2px 6px}
+.top h1{margin:0;font-size:21px;flex:1;white-space:nowrap}.top h1 b{color:var(--red);font-weight:400}
+.pill{background:#0006;border:1px solid #fff2;border-radius:99px;padding:3px 10px;font-size:13px;color:var(--dim);white-space:nowrap}.pill b{color:var(--gold)}
+.ib{min-width:44px;min-height:40px;border-radius:10px;border:1px solid #ffffff26;background:#ffffff10;color:var(--bone);font:700 14px Asap;cursor:pointer;padding:0 10px}
+.ib:focus-visible{outline:3px solid var(--gold)}
+.cena{position:relative;height:clamp(128px,21dvh,190px);border-radius:18px 18px 0 0;overflow:hidden;z-index:1;
+ background:radial-gradient(60% 90% at 78% 30%,#ffcf7a30,#0000 70%),repeating-linear-gradient(90deg,#2a120d 0 38px,#22100b 38px 40px,#331710 40px 78px,#1d0d08 78px 80px)}
+.cena::after{content:'';position:absolute;inset:0;background:linear-gradient(#0000 55%,#0a0403 100%);pointer-events:none}
+.prateleira{position:absolute;left:10px;top:14px;width:clamp(90px,24vw,140px);opacity:.9}
+.lampiao{position:absolute;right:16%;top:0;width:34px;animation:balanca 5s ease-in-out infinite;transform-origin:50% 0;filter:drop-shadow(0 0 18px #ffcf7aaa)}
+@keyframes balanca{50%{transform:rotate(3deg)}}
+.busto{position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);width:clamp(124px,23dvh,196px);aspect-ratio:1;z-index:1}
+.busto svg{display:block}
+.placa{position:absolute;left:8px;bottom:12px;z-index:3;padding:5px 12px 6px;border-radius:4px;transform:rotate(-2deg);border:2px solid #120604;
+ background:linear-gradient(#5a2a1a,#3d1b13);box-shadow:0 4px 10px #000a,inset 0 1px 0 #ffffff22;max-width:40%}
+.por{width:58px;height:58px;border-radius:50%;background:#0b0504;border:3px solid var(--wood2);overflow:hidden}
+.rname{color:var(--bone)}
+.rname{font-family:"Alfa Slab One";font-size:18px;line-height:1.1}
+.chips{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
+.chip{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle,#fff 0 22%,var(--red) 24% 60%,#fff 62% 70%,var(--red) 72%);box-shadow:0 1px 0 #0008}
+.chips.pulsa{animation:pulsa .5s}
+@keyframes pulsa{40%{transform:scale(1.25)}}
+.tag{font-size:12px;background:var(--gold);color:#2a120d;border-radius:6px;padding:1px 7px;font-weight:700}
+.backs{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);width:110px;height:52px;z-index:2}
+.backs .bk{position:absolute;left:50%;top:2px;width:38px;transform-origin:50% 150%;transform:translateX(-50%) rotate(var(--r))}
+.backs .bk svg{width:100%;display:block;filter:drop-shadow(0 3px 4px #0009)}
+.backs.mostra{width:auto;height:auto;display:flex;gap:4px;bottom:8px}.backs.mostra .bk{position:static;transform:none;width:44px}
+.bubble{position:absolute;right:8px;top:10px;max-width:min(42%,230px);background:var(--bone);color:#2a120d;padding:6px 12px;border-radius:14px 14px 14px 2px;font-weight:700;font-size:15px;opacity:0;transform:scale(.7);transform-origin:0 100%;transition:.16s;box-shadow:0 6px 14px #000a;pointer-events:none;z-index:5}
+.bubble.on{opacity:1;transform:none}
+.bubble.big{font-family:Rye,"Alfa Slab One",serif;font-weight:400;font-size:clamp(17px,4.6vw,22px);line-height:1.15;color:var(--red);animation:grito .4s}
+@keyframes grito{30%{transform:scale(1.18) rotate(-3deg)}60%{transform:rotate(2deg)}}
+#bub-p{left:auto;right:12px;top:auto;bottom:calc(100% + 4px);border-radius:14px 14px 2px 14px;transform-origin:100% 100%}
+.mesa{margin-top:-12px;z-index:2;background:radial-gradient(70% 60% at 50% 40%,#1a5e4c,var(--felt) 45%,var(--felt2)) padding-box,repeating-linear-gradient(100deg,#4a2216 0 7px,#3d1b13 7px 15px,#52271a 15px 19px) border-box;border:9px solid transparent;border-radius:26px;box-shadow:inset 0 0 40px #000a,0 10px 30px #000a;padding:10px;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px;position:relative;overflow:hidden}
+.mesa.treme{animation:treme .1s 4}
+.vazas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-content:center}
+.vaza{display:grid;gap:4px;justify-items:center;align-content:center;position:relative}
+.vaza .lab{font-size:12px;color:#ffffffa0;min-height:18px}
+.vaza .lab.w{color:var(--gold);font-weight:700}
+.slot{width:var(--sw);aspect-ratio:2/3;border-radius:7px;border:1px dashed #ffffff22}
+.slot.cheio{border:0}
+.slot svg{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 5px #0008)}
+.slot.b svg{transform:rotate(var(--r,0deg))}.slot.p svg{transform:rotate(var(--r,0deg))}
+.slot.win svg{filter:drop-shadow(0 0 10px #e9b43c) drop-shadow(0 4px 5px #0008)}
+.slot.perde{opacity:.55}
+.info{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pote{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--dim)}
+.pote svg{width:34px;height:44px;display:block;filter:drop-shadow(0 3px 3px #0008)}
+.pote b{font-family:"Alfa Slab One";font-weight:400;font-size:24px;color:var(--gold)}
+.vale{font-family:"Alfa Slab One";color:var(--bone);background:#ffffff1c;border-radius:8px;padding:2px 8px;font-size:13px}
+.vale.quente{background:var(--red)}
+.bandeja{display:flex;gap:3px;align-items:center;padding:4px 8px;background:#0005;border-radius:10px;font-size:12px;color:var(--dim)}
+.bandeja svg{width:18px;height:22px}.bandeja b{color:var(--red);margin-left:4px;white-space:nowrap}
+.status{font-weight:700;text-align:center;font-size:15px;min-height:22px;flex-basis:100%}
+.pensa::after{content:'';animation:pts 1.2s steps(4) infinite}
+@keyframes pts{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+.banner{position:absolute;inset:auto 10px 50%;transform:translateY(50%);background:#170a07ee;border:2px solid var(--gold);border-radius:16px;padding:12px;text-align:center;z-index:4;animation:entra .25s}
+.banner h2{margin:0;font-size:24px}.banner p{margin:4px 0 8px;color:var(--dim)}
+@keyframes entra{from{opacity:0;transform:translateY(60%) scale(.9)}}
+.acoes{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:8px 0 2px;min-height:58px;align-content:center}
+button.b{--c:#2b1510;font:700 15px Asap,sans-serif;min-height:44px;padding:6px 16px;border:0;color:var(--bone);cursor:pointer;
+ background:linear-gradient(135deg,#0000 7px,var(--c) 0) top left,linear-gradient(-135deg,#0000 7px,var(--c) 0) top right,linear-gradient(45deg,#0000 7px,var(--c) 0) bottom left,linear-gradient(-45deg,#0000 7px,var(--c) 0) bottom right;background-size:51% 51%;background-repeat:no-repeat;filter:drop-shadow(0 3px 0 #0008)}
+button.b:hover{--c:#3d1f17}button.b:active{transform:translateY(2px);filter:none}
+button.b:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.b.hot{background:radial-gradient(circle at 35% 30%,#f2674d,#c9302a 60%,#8e1f1a);border-radius:18px 12px 20px 11px;box-shadow:inset 0 0 0 3px #00000026,inset 0 0 0 5px #ffffff1c;color:#fff;font-family:"Alfa Slab One";font-weight:400;letter-spacing:.02em;text-shadow:0 1px 0 #0006}
+button.b.hot:hover{filter:drop-shadow(0 3px 0 #0008) brightness(1.08)}
+button.b.ok{--c:var(--bone);color:#2a120d}button.b.ok:hover{--c:#fff6e0}
+.dock{position:sticky;bottom:0;height:calc(var(--cw)*1.18);z-index:3;pointer-events:none}
+.dock::before{content:'';position:absolute;inset:-20px -10px 0;background:linear-gradient(#17090600,#170906 60%);z-index:-1}
+.meu{position:absolute;left:4px;bottom:calc(var(--cw)*.55);display:grid;gap:2px;font-size:14px;pointer-events:auto}
+.mao{position:absolute;inset:0;clip-path:inset(-100vh -100vw 0 -100vw)}
+.carta{position:absolute;left:50%;bottom:calc(var(--cw)*-.42);width:var(--cw);aspect-ratio:2/3;padding:0;border:0;background:none;cursor:pointer;border-radius:10px;pointer-events:auto;
+ transform-origin:50% 140%;transform:translateX(calc(-50% + var(--x))) translateY(calc(var(--y) - var(--lift,0px))) rotate(var(--r));transition:transform .18s ease-out}
+.carta svg{width:100%;height:100%;display:block;filter:drop-shadow(0 -2px 10px #000b)}
+.carta:not(:disabled):focus-visible{--lift:calc(var(--cw)*.3);z-index:2}
+@media(hover:hover){.carta:not(:disabled):hover{--lift:calc(var(--cw)*.3);z-index:2}}
+.carta:disabled{cursor:default}.carta:disabled svg{filter:drop-shadow(0 -2px 10px #000b) brightness(.82)}
+.carta:focus-visible{outline:3px solid var(--gold)}
+.mao.vez .carta:not(:disabled){--lift:calc(var(--cw)*.1)}
+.mao.vez .carta:not(:disabled):focus-visible{--lift:calc(var(--cw)*.3)}
+@media(hover:hover){.mao.vez .carta:not(:disabled):hover{--lift:calc(var(--cw)*.3)}}
+.ov{position:fixed;inset:0;background:#0b0403e6;display:none;place-items:center;padding:16px;z-index:10;overflow:auto}
+.ov.on{display:grid}
+.box{max-width:520px;width:100%;background:linear-gradient(var(--wood2),var(--wood));border:2px solid #ffffff1f;border-radius:20px;padding:22px;text-align:center;box-shadow:0 20px 60px #000;position:relative}
+.box.texto{text-align:left}
+.box h2{margin:0 0 8px;font-size:clamp(26px,6vw,38px);line-height:1.05;text-wrap:balance}
+.box p,.box li{color:var(--dim)}.box p b,.box li b{color:var(--bone)}
+.box .por{width:110px;height:110px;margin:0 auto 10px;border-color:var(--red)}
+.box .x{position:absolute;right:10px;top:10px}
+.copos{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:16px 0}
+.copo{width:62px;height:76px;padding:0;border:0;background:none;cursor:pointer;border-radius:10px;transition:transform .15s}
+.copo svg{width:100%;height:100%}.copo:disabled{cursor:default}
+.copo:not(:disabled):hover{transform:translateY(-6px) rotate(-4deg)}
+.copo:focus-visible{outline:3px solid var(--gold)}
+.reveal{font-family:"Alfa Slab One";font-size:28px;min-height:40px}
+.reveal.morte{color:var(--red)}.reveal.ufa{color:#9fd8b0}
+.rivais{display:flex;gap:8px;justify-content:center;margin:14px 0}
+.rivais .mini{width:52px;height:52px;border-radius:50%;overflow:hidden;border:2px solid #ffffff30;background:#0b0504}
+.rivais .mini.x{filter:grayscale(1) brightness(.5)}.rivais .mini.now{border-color:var(--red)}
+.leque{display:flex;justify-content:center;margin:6px 0 12px}.leque svg{width:76px;margin:0 -14px;filter:drop-shadow(0 4px 8px #000)}
+.leque svg:nth-child(1){transform:rotate(-14deg) translateY(8px)}.leque svg:nth-child(3){transform:rotate(14deg) translateY(8px)}
+.log p{margin:3px 0}
+#vinheta{position:fixed;inset:0;pointer-events:none;z-index:6;opacity:0;box-shadow:inset 0 0 140px 50px #e2442b}
+#vinheta.on{animation:vin 1.3s ease-out}
+@keyframes vin{15%{opacity:.75}100%{opacity:0}}
+body.morte .app{filter:sepia(.85) saturate(.55) brightness(.6);transition:filter 1.2s}
+.ov.frio{background:radial-gradient(circle at 50% 50%,#1b2c3a66,#030102f5 65%)}
+.ov.frio .box{background:linear-gradient(#18222b,#0c1015);border-color:#8fb3c855;box-shadow:0 0 80px #8fb3c833,0 20px 60px #000}
+@keyframes treme{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.treme{animation:treme .1s 4}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:420px){.top h1{font-size:18px}.pill{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<radialGradient id="gOro" cx=".4" cy=".35"><stop offset="0" stop-color="#fff1b0"/><stop offset=".55" stop-color="#f2c230"/><stop offset="1" stop-color="#b8780a"/></radialGradient>
+<linearGradient id="gCopa" x1="0" x2="1"><stop offset="0" stop-color="#b8780a"/><stop offset=".35" stop-color="#ffe27a"/><stop offset="1" stop-color="#c98a0e"/></linearGradient>
+<linearGradient id="gLam" x1="0" x2="1"><stop offset="0" stop-color="#6d8fc4"/><stop offset=".5" stop-color="#dce8f8"/><stop offset="1" stop-color="#5a7db5"/></linearGradient>
+<linearGradient id="gBas" x1="0" x2="1"><stop offset="0" stop-color="#2f6b2a"/><stop offset=".45" stop-color="#7cc25e"/><stop offset="1" stop-color="#2a5a24"/></linearGradient>
+<symbol id="s-oros" viewBox="-20 -20 40 40"><circle r="18.5" fill="url(#gOro)" stroke="#1a1a1a" stroke-width="1.5"/><circle r="15" fill="none" stroke="#b5161b" stroke-width="1.3" stroke-dasharray="2.2 1.8"/><circle r="10" fill="#f6d35a" stroke="#1a1a1a" stroke-width="1.1"/><path d="M0-9.5V-5M0 9.5V5M-9.5 0H-5M9.5 0H5M-6.7-6.7L-3.6-3.6M6.7 6.7L3.6 3.6M-6.7 6.7L-3.6 3.6M6.7-6.7L3.6-3.6" stroke="#b5161b" stroke-width="1.4"/><circle r="3.6" fill="#d6301f" stroke="#1a1a1a" stroke-width="1"/></symbol>
+<symbol id="s-copas" viewBox="-20 -20 40 40"><g stroke="#1a1a1a" stroke-width="1.4" stroke-linejoin="round"><path d="M-14.5-18H14.5Q15.5-3 4 2.5Q2 4.5 2 7.5H-2Q-2 4.5-4 2.5Q-15.5-3-14.5-18Z" fill="url(#gCopa)"/><path d="M-14.6-18H14.6L14.4-13.5H-14.4Z" fill="#d6301f"/><ellipse cy="-5" rx="3.2" ry="4" fill="#2c5aa0"/><rect x="-2.2" y="7" width="4.4" height="5" fill="#f2c230"/><ellipse cy="9.5" rx="4.5" ry="2" fill="#d6301f"/><path d="M-11 18.5Q-10 12.5 0 12Q10 12.5 11 18.5Z" fill="url(#gCopa)"/></g></symbol>
+<symbol id="s-espadas" viewBox="-10 -40 20 80"><g stroke="#1a1a1a" stroke-width="1.2" stroke-linejoin="round"><path d="M0-39L3.6-31V13H-3.6V-31Z" fill="url(#gLam)"/><path d="M0-30V11" stroke="#2c5aa0" stroke-width=".9"/><path d="M-9.5 15Q-9.5 19-5.5 18H5.5Q9.5 19 9.5 15Q9.5 11.5 6 13H-6Q-9.5 11.5-9.5 15Z" fill="#f2c230"/><rect x="-2.3" y="18" width="4.6" height="12" fill="#d6301f"/><path d="M-2.3 21H2.3M-2.3 24H2.3M-2.3 27H2.3" stroke-width=".7"/><circle cy="33" r="3.6" fill="#f2c230"/></g></symbol>
+<symbol id="s-bastos" viewBox="-10 -40 20 80"><g stroke="#1a1a1a" stroke-width="1.2" stroke-linejoin="round"><path d="M-2.6 38Q-4.6 10-6.8-18Q-8-36 0-37Q8-36 6.8-18Q4.6 10 2.6 38Z" fill="url(#gBas)"/><path d="M5.5-14Q11-17 12-23Q6-22.5 5.3-18Z" fill="#3d8a3a"/><path d="M-5.3 2Q-11 0-12.5-6Q-6.5-5.5-5.6-2Z" fill="#3d8a3a"/><ellipse cx="-2.2" cy="-24" rx="1.8" ry="2.4" fill="#7a4a1f"/><ellipse cx="2.4" cy="-8" rx="1.6" ry="2.2" fill="#7a4a1f"/><ellipse cx="-1.6" cy="12" rx="1.4" ry="2" fill="#7a4a1f"/><path d="M-3.4 30H3.4" stroke="#d6301f" stroke-width="2.4"/></g></symbol>
+<pattern id="pt" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#2c4f94"/><circle cx="6" cy="6" r="3.2" fill="#d6301f"/><circle cx="0" cy="0" r="1.6" fill="#f2c230"/><circle cx="12" cy="12" r="1.6" fill="#f2c230"/></pattern>
+<radialGradient id="gPapel" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#fdf8ec"/><stop offset="1" stop-color="#ecdcb8"/></radialGradient>
+<symbol id="verso" viewBox="0 0 100 150"><rect x="1" y="1" width="98" height="148" rx="9" fill="#fbf6e9" stroke="#c9b48a"/><rect x="6" y="6" width="88" height="138" rx="5" fill="url(#pt)" stroke="#1a1a1a" stroke-width="1.5"/><rect x="11" y="11" width="78" height="128" rx="4" fill="none" stroke="#f2c230" stroke-width="2"/><ellipse cx="50" cy="75" rx="20" ry="26" fill="#fbf6e9" stroke="#1a1a1a" stroke-width="1.5"/><use href="#s-oros" x="36" y="61" width="28" height="28"/></symbol>
+</defs>
+</svg>
+
+<div class="app">
+  <header class="top">
+    <h1>Truco <b>Maldito</b></h1>
+    <span class="pill" id="info"></span>
+    <button class="ib" data-go="log" aria-label="Histórico">Histórico</button>
+    <button class="ib" data-go="regras" aria-label="Regras">?</button>
+  </header>
+
+  <section class="cena" id="cena">
+    <svg class="prateleira" viewBox="0 0 140 60" aria-hidden="true"><rect x="0" y="50" width="140" height="7" fill="#1a0a06"/><g fill="#0d0604" stroke="#ffffff14"><path d="M10 50V26q0-6 4-8V8h6v10q4 2 4 8v24z"/><path d="M34 50V22q0-5 5-7V4h5v11q5 2 5 7v28z"/><path d="M58 50V32q0-6 8-6t8 6v18z"/><path d="M84 50V20q0-6 4-8V2h6v10q4 2 4 8v30z"/><path d="M108 50V30h18v20z"/></g><path d="M38 20v26" stroke="#e9b43c22" stroke-width="2"/></svg>
+    <svg class="lampiao" viewBox="0 0 60 110" aria-hidden="true"><path d="M30 0V30" stroke="#1a0a06" stroke-width="2"/><path d="M18 36h24l-4-6H22z" fill="#2a1a12"/><path d="M20 38q-6 18 0 36h20q6-18 0-36z" fill="#ffcf7a55" stroke="#1a0a06" stroke-width="2"/><path d="M30 48q-6 10 0 20q6-10 0-20z" fill="#ffcf7a"/><path d="M16 74h28v8H16z" fill="#2a1a12"/></svg>
+    <div class="busto" id="rpor"></div>
+    <div class="backs" id="backs"></div>
+    <div class="placa"><div class="rname" id="rname"></div><div id="rsub"></div></div>
+    <div class="bubble" id="bub-b"></div>
+  </section>
+
+  <section class="mesa" id="mesa">
+    <div class="vazas" id="vazas"></div>
+    <div class="info">
+      <div class="pote"><span id="pilha"></span><span>Aposta <b id="pote">0</b></span><span class="vale" id="vale">1×</span></div>
+      <div class="bandeja" id="bandeja" aria-label="Bandeja de copos"></div>
+      <div class="status" id="status"></div>
+    </div>
+    <div id="banner"></div>
+  </section>
+
+  <div class="acoes" id="acoes"></div>
+
+  <section class="dock">
+    <div class="bubble" id="bub-p"></div>
+    <div class="meu"><b>Você <span id="mtag"></span></b><span class="chips" id="mchipsw"><i class="chip"></i><span id="mchips">0</span></span></div>
+    <div class="mao" id="mao"></div>
+  </section>
+</div>
+
+<div id="vinheta" aria-hidden="true"></div>
+<div class="ov" id="ov"><div class="box" id="box"></div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const SUITS=['espadas','bastos','oros','copas'];
+const SN={espadas:'espadas',bastos:'bastos',oros:'ouros',copas:'copas'};
+const FIG={10:'Sota',11:'Cavalo',12:'Rei'};
+const TN={2:'Truco!',3:'Retruco!',4:'Vale quatro!'};
+const EN={envido:'Envido',real:'Real envido',falta:'Falta envido'};
+const other=w=>w==='p'?'b':'p';
+const rnd=Math.random;
+const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// ---------- Rivais ----------
+const RIVAIS=[
+ {nome:'Zé Pinga',sub:'Bebe mais do que joga. Blefa muito, corre fácil.',pele:'#d79a6e',roupa:'#7d5a2a',chapeu:'palha',nariz:'#d4433a',callT:.62,accT:.5,raiseT:.82,bluff:.2,fear:.1,envC:25,envA:24,
+  fala:{truco:['Truuuco, compadre!','Vai encarar?'],ganha:['Hehe, sorte de bêbado.'],perde:['Opa… cadê meu copo?'],quero:['Quero, ué!']}},
+ {nome:'Dona Brígida',sub:'Conta as cartas de cabeça. Paciente e fria.',pele:'#e8b994',roupa:'#4b2a52',chapeu:'coque',nariz:null,callT:.7,accT:.46,raiseT:.8,bluff:.07,fear:.25,envC:27,envA:27,
+  fala:{truco:['Truco, meu filho.','Vamos ver a sua coragem.'],ganha:['Paciência paga.'],perde:['Hm. Essa foi tua.'],quero:['Quero.']}},
+ {nome:'Caolho Ramires',sub:'Um olho só e nenhum medo. Sobe tudo.',pele:'#b97c52',roupa:'#2f4c63',chapeu:'tapa',nariz:null,callT:.58,accT:.38,raiseT:.7,bluff:.16,fear:.05,envC:26,envA:25,
+  fala:{truco:['TRUCO! E não pisca.','Treme não, guri.'],ganha:['Fácil demais.'],perde:['Grrr.'],quero:['Quero e quero mais!']}},
+ {nome:'O Dono',sub:'Dono do bar e da bandeja. Ninguém nunca viu ele beber.',pele:'#cfa184',roupa:'#151515',chapeu:'cartola',nariz:null,callT:.66,accT:.43,raiseT:.74,bluff:.12,fear:.3,envC:27,envA:26,
+  fala:{truco:['Truco. A casa sempre aposta.','Truco… e o copo te espera.'],ganha:['A casa agradece.'],perde:['Interessante.'],quero:['Quero.']}}
+];
+function retrato(r,x=0,hum='calmo'){
+ if(x)hum='x';
+ const o=r.chapeu,K='#1a1a1a',S=`stroke="${K}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"`;
+ let h=`<svg viewBox="0 0 200 200" width="100%" height="100%" aria-hidden="true">`;
+ // tronco e roupa
+ h+=`<path d="M26 202Q30 140 100 132Q170 140 174 202Z" fill="${r.roupa}" ${S}/>`;
+ if(o==='cartola')h+=`<path d="M84 134L100 170L116 134Z" fill="#f3ead6" ${S}/><path d="M96 142L100 170L104 142L100 138Z" fill="#c9302a" ${S}/>`;
+ else if(o==='coque')h+=`<path d="M40 160Q100 190 160 160" fill="none" stroke="#7d4a86" stroke-width="7"/><path d="M40 160Q100 190 160 160" fill="none" stroke="${K}" stroke-width="1.2" stroke-dasharray="3 5"/>`;
+ else h+=`<path d="M86 134L100 152L114 134" fill="#f3ead6" ${S}/>`;
+ if(o==='tapa')h+=`<path d="M30 190Q60 160 100 168Q140 160 170 190" fill="none" stroke="#c9302a" stroke-width="5"/>`;
+ h+=`<rect x="88" y="118" width="24" height="20" fill="${r.pele}" ${S}/>`;
+ // cabeça
+ h+=`<ellipse cx="58" cy="96" rx="8" ry="11" fill="${r.pele}" ${S}/><ellipse cx="142" cy="96" rx="8" ry="11" fill="${r.pele}" ${S}/>`;
+ h+=`<ellipse cx="100" cy="92" rx="42" ry="47" fill="${r.pele}" ${S}/>`;
+ if(o==='coque')h+=`<path d="M58 96Q54 46 100 44Q146 46 142 96Q134 62 100 62Q66 62 58 96Z" fill="#b7aea4" ${S}/><circle cx="100" cy="34" r="17" fill="#b7aea4" ${S}/><path d="M90 30Q100 22 110 30" fill="none" stroke="${K}" stroke-width="1.2"/><circle cx="57" cy="110" r="3.5" fill="#e9b43c" ${S}/><circle cx="143" cy="110" r="3.5" fill="#e9b43c" ${S}/>`;
+ if(o==='palha')h+=`<circle cx="74" cy="110" r="9" fill="#e06a5a" opacity=".45"/><circle cx="126" cy="110" r="9" fill="#e06a5a" opacity=".45"/><g fill="#5a3a22" opacity=".5"><circle cx="86" cy="130" r="1.2"/><circle cx="94" cy="133" r="1.2"/><circle cx="106" cy="133" r="1.2"/><circle cx="114" cy="130" r="1.2"/><circle cx="100" cy="135" r="1.2"/></g>`;
+ if(o==='tapa')h+=`<path d="M128 104L136 122" stroke="#8a3a2a" stroke-width="2.4"/>`;
+ // olhos
+ const olho=(cx)=>hum==='x'?`<path d="M${cx-6} 82L${cx+6} 94M${cx+6} 82L${cx-6} 94" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`:`<ellipse cx="${cx}" cy="88" rx="6" ry="${hum==='preocupado'?7:6}" fill="#fff" ${S}/><circle cx="${cx+(hum==='confiante'?2:0)}" cy="89" r="3.2" fill="${K}"/><circle cx="${cx+1}" cy="87.5" r="1" fill="#fff"/>`;
+ h+= o==='tapa'?olho(116)+`<path d="M58 66L146 104" stroke="${K}" stroke-width="3"/><ellipse cx="84" cy="88" rx="13" ry="11" fill="${K}"/>`:olho(84)+olho(116);
+ // sobrancelhas
+ const sb={calmo:['M72 76Q84 70 94 75','M106 75Q116 70 128 76'],confiante:['M72 78Q84 74 94 78','M106 70Q118 60 130 68'],preocupado:['M72 80Q84 76 94 70','M106 70Q116 76 128 80'],x:['M72 74Q84 72 94 76','M106 76Q116 72 128 74']}[hum];
+ h+=`<path d="${o==='tapa'?sb[1]:sb[0]+sb[1]}" fill="none" stroke="#3a2416" stroke-width="4.5" stroke-linecap="round"/>`;
+ // nariz
+ h+= r.nariz?`<ellipse cx="100" cy="106" rx="10" ry="9" fill="${r.nariz}" ${S}/><circle cx="97" cy="103" r="2.5" fill="#fff" opacity=".6"/>`:`<path d="M100 92Q95 108 100 112Q105 113 108 110" fill="none" ${S}/>`;
+ // bigode
+ if(o==='tapa')h+=`<path d="M74 122Q86 110 100 117Q114 110 126 122Q118 120 112 126Q104 120 100 122Q96 120 88 126Q82 120 74 122Z" fill="#2a1a12" ${S}/>`;
+ if(o==='cartola')h+=`<path d="M80 118Q90 112 100 117Q110 112 120 118Q110 116 100 120Q90 116 80 118Z" fill="#1a1a1a"/>`;
+ // boca
+ const bc={calmo:'M88 126Q100 133 112 126',confiante:'M84 124Q102 136 118 120',preocupado:'M88 130Q94 125 100 129Q106 133 112 128',x:'M94 126Q100 134 106 126Q100 130 94 126Z'}[hum];
+ h+=`<path d="${bc}" fill="${hum==='x'?'#8e1f1a':'none'}" stroke="${K}" stroke-width="2.8" stroke-linecap="round"/>`;
+ if(o==='cartola'&&hum==='confiante')h+=`<rect x="104" y="125" width="6" height="5" fill="#e9b43c" ${S} stroke-width="1"/>`;
+ if(o==='coque')h+=`<path d="M112 128L142 120" stroke="#f3ead6" stroke-width="4" stroke-linecap="round"/><path d="M140 120.5L143 119.7" stroke="#e2442b" stroke-width="4" stroke-linecap="round"/><path d="M146 116Q152 106 146 98Q140 90 148 82" fill="none" stroke="#cfc6bb" stroke-width="2" opacity=".55"/>`;
+ if(hum==='preocupado')h+=`<path d="M146 70Q150 78 146 82Q142 78 146 70Z" fill="#9fd0ea" ${S} stroke-width="1.2"/>`;
+ // chapéus
+ if(o==='palha')h+=`<ellipse cx="100" cy="56" rx="74" ry="15" fill="#d9b15a" ${S}/><path d="M60 56Q62 14 100 14Q138 14 140 56Z" fill="#e3c06c" ${S}/><path d="M61 46H139" stroke="#a0461f" stroke-width="6"/><path d="M70 30L76 50M90 20L92 52M110 20L108 52M130 30L124 50" stroke="#b58b3a" stroke-width="1.2"/>`;
+ if(o==='cartola')h+=`<ellipse cx="100" cy="52" rx="56" ry="10" fill="#111" ${S}/><path d="M68 52V4H132V52Z" fill="#141414" ${S}/><rect x="68" y="38" width="64" height="9" fill="#8e1f1a"/><path d="M76 8V48" stroke="#ffffff22" stroke-width="4"/>`;
+ // mãos (as cartas ficam por cima)
+ h+=`<ellipse cx="74" cy="190" rx="15" ry="11" fill="${r.pele}" ${S}/><ellipse cx="126" cy="190" rx="15" ry="11" fill="${r.pele}" ${S}/>`;
+ if(x)h+=`<path d="M30 30L170 170M170 30L30 170" stroke="#e2442b" stroke-width="14" stroke-linecap="round" opacity=".9"/>`;
+ return h+'</svg>';
+}
+
+// ---------- Cartas ----------
+function power(c){const{n,s}=c;
+ if(n===1&&s==='espadas')return 14;if(n===1&&s==='bastos')return 13;if(n===7&&s==='espadas')return 12;if(n===7&&s==='oros')return 11;
+ if(n===3)return 10;if(n===2)return 9;if(n===1)return 8;if(n===12)return 7;if(n===11)return 6;if(n===10)return 5;if(n===7)return 4;if(n===6)return 3;if(n===5)return 2;return 1}
+const ev=n=>n>=10?0:n;
+function envPts(cs){let best=-1;for(const s of SUITS){const v=cs.filter(c=>c.s===s).map(c=>ev(c.n)).sort((a,b)=>b-a);if(v.length>=2)best=Math.max(best,20+v[0]+v[1])}
+ return best>=0?best:Math.max(...cs.map(c=>ev(c.n)))}
+const temFlor=cs=>cs.every(c=>c.s===cs[0].s);
+const florPts=cs=>20+cs.reduce((a,c)=>a+ev(c.n),0);
+function baralho(){const d=[];for(const s of SUITS)for(const n of [1,2,3,4,5,6,7,10,11,12])d.push({n,s});for(let i=d.length-1;i>0;i--){const j=rnd()*(i+1)|0;[d[i],d[j]]=[d[j],d[i]]}return d}
+const nome=c=>`${FIG[c.n]||c.n} de ${SN[c.s]}`;
+
+// ---------- Arte das cartas (baralho espanhol) ----------
+const ROUPA={oros:['#2c5aa0','#f2c230'],copas:['#d6301f','#f2c230'],espadas:['#2c5aa0','#d6301f'],bastos:['#3d8a3a','#d6301f']};
+const TINTA={oros:'#9a6a00',copas:'#b5161b',espadas:'#1f4a8c',bastos:'#2f6b2a'};
+const longo=s=>s==='espadas'||s==='bastos';
+const PR={1:[[50,75,58]],2:[[50,44,30],[50,106,30]],3:[[50,36,27],[50,75,27],[50,114,27]],4:[[32,46,26],[68,46,26],[32,104,26],[68,104,26]],
+ 5:[[32,40,24],[68,40,24],[50,75,24],[32,110,24],[68,110,24]],6:[[32,38,23],[68,38,23],[32,75,23],[68,75,23],[32,112,23],[68,112,23]],
+ 7:[[32,34,22],[68,34,22],[50,54,22],[32,75,22],[68,75,22],[32,114,22],[68,114,22]]};
+const PL={1:[[50,75,0,118]],2:[[50,75,-26,108],[50,75,26,108]],3:[[50,75,-28,104],[50,75,28,104],[50,75,0,98]],
+ 4:[[50,45,-30,62],[50,45,30,62],[50,105,-30,62],[50,105,30,62]],
+ 5:[[50,43,-30,58],[50,43,30,58],[50,107,-30,58],[50,107,30,58],[50,75,90,42]],
+ 6:[[50,38,-32,44],[50,38,32,44],[50,75,-32,44],[50,75,32,44],[50,112,-32,44],[50,112,32,44]],
+ 7:[[50,36,-32,40],[50,36,32,40],[50,75,-32,40],[50,75,32,40],[50,114,-32,40],[50,114,32,40],[50,75,0,56]]};
+function simb(s,x,y,t,r=0){ // t = tamanho (diâmetro ou comprimento)
+ if(longo(s))return `<use href="#s-${s}" x="${x-t/8}" y="${y-t/2}" width="${t/4}" height="${t}"${r?` transform="rotate(${r} ${x} ${y})"`:''}/>`;
+ return `<use href="#s-${s}" x="${x-t/2}" y="${y-t/2}" width="${t}" height="${t}"/>`;
+}
+function figura(c){
+ const[a,b]=ROUPA[c.s],s=c.s,L=longo(s);
+ let h=`<g stroke="#1a1a1a" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round">`;
+ const rosto=(cx,cy)=>`<circle cx="${cx}" cy="${cy}" r="8.5" fill="#f4cfa6"/><circle cx="${cx-3}" cy="${cy-1}" r=".9" fill="#1a1a1a" stroke="none"/><circle cx="${cx+3}" cy="${cy-1}" r=".9" fill="#1a1a1a" stroke="none"/><path d="M${cx-2.5} ${cy+4}Q${cx} ${cy+5.5} ${cx+2.5} ${cy+4}" fill="none" stroke-width="1"/>`;
+ if(c.n===10){ // Sota: pajem em pé
+  h+=`<rect x="41" y="98" width="7.5" height="28" fill="${b}"/><rect x="51.5" y="98" width="7.5" height="28" fill="${b}"/>
+  <path d="M37 126H49V131H35Z M51 126H63L65 131H51Z" fill="#1a1a1a"/>
+  <path d="M35 104L39 62Q50 56 61 62L65 104Q50 99 35 104Z" fill="${a}"/>
+  <path d="M38 80H62V85H38Z" fill="${b}"/><path d="M50 62V104" fill="none" stroke-dasharray="1 3"/>
+  <path d="M42 61L50 69L58 61Q50 57 42 61Z" fill="#fff"/>
+  <path d="M39 64L31 86L36 88L42 72Z" fill="${a}"/><path d="M61 64L68 82L64 85L58 72Z" fill="${a}"/>
+  ${rosto(50,49)}<path d="M41 48Q41 39 50 39Q59 39 59 48Q56 44 50 44Q44 44 41 48Z" fill="#8a5a2b"/>
+  <path d="M38 42Q50 30 62 42Q50 38 38 42Z" fill="${b}"/><path d="M58 38Q70 28 66 21Q63 32 55 36Z" fill="#fff"/>`;
+  h+='</g>'+(L?simb(s,68,72,64,-8):simb(s,31,90,20));
+ }
+ else if(c.n===11){ // Cavalo: cavaleiro montado
+  h+=`<path d="M24 98Q14 104 16 118Q22 108 27 104Z" fill="#6b4220"/>
+  <path d="M30 112V130M39 114V131M60 114V131M68 111V129" stroke="#6b4220" stroke-width="4.5"/>
+  <path d="M28 132H34M37 133H43M58 133H64M66 131H72" stroke-width="2.5"/>
+  <ellipse cx="48" cy="104" rx="25" ry="12" fill="#b9814a"/>
+  <path d="M64 98Q70 80 79 74L88 80Q86 86 81 87Q76 96 73 108Z" fill="#b9814a"/><path d="M66 92Q70 80 78 74L75 72Q66 78 63 92Z" fill="#6b4220"/>
+  <circle cx="82" cy="78" r=".9" fill="#1a1a1a" stroke="none"/>
+  <path d="M33 94H61L59 114H35Z" fill="${a}"/><path d="M33 94H61" stroke="${b}" stroke-width="3"/>
+  <path d="M40 96L43 66Q50 60 57 66L60 96Z" fill="${b}"/><path d="M50 66V96" fill="none" stroke-dasharray="1 3"/>
+  <path d="M43 70L35 82L39 85L46 76Z" fill="${b}"/>
+  ${rosto(50,53)}<path d="M38 47Q50 41 62 47Q50 44 38 47Z" fill="${a}"/><path d="M42 46Q42 34 50 34Q58 34 58 46Z" fill="${a}"/>`;
+  h+='</g>'+(L?simb(s,62,62,56,10):simb(s,33,78,20));
+ }
+ else{ // Rei: manto longo, coroa, barba
+  h+=`<path d="M32 130L37 64Q50 57 63 64L68 130Z" fill="${a}"/>
+  <path d="M35 66Q27 100 30 130H38L40 70Z" fill="${b}"/><path d="M65 66Q73 100 70 130H62L60 70Z" fill="${b}"/>
+  <path d="M46 64H54V130H46Z" fill="#fbf6e9"/><path d="M50 72v1M50 84v1M50 96v1M50 108v1M50 120v1" stroke-width="2.2"/>
+  <path d="M32 130H68" stroke-width="2"/>
+  <path d="M40 64Q50 72 60 64Q50 60 40 64Z" fill="#fbf6e9"/>
+  ${rosto(50,48)}<path d="M41.5 50Q41 63 50 66Q59 63 58.5 50Q55 55 50 55Q45 55 41.5 50Z" fill="#d9d2c4"/>
+  <path d="M40 42L41 30L45.5 35.5L50 27L54.5 35.5L59 30L60 42Z" fill="#f2c230"/><circle cx="50" cy="36" r="1.6" fill="#d6301f"/>`;
+  h+='</g>'+(L?simb(s,69,74,66,-6):simb(s,30,88,21));
+ }
+ return h;
+}
+function cartaSVG(c){
+ const t=TINTA[c.s],g={oros:0,copas:1,espadas:2,bastos:3}[c.s];
+ let h=`<svg viewBox="0 0 100 150" role="img" aria-label="${nome(c)}"><rect x="1" y="1" width="98" height="148" rx="9" fill="url(#gPapel)" stroke="#bda97f" stroke-width="1.5"/>
+ <rect x="7" y="7" width="86" height="136" rx="3" fill="none" stroke="#1a1a1a" stroke-width="1.3"/>`;
+ for(const x of [[],[50],[41,59],[35,50,65]][g])h+=`<rect x="${x-4}" y="5" width="8" height="4" fill="#fbf6e9"/><rect x="${x-4}" y="141" width="8" height="4" fill="#fbf6e9"/>`;
+ h+=`<text x="10" y="26" font-family="Rye,serif" font-size="17" fill="${t}">${c.n}</text><text x="90" y="124" font-family="Rye,serif" font-size="17" fill="${t}" text-anchor="end" transform="rotate(180 ${c.n>9?80:85} 130)">${c.n}</text>`;
+ if(c.n===1){
+  h+=`<g opacity=".35" stroke="${t}" stroke-width=".8">${Array.from({length:16},(_,i)=>{const a=i*Math.PI/8;return `<path d="M${50+Math.cos(a)*24} ${75+Math.sin(a)*24}L${50+Math.cos(a)*38} ${75+Math.sin(a)*38}"/>`}).join('')}</g>`;
+  const pr=c.s==='espadas'||c.s==='bastos';
+  h+= longo(c.s)?simb(c.s,50,75,120,0):simb(c.s,50,75,58);
+  if(pr)h+=`<path d="M26 118Q50 110 74 118L72 126Q50 118 28 126Z" fill="#d6301f" stroke="#1a1a1a" stroke-width="1"/>`;
+ }
+ else if(c.n<=7){if(longo(c.s))for(const[x,y,r,l]of PL[c.n])h+=simb(c.s,x,y,l,r);else for(const[x,y,d]of PR[c.n])h+=simb(c.s,x,y,d)}
+ else h+=figura(c);
+ return h+'</svg>';
+}
+const verso=()=>`<svg viewBox="0 0 100 150"><use href="#verso" width="100" height="150"/></svg>`;
+function copoSVG(estado){
+ const liq=estado==='veneno'?'#7ed13a':estado==='cheio'?'#e9b43c':null;
+ return `<svg viewBox="0 0 40 48"><path d="M5 4H35L31 44H9Z" fill="#ffffff18" stroke="#f3ead6" stroke-width="2" stroke-linejoin="round"/>${liq?`<path d="M7.5 14H32.5L30.5 42H9.5Z" fill="${liq}" opacity=".9"/><path d="M8 14H32" stroke="#fff" stroke-width="1.4" opacity=".6"/>`:''}${estado==='veneno'?`<circle cx="20" cy="26" r="5" fill="#1b0b07"/><path d="M16 34L24 38M24 34L16 38" stroke="#1b0b07" stroke-width="2"/><circle cx="12" cy="18" r="1.6" fill="#d8ffb0"/><circle cx="27" cy="20" r="1.2" fill="#d8ffb0"/><circle cx="24" cy="12" r="1" fill="#d8ffb0"/>`:''}</svg>`;
+}
+// ---------- Estado ----------
+let G,H,timer=0;
+let recorde=0;try{recorde=+localStorage.getItem('truco-maldito-recorde')||0}catch(e){}
+function novoJogo(){G={rival:0,chips:{p:120,b:100},maoNext:'p',maoNo:0,copos:null,log:[]};novaBandeja();telaRival()}
+function novaBandeja(){const v=rnd()*6|0;G.copos=Array.from({length:6},(_,i)=>({veneno:i===v,bebido:false}))}
+const R=()=>RIVAIS[G.rival];
+const ante=()=>5+5*Math.floor(G.maoNo/5);
+const coposRest=()=>G.copos.filter(c=>!c.bebido).length;
+function log(t){G.log.unshift(t);G.log=G.log.slice(0,30)}
+
+function novaMao(){
+ const d=baralho();const mao=G.maoNext;G.maoNext=other(mao);G.maoNo++;
+ H={mao,orig:{p:d.slice(0,3),b:d.slice(3,6)},hand:{p:d.slice(0,3),b:d.slice(3,6)},tricks:[{lead:mao,p:null,b:null,w:null}],turn:mao,
+  truco:{val:1,raiser:null,pend:null},env:{done:false,pend:false,calls:[],by:null},ended:false,res:null,ante:ante()};
+ log(`Mão ${G.maoNo} · aposta ${H.ante} · ${mao==='p'?'você é mão':R().nome+' é mão'}.`);
+ if(temFlor(H.orig.p)||temFlor(H.orig.b)){
+  H.env.done=true;const fp=temFlor(H.orig.p),fb=temFlor(H.orig.b);
+  if(fp)fala('p','Flor!',true);if(fb)setTimeout(()=>fala('b','Flor!',true),fp?900:0);
+  let w,u;if(fp&&fb){const a=florPts(H.orig.p),b=florPts(H.orig.b);w=a>b?'p':b>a?'b':H.mao;u=6;log(`Flor contra flor: você ${a}, ${R().nome} ${b}.`)}
+  else{w=fp?'p':'b';u=3}
+  pagar(other(w),w,u*H.ante,`flor (${u})`);
+  if(quebrou())return fimPorQuebra();
+ }
+ render();agenda();
+}
+const cur=()=>H.tricks[H.tricks.length-1];
+function ator(){if(!H||H.ended)return null;if(H.env.pend)return other(H.env.by);if(H.truco.pend)return other(H.truco.pend.by);return H.turn}
+const podeEnvido=w=>!H.env.done&&!H.env.pend&&H.tricks.length===1&&!cur()[w]&&H.truco.val===1;
+function podeTruco(w){if(H.env.pend)return false;if(H.truco.pend)return H.truco.pend.val<4&&H.truco.pend.by!==w;return H.truco.val<4&&H.truco.raiser!==w}
+function envOpcoes(){const c=H.env.calls;if(!c.length)return['envido','real','falta'];const l=c[c.length-1];if(l==='falta')return[];if(l==='real')return['falta'];
+ return c.filter(x=>x==='envido').length<2?['envido','real','falta']:['real','falta']}
+function pagar(de,para,amt,por){const a=Math.min(amt,G.chips[de]);G.chips[de]-=a;G.chips[para]+=a;log(`${para==='p'?'Você leva':R().nome+' leva'} ${a} fichas (${por}).`);return a}
+const quebrou=()=>G.chips.p<=0||G.chips.b<=0;
+
+function decide(ws,mao){
+ if(ws.length===2){const[a,b]=ws;if(a!=='t'&&a===b)return a;if(a==='t'&&b!=='t')return b;if(a!=='t'&&b==='t')return a;return null}
+ if(ws.length===3){const[a,,c]=ws;if(c!=='t')return c;return a!=='t'?a:(ws[1]!=='t'?ws[1]:mao)}
+ return null}
+const cmp=(p,b)=>power(p)>power(b)?'p':power(b)>power(p)?'b':'t';
+
+function acao(w,a,arg){
+ if(ator()!==w)return;
+ if(a==='jogar'){
+  const de=origem(w,arg),ti=H.tricks.length-1;
+  const c=H.hand[w].splice(arg,1)[0];cur()[w]=c;H.voo={ti,w,de};
+  log(`${w==='p'?'Você jogou':R().nome+' jogou'} ${nome(c)}.`);
+  const t=cur();
+  if(t.p&&t.b){t.w=cmp(t.p,t.b);const ws=H.tricks.map(x=>x.w);const d=decide(ws,H.mao);
+   if(t.w==='t')log('Parda!');
+   if(d)return fimMao(d,H.truco.val,'vazas');
+   const lead=t.w==='t'?t.lead:t.w;H.tricks.push({lead,p:null,b:null,w:null});H.turn=lead}
+  else H.turn=other(w);
+ }
+ else if(a==='truco'){
+  if(H.truco.pend)H.truco.val=H.truco.pend.val;
+  const nv=H.truco.val+1;H.truco.pend={by:w,val:nv};
+  fala(w,w==='b'&&nv===2?pick(R().fala.truco):TN[nv],true);
+ }
+ else if(a==='quero'){
+  fala(w,w==='b'?pick(R().fala.quero):'Quero!');
+  if(H.env.pend)resolveEnv(true);
+  else{H.truco.val=H.truco.pend.val;H.truco.raiser=H.truco.pend.by;H.truco.pend=null;log(`Truco aceito: a mão vale ${H.truco.val}× (${H.truco.val*H.ante} fichas). Quem perder, bebe.`)}
+ }
+ else if(a==='naoquero'){
+  fala(w,'Não quero.');
+  if(H.env.pend)resolveEnv(false);
+  else{const by=H.truco.pend.by;H.truco.pend=null;return fimMao(by,H.truco.val,'não quis')}
+ }
+ else if(a in EN){
+  if(!H.env.pend){H.env.calls=[];H.env.pend=true}
+  H.env.calls.push(a);H.env.by=w;fala(w,EN[a]+'!',true);
+ }
+ else if(a==='mazo'){fala(w,'Vou ao mazo.');H.truco.pend=null;return fimMao(other(w),H.truco.val,'mazo')}
+ if(H.ended)return;
+ render();agenda();
+}
+function resolveEnv(ok){
+ const c=H.env.calls;H.env.pend=false;H.env.done=true;
+ if(!ok){const u=c.length===1?1:c.slice(0,-1).reduce((s,x)=>s+(x==='envido'?2:3),0);pagar(other(H.env.by),H.env.by,u*H.ante,'envido recusado')}
+ else{
+  const ep=envPts(H.orig.p),eb=envPts(H.orig.b),w=ep>eb?'p':eb>ep?'b':H.mao;
+  log(`Envido: você ${ep}, ${R().nome} ${eb}.`);setTimeout(()=>fala('b',`Tenho ${eb}.`),700);
+  if(c.includes('falta')){const a=Math.min(G.chips.p,G.chips.b);pagar(other(w),w,a,'falta envido, all-in')}
+  else{const u=c.reduce((s,x)=>s+(x==='envido'?2:3),0);pagar(other(w),w,u*H.ante,`envido (${u})`)}
+ }
+ if(quebrou())fimPorQuebra();
+}
+function fimPorQuebra(){H.ended=true;H.res={quebra:true};render();setTimeout(fimDuelo,1300)}
+function fimMao(w,u,por){
+ H.ended=true;const l=other(w);
+ const a=pagar(l,w,u*H.ante,`mão a ${u}× · ${por}`);
+ const castigo=H.truco.val>=2?l:null;
+ H.res={w,a,castigo,por};
+ fala(w==='b'?'b':'p',w==='b'?pick(R().fala.ganha):'Boa!');
+ render();
+ setTimeout(()=>{
+  if(quebrou())return fimDuelo();
+  if(castigo)return telaCopos(castigo);
+  painelMao();
+ },1400);
+}
+const pick=a=>a[rnd()*a.length|0];
+
+// ---------- Bot ----------
+function simular(hands,ws,t,turn,mao,forcado){
+ t={...t};ws=[...ws];
+ for(let k=0;k<8;k++){
+  const w=turn;let c;
+  if(forcado&&w==='b'){c=forcado;forcado=null;hands.b.splice(hands.b.indexOf(c),1)}
+  else{const s=hands[w].slice().sort((x,y)=>power(x)-power(y));const o=t[other(w)];
+   c=o?(s.find(x=>power(x)>power(o))||s[0]):s[s.length-1];hands[w].splice(hands[w].indexOf(c),1)}
+  t[w]=c;
+  if(t.p&&t.b){const r=cmp(t.p,t.b);ws.push(r);const d=decide(ws,mao);if(d)return d;const lead=r==='t'?t.lead:r;t={lead,p:null,b:null};turn=lead}
+  else turn=other(w);
+ }
+ return mao}
+function probBot(forcado,N=260){
+ const conhecidas=new Set([...H.orig.b,...H.tricks.flatMap(t=>[t.p,t.b]).filter(Boolean)].map(c=>c.n+c.s));
+ const pool=[];for(const s of SUITS)for(const n of [1,2,3,4,5,6,7,10,11,12])if(!conhecidas.has(n+s))pool.push({n,s});
+ const np=H.hand.p.length,ws=H.tricks.filter(t=>t.w).map(t=>t.w),t=cur();
+ let win=0;
+ for(let i=0;i<N;i++){
+  const p=pool.slice();const hp=[];for(let k=0;k<np;k++)hp.push(p.splice(rnd()*p.length|0,1)[0]);
+  const hb=H.hand.b.slice();const f=forcado?hb.find(c=>c.n===forcado.n&&c.s===forcado.s):null;
+  if(simular({p:hp,b:hb},ws,t.w?{lead:t.lead,p:null,b:null}:t,ator()==='b'&&!H.truco.pend&&!H.env.pend?'b':H.turn,H.mao,f)==='b')win++;
+ }
+ return win/N}
+function chanceEnv(ep){let p=ep>=33?.97:ep>=31?.9:ep>=29?.76:ep>=27?.6:ep>=25?.46:ep>=23?.35:ep>=20?.25:.12;return H.mao==='b'?Math.min(.99,p+.05):p}
+function bot(){
+ timer=0;if(!H||H.ended||ator()!=='b')return;
+ const r=R(),ep=envPts(H.orig.b),pe=chanceEnv(ep),medo=r.fear/Math.max(1,coposRest());
+ if(H.env.pend){
+  const op=envOpcoes(),temFalta=H.env.calls.includes('falta');
+  if(pe>=.88&&op.length&&rnd()<.55){const fal=op.includes('falta')&&(pe>=.95||G.chips.b>G.chips.p*1.5);return acao('b',fal?'falta':op.includes('real')?'real':op[0])}
+  if(pe>=(temFalta?.72:.5)||(rnd()<r.bluff&&!temFalta))return acao('b','quero');
+  return acao('b','naoquero')}
+ if(H.truco.pend){
+  if(podeEnvido('b')&&ep>=r.envC&&rnd()<.85)return acao('b',ep>=31&&rnd()<.5?'real':'envido');
+  const p=probBot();
+  if(p>=r.raiseT&&podeTruco('b')&&rnd()<.65)return acao('b','truco');
+  if(p>=r.accT+medo||rnd()<r.bluff*.6)return acao('b','quero');
+  return acao('b','naoquero')}
+ if(podeEnvido('b')){
+  if(ep>=31&&rnd()<.7)return acao('b',ep>=32&&G.chips.b<=G.chips.p&&rnd()<.4?'falta':'real');
+  if(ep>=r.envC&&rnd()<.8)return acao('b','envido');
+  if(ep<=21&&rnd()<r.bluff*.5)return acao('b','envido');
+ }
+ if(podeTruco('b')&&!H.jaPensou){
+  H.jaPensou=true;const p=probBot();
+  if((p>=r.callT&&rnd()<.75)||(p<.3&&rnd()<r.bluff))return acao('b','truco');
+ }
+ H.jaPensou=false;
+ let best=0,bv=-1;
+ H.hand.b.forEach((c,i)=>{const v=probBot(c,180)-power(c)*.002;if(v>bv){bv=v;best=i}});
+ acao('b','jogar',best);
+}
+function agenda(){if(timer)clearTimeout(timer);timer=0;if(H&&!H.ended&&ator()==='b')timer=setTimeout(bot,850+rnd()*500)}
+
+
+// ---------- Fala ----------
+const bt={p:0,b:0};
+function fala(w,t,big){const el=$('bub-'+w);el.textContent=t;el.className='bubble';void el.offsetWidth;el.className='bubble on'+(big?' big':'');clearTimeout(bt[w]);bt[w]=setTimeout(()=>el.className='bubble',2300);
+ if(big){log(`${w==='p'?'Você':R().nome}: ${t}`);if(/Truco|Retruco|quatro|Falta|Flor/i.test(t)&&!reduz){const m=$('mesa');m.classList.remove('treme');void m.offsetWidth;m.classList.add('treme');const v=$('vinheta');v.classList.remove('on');void v.offsetWidth;v.classList.add('on')}}}
+
+// ---------- Animação ----------
+function origem(w,i){
+ const el=w==='p'?document.querySelector(`.carta[data-i="${i}"]`):$('backs').children[i];
+ return el?el.getBoundingClientRect():null;
+}
+function voar(){
+ const v=H&&H.voo;if(!v)return;H.voo=null;if(reduz||!v.de)return;
+ const el=$(`sl-${v.ti}-${v.w}`);if(!el)return;const to=el.getBoundingClientRect();
+ const dx=v.de.left+v.de.width/2-(to.left+to.width/2),dy=v.de.top+v.de.height/2-(to.top+to.height/2),s=v.de.width/to.width;
+ el.animate([{transform:`translate(${dx}px,${dy}px) scale(${s}) rotate(${v.w==='p'?-8:180}deg)`},{transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.25,1)'});
+}
+const ult={p:null,b:null};
+function fichas(){for(const w of['p','b']){if(ult[w]!==null&&ult[w]!==G.chips[w]){const el=w==='p'?$('mchipsw'):$('rchips');if(el){el.classList.remove('pulsa');void el.offsetWidth;el.classList.add('pulsa')}}ult[w]=G.chips[w]}}
+const giro=(i,w)=>(((i*7+(w==='p'?3:5))%9)-4)*1.6;
+
+function humor(){
+ if(!H)return 'calmo';
+ if(H.ended&&H.res){if(H.res.quebra)return G.chips.b<=0?'preocupado':'confiante';return H.res.w==='b'?'confiante':'preocupado'}
+ if((H.truco.pend&&H.truco.pend.by==='b')||(H.env.pend&&H.env.by==='b'))return 'confiante';
+ const t=H.tricks.filter(x=>x.w&&x.w!=='t').at(-1);return t?(t.w==='b'?'confiante':'preocupado'):'calmo'}
+function pilha(n){let h='<svg viewBox="0 0 34 44">';const k=Math.max(n,1);
+ for(let i=0;i<k;i++){const y=38-i*4.2;h+=`<g opacity="${n?1:.25}"><ellipse cx="17" cy="${y+2}" rx="14" ry="5" fill="#8e1f1a" stroke="#1a1a1a"/><ellipse cx="17" cy="${y}" rx="14" ry="5" fill="#e2442b" stroke="#1a1a1a"/><ellipse cx="17" cy="${y}" rx="14" ry="5" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 5"/><ellipse cx="17" cy="${y}" rx="6" ry="2" fill="#f3ead6"/></g>`}
+ return h+'</svg>'}
+// ---------- Render ----------
+function render(){
+ const r=R();
+ $('info').innerHTML=`Rival <b>${G.rival+1}/4</b> · mão ${G.maoNo}`;
+ $('rpor').innerHTML=retrato(r,0,humor());$('rname').textContent=r.nome;
+ $('rsub').innerHTML=`<span class="chips" id="rchips"><i class="chip"></i>${G.chips.b}</span>${H&&H.mao==='b'?' <span class="tag">mão</span>':''}`;
+ $('mchips').textContent=G.chips.p;$('mtag').innerHTML=H&&H.mao==='p'?'<span class="tag">mão</span>':'';
+ fichas();
+ $('bandeja').innerHTML=G.copos.map(c=>copoSVG(c.bebido?(c.veneno?'veneno':'vazio'):'cheio')).join('')+`<b>1 em ${coposRest()}</b>`;
+ if(!H){$('vazas').innerHTML=[0,1,2].map(i=>`<div class="vaza"><div class="slot"></div><span class="lab">${i+1}ª vaza</span><div class="slot"></div></div>`).join('');
+  $('mao').innerHTML='';$('backs').innerHTML='';$('acoes').innerHTML='';$('status').textContent='';$('banner').innerHTML='';$('pote').textContent='0';$('pilha').innerHTML=pilha(0);return}
+ const mostra=H.ended,nb=H.hand.b.length;
+ $('backs').className='backs'+(mostra&&nb?' mostra':'');
+ $('backs').innerHTML=H.hand.b.map((c,i)=>{const k=i-(nb-1)/2;return `<div class="bk" style="--r:${k*13}deg">${mostra?cartaSVG(c):verso()}</div>`}).join('');
+ if(mostra)$('backs').querySelectorAll('.bk').forEach(x=>x.style.transform='none');
+ $('vazas').innerHTML=[0,1,2].map(i=>{const t=H.tricks[i]||{};
+  const lab=t.w==='t'?'parda':t.w==='p'?'sua':t.w==='b'?'dele':`${i+1}ª vaza`;
+  const sl=w=>`<div class="slot ${w} ${t[w]?'cheio':''} ${t.w===w?'win':t.w&&t.w!=='t'?'perde':''}" id="sl-${i}-${w}" style="--r:${giro(i,w)}deg">${t[w]?cartaSVG(t[w]):''}</div>`;
+  return `<div class="vaza">${sl('b')}<span class="lab ${t.w&&t.w!=='t'?'w':''}">${lab}</span>${sl('p')}</div>`}).join('');
+ const v=H.truco.pend?H.truco.pend.val:H.truco.val;
+ $('pote').textContent=H.truco.val*H.ante;$('pilha').innerHTML=pilha(Math.min(8,H.truco.val*2));
+ const vl=$('vale');vl.textContent=H.truco.pend?`${TN[v].replace('!','')}?`:H.truco.val>1?`${H.truco.val}× · quem perder bebe`:'1×';
+ vl.className='vale'+(H.truco.val>1||H.truco.pend?' quente':'');
+ const a=ator(),st=$('status');
+ st.className='status'+(a==='b'?' pensa':'');
+ st.textContent=H.ended?'':a==='p'?(H.env.pend?`${r.nome} cantou ${EN[H.env.calls.at(-1)].toLowerCase()}. Responda.`:H.truco.pend&&H.truco.pend.by==='b'?`${r.nome} pediu ${TN[H.truco.pend.val].replace('!','').toLowerCase()}. Responda.`:'Sua vez: toque numa carta.')
+  :`${r.nome} está pensando`;
+ const jog=a==='p'&&!H.env.pend&&!H.truco.pend,n=H.hand.p.length;
+ $('mao').className='mao'+(jog?' vez':'');
+ $('mao').innerHTML=H.hand.p.map((c,i)=>{const k=i-(n-1)/2;
+  return `<button class="carta" data-i="${i}" ${jog?'':'disabled'} style="--x:calc(var(--cw)*${(k*.62).toFixed(2)});--r:${k*11}deg;--y:${Math.abs(k)*8}px" aria-label="Jogar ${nome(c)}">${cartaSVG(c)}</button>`}).join('');
+ const B=[];
+ if(a==='p'){
+  if(H.env.pend){for(const o of envOpcoes())B.push([o,EN[o],'hot']);B.push(['quero','Quero','ok'],['naoquero','Não quero',''])}
+  else if(H.truco.pend){if(podeTruco('p'))B.push(['truco',TN[H.truco.pend.val+1],'hot']);if(podeEnvido('p'))for(const o of['envido','real','falta'])B.push([o,EN[o],'']);B.push(['quero','Quero','ok'],['naoquero','Não quero',''])}
+  else{if(podeTruco('p'))B.push(['truco',TN[H.truco.val+1],'hot']);if(podeEnvido('p'))for(const o of['envido','real','falta'])B.push([o,EN[o],'']);B.push(['mazo','Mazo',''])}
+ }
+ $('acoes').innerHTML=B.map(([k,t,c])=>`<button class="b ${c}" data-a="${k}">${t}</button>`).join('');
+ if(!H.ended)$('banner').innerHTML='';
+ voar();
+}
+
+// ---------- Telas ----------
+function ov(html,cls=''){$('box').className='box '+cls;$('ov').classList.toggle('frio',cls==='frio');$('box').innerHTML=html;$('ov').classList.add('on');const f=$('box').querySelector('button:not(:disabled)');if(f)f.focus()}
+const fecha=()=>$('ov').classList.remove('on');
+function rivaisMini(){return `<div class="rivais">${RIVAIS.map((r,i)=>`<div class="mini ${i<G.rival?'x':''} ${i===G.rival?'now':''}" title="${r.nome}">${retrato(r,i<G.rival)}</div>`).join('')}</div>`}
+function telaInicio(){document.body.classList.remove('morte');
+ G={rival:0,chips:{p:120,b:100},maoNo:0,log:[],copos:[]};novaBandeja();H=null;render();
+ ov(`<div class="leque">${cartaSVG({n:1,s:'bastos'})}${cartaSVG({n:1,s:'espadas'})}${cartaSVG({n:7,s:'oros'})}</div><h2>Truco Maldito</h2><p>Um bar no fim da estrada. Quatro rivais, uma bandeja com seis copos e <b>um deles é veneno</b>.</p>
+ <p>Truco com baralho espanhol, apostado em fichas. Perdeu mão trucada, bebe. Zerou as fichas, sai da mesa.</p>${rivaisMini()}
+ ${recorde?`<p>Seu recorde: <b>${recorde} rival${recorde>1?'es':''} derrubado${recorde>1?'s':''}</b>.</p>`:''}
+ <button class="b hot" data-go="comecar">Sentar à mesa</button>`)}
+function telaRival(){
+ H=null;const r=R();render();
+ ov(`${rivaisMini()}<div class="por">${retrato(r,0,"confiante")}</div><h2>${r.nome}</h2><p>${r.sub}</p>
+ <p>Você: <b>${G.chips.p}</b> fichas · ${r.nome}: <b>${G.chips.b}</b> fichas. Bandeja nova, 6 copos.</p>
+ <button class="b hot" data-go="jogar">Dar as cartas</button>`)}
+let auto=0;
+function painelMao(){
+ const r=H.res,R0=R();
+ $('banner').innerHTML=`<div class="banner"><h2>${r.w==='p'?'Mão sua':'Mão de '+R0.nome}</h2><p>${r.w==='p'?'Você levou':R0.nome+' levou'} <b>${r.a} fichas</b></p><button class="b ok" data-go="prox">Próxima mão</button></div>`;
+ $('banner').querySelector('button').focus({preventScroll:true});
+ clearTimeout(auto);auto=setTimeout(()=>{if(H&&H.ended&&$('banner').innerHTML)proxima()},3200);
+}
+function proxima(){clearTimeout(auto);fecha();$('banner').innerHTML='';novaMao()}
+const REGRAS=`<ul>
+      <li><b>Baralho espanhol, 40 cartas.</b> Força, da maior pra menor: 1 de espadas, 1 de bastos, 7 de espadas, 7 de ouros, 3, 2, 1 de copas e ouros, 12, 11, 10, 7 de copas e bastos, 6, 5, 4.</li>
+      <li><b>Mão:</b> 3 cartas, melhor de 3 vazas. Empate (parda) na 1ª: decide a 2ª. Ganhou a 1ª e empatou a 2ª: leva quem ganhou a 1ª. Tudo empatado: leva quem é mão.</li>
+      <li><b>Aposta:</b> cada mão vale a aposta da rodada (sobe a cada 5 mãos). Truco dobra, retruco triplica, vale quatro quadruplica. Só quem aceitou pode subir de novo. Não quero ou ir ao mazo: paga o valor já aceito.</li>
+      <li><b>Envido</b> (só na 1ª vaza, antes de jogar sua carta): duas do mesmo naipe = 20 + valores (figuras valem 0). Envido 2, real envido 3, falta envido = all-in. Recusado paga o que já estava aceito (mínimo 1). Empate: ganha quem é mão. Com truco na mesa, “o envido está primeiro”.</li>
+      <li><b>Flor</b> (três do mesmo naipe): vale 3 apostas na hora e cancela o envido. As duas com flor: a maior leva 6.</li>
+      <li><b>Castigo:</b> quem perde uma mão em que o truco foi aceito bebe um copo da bandeja. São 6 copos e um é veneno, então o risco cresce a cada gole. Veneno ou fichas zeradas: eliminado.</li>
+      <li>Derrube os 4 rivais da casa para levar a mesa.</li>
+    </ul>`;
+let cop=null;
+function telaCopos(quem){
+ const r=R();cop={quem,feito:false};
+ ov(`${quem==='b'?`<div class="por" id="rpor2">${retrato(r,0,'preocupado')}</div>`:''}<h2>${quem==='p'?'Escolha seu copo':r.nome+' vai beber'}</h2>
+ <p>${quem==='p'?'Você perdeu a mão trucada.':`${r.nome} perdeu a mão trucada.`} Chance de veneno: <b>1 em ${coposRest()}</b>.</p>
+ <div class="copos">${G.copos.map((c,i)=>`<button class="copo" data-copo="${i}" ${c.bebido||quem!=='p'?'disabled':''} aria-label="Copo ${i+1}">${copoSVG(c.bebido?(c.veneno?'veneno':'vazio'):'cheio')}</button>`).join('')}</div>
+ <div class="reveal" id="rev">${quem==='p'?'':'…'}</div><div id="revb"></div>`,'frio');
+ if(quem==='b')setTimeout(()=>{const l=G.copos.map((c,i)=>i).filter(i=>!G.copos[i].bebido);beber(pick(l))},1300);
+}
+function beber(i){
+ if(!cop||cop.feito)return;cop.feito=true;const c=G.copos[i];c.bebido=true;
+ const b=$('box').querySelectorAll('.copo');b.forEach(x=>x.disabled=true);b[i].innerHTML=copoSVG(c.veneno?'veneno':'vazio');
+ const rev=$('rev'),r=R();
+ if(c.veneno){if($('rpor2'))$('rpor2').innerHTML=retrato(r,0,'x');rev.className='reveal morte';rev.textContent='VENENO.';$('box').classList.add('treme');setTimeout(()=>$('box').classList.remove('treme'),600);
+  cop.morto=cop.quem;$('revb').innerHTML=`<p>${cop.quem==='p'?'A visão escurece…':r.nome+' cai da cadeira.'}</p><button class="b hot" data-go="morte">Continuar</button>`}
+ else{rev.className='reveal ufa';rev.textContent=cop.quem==='p'?'Só cachaça. Ufa.':'Sobreviveu.';
+  if(coposRest()===1){/* sobrou só o veneno: bandeja nova */novaBandeja();log('Sobrou só o veneno na bandeja. O Dono traz copos novos.')}
+  $('revb').innerHTML=`<p>Próximo copo: 1 em ${coposRest()}.</p><button class="b ok" data-go="prox">Próxima mão</button>`}
+ render();$('revb').querySelector('button').focus();
+}
+function fimDuelo(morteDe){
+ const perdeu=morteDe?morteDe==='p':G.chips.p<=0;const r=R();
+ if(perdeu){document.body.classList.add('morte');
+  ov(`<div class="por">${retrato(r)}</div><h2>Fim da linha</h2><p>${morteDe?'O veneno estava no seu copo.':'Suas fichas acabaram.'} ${r.nome} recolhe a mesa.</p>
+  <p>Rivais derrubados: <b>${G.rival}</b>.</p><button class="b hot" data-go="inicio">Tentar de novo</button>`);return}
+ G.rival++;if(G.rival>recorde){recorde=G.rival;try{localStorage.setItem('truco-maldito-recorde',recorde)}catch(e){}}
+ if(G.rival>=RIVAIS.length){ov(`${rivaisMini()}<h2>A mesa é sua</h2><p>Você derrubou os quatro, inclusive O Dono. Saiu com <b>${G.chips.p} fichas</b> e o fígado intacto.</p><button class="b hot" data-go="inicio">Jogar de novo</button>`);return}
+ const premio=40;G.chips.p+=premio;G.chips.b=100+30*G.rival;G.maoNo=0;novaBandeja();G.log=[];
+ ov(`<div class="por">${retrato(r,1)}</div><h2>${r.nome} está fora</h2><p>${morteDe?'Bebeu o copo errado.':'Ficou sem fichas.'} A casa te paga <b>${premio} fichas</b> de prêmio.</p><button class="b hot" data-go="rival">Próximo rival</button>`);
+}
+
+// ---------- Eventos ----------
+document.addEventListener('click',e=>{
+ const c=e.target.closest('.carta');if(c&&!c.disabled)return acao('p','jogar',+c.dataset.i);
+ const a=e.target.closest('[data-a]');if(a)return acao('p',a.dataset.a);
+ const cp=e.target.closest('[data-copo]');if(cp&&!cp.disabled)return beber(+cp.dataset.copo);
+ const g=e.target.closest('[data-go]');if(!g)return;const k=g.dataset.go;
+ if(k==='comecar')return novoJogo();
+ if(k==='inicio')return telaInicio();
+ if(k==='rival')return telaRival();
+ if(k==='jogar'||k==='prox')return proxima();
+ if(k==='morte')return fimDuelo(cop.morto);
+ if(k==='fechar'){fecha();if(!H)telaRival();return}
+ if(k==='regras')return ov(`<button class="ib x" data-go="fechar" aria-label="Fechar">✕</button><h2>Regras da casa</h2><ul>${REGRAS}</ul>`,'texto');
+ if(k==='log')return ov(`<button class="ib x" data-go="fechar" aria-label="Fechar">✕</button><h2>Histórico</h2><div class="log">${G.log.map(t=>`<p>${t}</p>`).join('')||'<p>Nada ainda.</p>'}</div>`,'texto');
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('ov').classList.contains('on')&&$('box').querySelector('[data-go=fechar]')){fecha();if(!H)telaRival()}});
+telaInicio();
+}
+</script>
+</body>
+</html>
