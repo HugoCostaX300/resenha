@@ -73,4 +73,9 @@ for (const f of fs.readdirSync(path.join(__dirname, 'pwa-static'))) {
 for (const f of ['palavras', 'perguntas', 'escalas', 'numeros', 'proibidas', 'crimes', 'mentiras', 'manada', 'humor', 'descubra', 'palanque', 'quemdisse', 'top5', 'historias']) {
   fs.copyFileSync(path.join(__dirname, 'src', f + '.js'), path.join(docs, f + '-fonte.js'));
 }
+// Truco Maldito: página própria em docs/truco/ (online com PeerJS + versão solo)
+fs.mkdirSync(path.join(docs, 'truco'), { recursive: true });
+for (const f of fs.readdirSync(path.join(__dirname, 'truco'))) {
+  fs.copyFileSync(path.join(__dirname, 'truco', f), path.join(docs, 'truco', f));
+}
 console.log('ok', fs.statSync(path.join(docs, 'index.html')).size, 'bytes');
