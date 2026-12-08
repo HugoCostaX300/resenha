@@ -387,5 +387,66 @@ Um esporte de luta
 Um time de futebol europeu
 Uma seleção de futebol campeã do mundo
 Uma Copa do Mundo marcante
+Um personagem da Turma da Mônica
+Um desenho animado da infância
+Um vilão de filme
+Um legume que criança odeia
+Uma comida de churrasco
+Um corte de carne
+Um sabor de salgadinho
+Uma comida de cinema
+Um drink de festa
+Uma comida de hospital
+Uma comida de avião
+Um café da manhã de hotel
+Uma coisa que se compra na farmácia
+Uma coisa que tem em toda bolsa
+Uma coisa que se perde fácil
+Um objeto de escritório
+Um emoji muito usado
+Uma palavra que se fala no Natal
+Um feriado nacional
+Uma estação do ano
+Uma cor primária
+Um animal da fazenda
+Um animal perigoso
+Um animal da selva
+Um bicho de estimação diferente
+Um animal do jogo do bicho
+Uma raça de cachorro
+Uma profissão de criança quando crescer
+Uma profissão que paga bem
+Uma coisa que tem na sala de aula
+Um personagem de contos de fadas
+Um herói da Marvel
+Um bruxo famoso
+Um desenho do Cartoon Network
+Um cantor sertanejo
+Um ritmo musical brasileiro
+Uma música de festa de aniversário
+Um jogo de videogame
+Um console de videogame
+Uma brincadeira de criança
+Uma posição do futebol
+Um jogador de futebol brasileiro
+Um estado do Nordeste
+Uma praia brasileira
+Uma cidade turística do mundo
+Uma língua estrangeira
+Uma peça de roupa de inverno
+Um acessório de moda
+Um calçado
+Uma parte do corpo
+Um órgão do corpo
+Uma doença comum
+Um lugar para o primeiro encontro
+Uma coisa que se faz no domingo
+Um programa de sábado à noite
+Uma coisa que deixa qualquer um irritado
+Um superpoder
+Uma comida que tem queijo
+Uma comida que se come com a mão
+Algo que é gelado
+Algo que tem cheiro forte
 `;
 if (typeof module !== "undefined") module.exports = MANADA;

@@ -221,5 +221,40 @@ Cientista: laboratório, experiência, ciência, jaleco, pesquisa, química, des
 Garçom: restaurante, servir, mesa, bandeja, pedido, gorjeta, cardápio, conta, cliente, prato, bar, uniforme, anotar, comida, bebida
 Mapa: lugar, caminho, país, tesouro, localização, GPS, cidade, rua, desenho, geografia, viagem, mundo, bússola, escala, perdido
 Elevador: subir, descer, andar, prédio, botão, escada, porta, cabos, apertado, preso, térreo, cobertura, espelho, música, social
+Sono: dormir, cama, cansado, sonho, travesseiro, noite, bocejar, preguiça, roncar, descansar, acordar, cochilo, insônia, soneca, horas
+Praça: banco, árvore, pombo, criança, parque, cidade, centro, chafariz, pipoca, sentar, brincar, igreja, passear, estátua, coreto
+Feira: barraca, fruta, verdura, pastel, caldo de cana, feirante, rua, comprar, banana, gritar, domingo, xepa, pechinchar, sacola, preço
+Cozinha: cozinhar, fogão, panela, comida, geladeira, pia, prato, chef, receita, forno, faca, armário, temperar, mesa, louça
+Tatuagem: pele, desenho, agulha, tinta, tatuador, braço, dor, permanente, estúdio, nome, arte, cicatriz, henna, colorida, apagar
+Carteiro: carta, correio, entregar, encomenda, pacote, cachorro, bicicleta, endereço, caixa de correio, selo, bolsa, uniforme, rua, Sedex, campainha
+Ambulância: sirene, hospital, emergência, socorro, maca, paramédico, acidente, 192, SAMU, urgente, ferido, branca, veículo, luz, rápido
+Tomada: energia, luz, plugue, parede, choque, elétrica, fio, carregar, três pinos, ligar, aparelho, eletricidade, buraco, adaptador, benjamim
+Microfone: falar, cantar, voz, som, karaokê, caixa de som, palco, show, alto, gravar, cantor, entrevista, fio, eco, apresentador
+Pijama: dormir, roupa, noite, cama, festa do pijama, confortável, flanela, calça, camisa, sono, casa, estampa, quarto, deitar, chinelo
+WhatsApp: mensagem, celular, áudio, grupo, conversa, zap, aplicativo, figurinha, visto, status, verde, enviar, digitando, ligação, contato
+Capivara: roedor, animal, rio, água, grande, Curitiba, lago, marrom, calma, meme, pantanal, mamífero, bicho, filhote, nadar
+Panda: urso, preto, branco, China, bambu, fofo, zoológico, animal, gordo, comer, Kung Fu, filhote, olhos, extinção, pelúcia
+Canguru: Austrália, pular, bolsa, filhote, marsupial, animal, pulo, cauda, saltar, pernas, boxe, mãe, deserto, coala, salto
+Polvo: tentáculo, mar, oito, braços, tinta, molusco, ventosa, peixe, lula, oceano, inteligente, fundo, nadar, esconder, frutos do mar
+Pirâmide: Egito, faraó, múmia, deserto, triângulo, pedra, antigo, túmulo, Giza, esfinge, maia, construção, areia, ponta, tesouro
+Múmia: Egito, faixa, pirâmide, morto, faraó, sarcófago, enfaixado, tumba, antigo, monstro, filme, papel higiênico, terror, maldição, Halloween
+Ninja: Japão, preto, espada, luta, silêncio, escondido, máscara, samurai, guerreiro, estrela, Naruto, tartaruga, arte marcial, sombra, invisível
+Samba: dançar, música, Carnaval, pandeiro, escola de samba, Rio de Janeiro, ritmo, pagode, sambista, roda, cavaquinho, batucada, passista, avenida, brasileiro
+Rodeio: boi, touro, peão, cowboy, montar, cavalo, festa, Barretos, chapéu, laço, sertanejo, arena, cair, bota, fivela
+Japão: Tóquio, japonês, sushi, país, Ásia, samurai, anime, sol, bandeira, ilha, kimono, Fuji, terremoto, mangá, oriental
+Formatura: faculdade, diploma, festa, beca, chapéu, colação, formar, curso, baile, discurso, estudar, convite, turma, canudo, fim
+Ano-Novo: réveillon, fogos, 31 de dezembro, branco, champanhe, contagem, meia-noite, festa, praia, simpatia, virada, janeiro, sete ondas, lentilha, promessa
+Vestibular: prova, faculdade, estudar, cursinho, aprovado, Enem, universidade, redação, nota, candidato, gabarito, calouro, vaga, concorrência, tensão
+Escada: subir, descer, degrau, andar, prédio, rolante, corrimão, cair, elevador, pintor, alto, madeira, caracol, passo, escadaria
+Ventilador: vento, ar, calor, hélice, girar, frio, verão, ligar, teto, refrescar, barulho, tomada, ar-condicionado, ventinho, pás
+Micro-ondas: esquentar, cozinha, comida, apito, pipoca, minuto, prato, girar, eletrodoméstico, porta, botão, aquecer, descongelar, rápido, explodir
+Lanterna: luz, escuro, pilha, iluminar, noite, acampar, celular, apagão, ligar, brilho, feixe, caverna, procurar, bateria, foco
+Açaí: roxo, tigela, fruta, Pará, granola, banana, gelado, Amazônia, leite condensado, copo, polpa, sorvete, academia, paçoca, palmeira
+Tapioca: goma, mandioca, Nordeste, recheio, frigideira, branca, queijo, coco, polvilho, beiju, café da manhã, doce, salgada, fina, dobrar
+Pão de queijo: Minas Gerais, mineiro, polvilho, bolinha, forno, café, lanche, quentinho, padaria, redondo, massa, queijo minas, congelado, assar, mandioca
+Urso: grande, pelúcia, mel, floresta, polar, panda, marrom, hibernar, caverna, garra, animal, ursinho, Pooh, forte, peludo
+Eleição: votar, urna, candidato, político, presidente, campanha, debate, partido, título, voto, prefeito, democracia, apuração, eleitor, turno
+Pescaria: peixe, vara, anzol, isca, rio, lago, barco, minhoca, pescar, paciência, linha, molinete, rede, pescador, mentira
+Acampamento: barraca, fogueira, mato, natureza, dormir, saco de dormir, lanterna, trilha, floresta, mochila, marshmallow, céu, estrela, mosquito, acampar
 `;
 if (typeof module !== "undefined") module.exports = PROIBIDAS;

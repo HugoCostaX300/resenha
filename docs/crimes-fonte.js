@@ -271,5 +271,36 @@ R: Ele estava a pé, andando pela calçada.
 S: Uma mulher disparou contra o marido. Depois, deixou-o debaixo d'água por alguns minutos e por fim o pendurou num varal. Naquela noite, os dois saíram juntos para jantar.
 P: Ela trabalha com imagens.
 R: Ela é fotógrafa. Disparou a câmera para tirar uma foto do marido, revelou o filme no banho químico e pendurou a foto no varal para secar.
+
+## A janela do trem | d
+S: Um homem volta de viagem de trem depois de passar meses fora para tratar dos olhos. No meio do caminho, o trem passa por um túnel, e ele se joga pela janela.
+P: Ele achou que tinha perdido algo que tinha acabado de recuperar.
+R: Ele tinha sido cego e acabara de fazer uma cirurgia que lhe devolveu a visão. Quando o trem entrou no túnel e tudo ficou escuro, ele achou que tinha ficado cego de novo e, desesperado, pulou.
+
+## A bengala serrada | d
+S: Um homem é encontrado morto num trailer de circo. No chão, ao lado dele, há uma bengala e um montinho de serragem.
+P: O tamanho dele era a coisa mais importante da vida dele.
+R: Ele era o anão mais baixo do mundo e trabalhava no circo por causa disso. Um rival serrou um pedaço da bengala dele. Quando foi se apoiar, achou que tinha crescido, perdeu o emprego na cabeça e se matou.
+
+## As 53 bicicletas | m
+S: Um homem é encontrado morto num salão. Em volta dele há 53 bicicletas espalhadas pelo chão.
+P: As bicicletas são pequenas, de papel, e o número 53 é a pista principal.
+R: "Bicycle" é uma marca famosa de baralho. Um baralho tem 52 cartas, mas havia 53 na mesa: ele estava roubando no pôquer e foi morto pelos outros jogadores.
+
+## Os três interruptores | m
+S: Do lado de fora de um quarto fechado há três interruptores. Só um acende a lâmpada lá dentro. Você pode mexer nos interruptores quanto quiser, mas só pode abrir a porta uma vez. Como descobrir qual acende a lâmpada?
+P: A lâmpada não serve só para iluminar.
+R: Ligue o primeiro por uns minutos, desligue e ligue o segundo. Entre: se a luz estiver acesa, é o segundo. Se estiver apagada mas a lâmpada estiver quente, é o primeiro. Se estiver apagada e fria, é o terceiro.
+
+## O buraco vazio | f
+S: Um homem cavou um buraco de 2 metros de largura, 2 de comprimento e 2 de profundidade. Quanta terra tem dentro do buraco?
+P: Pense no que é um buraco.
+R: Nenhuma. Se tivesse terra, não seria um buraco.
+
+## A fronteira | f
+S: Um avião cai exatamente na fronteira entre o Brasil e a Argentina. Em qual dos dois países os sobreviventes devem ser enterrados?
+P: Leia a pergunta de novo com calma.
+R: Em nenhum. Sobreviventes não se enterram.
+
 `;
 if (typeof module !== "undefined") module.exports = CRIMES;

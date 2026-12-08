@@ -266,5 +266,49 @@ Jeito certo de comer|Jeito errado de comer
 Gosto adquirido|Todo mundo gosta de primeira
 Coisa que melhora com o tempo|Coisa que piora com o tempo
 Fácil de consertar|Melhor jogar fora
+Coisa de verão|Coisa de inverno
+Coisa de manhã|Coisa de madrugada
+Fácil de mentir|Impossível de mentir
+Tranquilo de assistir com os pais|Constrangedor de assistir com os pais
+Personagem secundário|Protagonista
+Péssimo presente|Presente perfeito
+Ofensivo|Elogio
+Desnecessário|Essencial
+Coisa de cidade grande|Coisa de interior
+Coisa de gaúcho|Coisa de nordestino
+Pior emprego|Emprego dos sonhos
+Mais fácil de aprender|Mais difícil de aprender
+Comida para dieta|Comida pra encher o bucho
+Dá vergonha|Dá orgulho
+Medo zero|Pânico total
+Lugar calmo|Lugar caótico
+Ótimo para o primeiro encontro|Péssimo para o primeiro encontro
+Antiquado|Futurista
+Bom para o corpo|Bom para a alma
+Lixo|Luxo
+Coisa de vó|Coisa de adolescente
+Estranho de comer junto|Combinação perfeita
+Filme ruim|Obra-prima
+Animal inofensivo|Animal mortal
+Hábito saudável|Vício
+Situação tranquila|Situação desesperadora
+Nada popular|Todo mundo ama
+Fácil de desenhar|Impossível de desenhar
+Fala baixo|Fala alto
+Ficaria rico|Ficaria pobre
+Gasto inútil|Investimento
+Cheiro horrível|Cheiro delicioso
+Coisa que se faz sozinho|Coisa que se faz em grupo
+Fácil de guardar segredo|Impossível guardar segredo
+Música ruim|Hino
+Desculpa ruim|Desculpa perfeita
+Calmo no trânsito|Estressado no trânsito
+Coisa que vale a pena|Coisa que não vale a pena
+Tédio|Adrenalina
+Estilo básico|Estilo extravagante
+Sobremesa leve|Sobremesa pesada
+Nome bonito|Nome feio
+Nunca faria|Faria agora mesmo
+Fácil de esquecer|Impossível de esquecer
 `;
 if (typeof module !== "undefined") module.exports = ESCALAS;

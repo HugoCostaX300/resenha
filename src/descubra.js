@@ -164,5 +164,11 @@ Qual líder indiano conduziu a independência da Índia com resistência não vi
 Qual líder sul-africano passou 27 anos preso e se tornou presidente em 1994?|Nelson Mandela
 Qual empresa é dona do sistema operacional Android, usado na maioria dos celulares?|Google
 Qual empresa sul-coreana fabrica os celulares da linha Galaxy?|Samsung
+Qual é o órgão do corpo humano responsável por bombear o sangue?|Coração
+Qual é o único satélite natural da Terra?|Lua
+Qual compositor alemão continuou compondo mesmo depois de ficar surdo e escreveu a Nona Sinfonia?|Beethoven
+Qual é o nome da moeda usada no Japão?|Iene
+Qual é o deserto mais quente e maior da África?|Saara
+Qual é o idioma oficial do Brasil?|Português
 `;
 if (typeof module !== "undefined") module.exports = DESCUBRA;

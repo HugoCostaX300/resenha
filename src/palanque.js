@@ -93,6 +93,25 @@ Instrutor de ioga que respira fundo entre cada palavra
 Cozinheira de festa junina que oferece quentão pra tudo
 Agente de viagens que vende pacote até para a Lua
 
+Síndico que acha que é dono do prédio
+Motoboy que conhece todos os atalhos da cidade
+Professor de cursinho que faz rima com tudo
+Pastor de igreja de garagem com microfone sem fio
+Fã de novela que confunde ficção com realidade
+Ex-BBB que ainda vive do primeiro paredão
+Jogador de várzea que se acha craque da Seleção
+Corretor de imóveis que vende até apartamento sem chão
+Tio do churrasco que só fala de política e carne
+Gato que aprendeu a falar mas continua desprezando todo mundo
+Pirata perdido no século 21
+Personal trainer que só come coxinha
+Chef de cozinha que só sabe fazer miojo
+Viajante do tempo vindo de 1985
+Cantor de pagode que só sabe um refrão
+Cientista maluco que explode tudo sem querer
+Funcionário público que vai dar uma voltinha e já volta
+Dono de pet shop que fala com os bichos
+Criança de oito anos que mentiu a idade para se candidatar
 # Perguntas
 Qual é o seu plano para acabar com ____?
 Como você vai usar ____ para resolver o trânsito da cidade?
@@ -175,6 +194,26 @@ Explique o seu jingle de campanha sobre ____.
 Por que ____ merece entrar para a história do país?
 Como você vai negociar com ____ para baixar os impostos?
 
+Qual o seu plano para tornar ____ patrimônio da humanidade?
+Por que ____ deveria ser ensinado na escola?
+Como você vai convencer ____ a pagar impostos?
+O que ____ tem a ver com a crise no país?
+Prometa ao eleitor o que vai acontecer com ____ no seu governo.
+Por que o seu adversário tem pavor de ____?
+Como ____ vai acabar com a fila do SUS?
+Qual seria o hino do seu governo, cantado por ____?
+Como você vai transformar ____ em ponto turístico?
+Por que ____ deveria ser a nova moeda do Brasil?
+Explique o escândalo envolvendo você e ____.
+Como ____ e ____ vão trabalhar juntos no seu ministério?
+Qual a sua opinião sincera sobre ____?
+Por que ____ deveria ganhar direito a voto?
+Como você vai usar ____ para vencer a Copa do Mundo?
+O que você responde a quem diz que você é igual a ____?
+Qual a sua proposta para tirar ____ da cidade de vez?
+Por que ____ é a solução para o calor do verão?
+O que você vai fazer se ____ ganhar mais votos que você?
+Como ____ vai melhorar o transporte público?
 # Lacunas
 os pombos da praça
 o grupo da família no WhatsApp
@@ -390,5 +429,39 @@ a cuia de chimarrão
 o galpão crioulo
 a bombacha
 o chimarródromo
+o tiozão do pavê
+o motoboy apressado
+o boletim de ocorrência
+o fiscal da Receita
+o pão de queijo frio
+a promoção de Black Friday
+o jingle de campanha
+o gato do vizinho
+a pamonha de Piracicaba
+o carro de som
+o Big Brother
+o trem-bala que nunca saiu do papel
+o dinossauro de plástico
+o micro-ondas da firma
+o cartão de crédito estourado
+o influencer de dancinha
+a tomada de três pinos
+o horário eleitoral
+o mosquito da dengue
+o pé de feijão
+a Copa do Mundo
+a picanha
+o pagodeiro de bar
+o técnico da Seleção
+o aplicativo de namoro
+o funk de academia
+o boné de feira
+a chinela de dedo
+o jacaré do Pantanal
+a coxinha de frango
+a capivara
+a bandeja de esfiha
+o pacote de bolacha
+o pombo que mora na estátua
 `;
 if (typeof module !== "undefined") module.exports = PALANQUE;

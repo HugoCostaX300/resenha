@@ -97,5 +97,12 @@ O nome Häagen-Dazs foi inventado para ____.|parecer dinamarquês, mas não quer
 O nome do esporte tênis vem do francês "tenez", que quer dizer ____.|tome!|rede
 A capivara é o maior ____ do mundo.|roedor|anfíbio
 Os pinguins-imperadores passam o inverno ____ para se esquentar.|amontoados em grupos enormes|enterrados na neve
+O coração da baleia-azul é do tamanho de ____.|um carro pequeno|uma bola de futebol
+As girafas dormem em média ____ por dia.|menos de duas horas|doze horas
+Os coalas dormem cerca de ____ por dia.|20 horas|8 horas
+As vacas têm ____ no estômago.|quatro compartimentos|um compartimento só
+O nome "Brasil" vem ____.|do pau-brasil, uma árvore|de uma palavra indígena que quer dizer terra grande
+As formigas não têm ____.|pulmões|olhos
+O olho de um avestruz é maior que ____.|o cérebro dele|o bico dele
 `;
 if (typeof module !== "undefined") module.exports = MENTIRAS;

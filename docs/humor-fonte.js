@@ -246,5 +246,73 @@ O que o grupo faria se ganhasse na loteria hoje: ____.
 A pior notificação para receber durante um encontro: ____.
 O que a tartaruga faz com tanta pressa?
 A frase que define este grupo: ____.
+O pior nome para um salão de beleza: ____.
+O que a sua geladeira fala de você quando você não está?
+A pior coisa para dizer no primeiro dia de trabalho.
+O nome de um curso online que ninguém deveria fazer: ____.
+O que o seu travesseiro sabe sobre você que ninguém mais sabe?
+A pior tatuagem para fazer no rosto: ____.
+O que o pombo da praça está planejando?
+A frase que o garçom pensa, mas não fala.
+O pior sabor de pizza já inventado: ____.
+O que tem de errado com o novo vizinho?
+O motivo real de o Wi-Fi ter caído: ____.
+A pior coisa para encontrar dentro do sanduíche: ____.
+O nome do novo reality show da TV aberta: ____.
+O que o professor de educação física faz nas férias?
+A pior mensagem para mandar no grupo da família: ____.
+O nome de um bloco de carnaval só de contadores: ____.
+O que o seu cachorro faria com um cartão de crédito?
+A propaganda mais sincera de um plano de saúde: ____.
+A pior música para tocar num velório: ____.
+O que você nunca deve dizer para um policial?
+O que realmente acontece no Triângulo das Bermudas?
+O que a vó faria se virasse presidente?
+A pior frase para um piloto de avião falar no microfone.
+O que o gato pensa às três da manhã?
+O que mais assusta o Papai Noel?
+O pior lugar para ter uma crise de soluço: ____.
+A pior coisa para guardar no porta-luvas: ____.
+O nome de uma igreja de influencers: ____.
+O que tem dentro do cofre do Silvio Santos?
+O que o seu chefe faz quando ninguém está vendo?
+A pior frase para começar um discurso de formatura.
+A pior desculpa para não ir à academia: ____.
+O que a Siri fala quando está cansada?
+O que acontece na festa da firma que fica na festa da firma?
+A pior coisa para levar num piquenique: ____.
+O que o motorista de aplicativo pensa de você?
+O que a balança pensa toda vez que você sobe nela?
+O título do próximo livro de autoajuda de sucesso: ____.
+O que o seu ex está fazendo agora?
+O nome da sua dupla sertaneja com o seu pior inimigo: ____.
+O que tem de especial no pastel de feira de quarta?
+A pior coisa para gritar num estádio cheio.
+O que não deveria vir de brinde no McLanche Feliz: ____.
+O ingrediente secreto da comida da tia: ____.
+O que o vizinho de cima está fazendo que faz tanto barulho?
+A pior frase para dizer depois do primeiro beijo.
+O que o Google sabe sobre você que te assusta?
+O que o síndico faz com o dinheiro do condomínio?
+O nome de uma marca de cerveja só para idosos: ____.
+O pior superpoder para se ter na adolescência: ____.
+A primeira lei que você criaria se fosse rei do Brasil.
+O que os alienígenas acham mais estranho nos humanos?
+A coisa mais brasileira do mundo: ____.
+A pior pergunta para fazer numa entrevista de emprego.
+O que o seu signo diz sobre você hoje?
+A pior hora para seu celular tocar alto: ____.
+O que o peixinho dourado lembra de verdade?
+O pior conselho que uma mãe já deu: ____.
+O que há de errado com o último episódio da novela?
+O nome de um perfume com cheiro de rodoviária: ____.
+A melhor desculpa para não devolver um livro emprestado.
+O que a sua conta bancária diria se pudesse falar?
+O que realmente aconteceu com a outra meia?
+O pior tema para festa infantil: ____.
+O que o professor escreveu no seu boletim e ninguém viu?
+O slogan de um motel sincero: ____.
+O que o seu eu de 10 anos acharia de você hoje?
+O próximo produto da Apple: ____.
 `;
 if (typeof module !== "undefined") module.exports = HUMOR;

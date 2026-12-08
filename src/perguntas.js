@@ -212,6 +212,48 @@ Quem vai no mercado sem lista e esquece o principal?
 Quem seria o melhor técnico de futebol do grupo?
 Quem saberia sobreviver só com o que tem na mochila?
 Quem tem mais chance de encontrar um famoso na rua e não reconhecer?
+Quem pediria comida pelo aplicativo mesmo com a geladeira cheia?
+Quem fica mais tempo escolhendo o que assistir do que assistindo?
+Quem já saiu de casa com a roupa do avesso?
+Quem tira mais foto da comida antes de comer?
+Quem seria o primeiro a dormir numa festa do pijama?
+Quem acorda de mau humor todo santo dia?
+Quem tem mais fotos de print no celular?
+Quem chora em comercial de margarina?
+Quem conversa com as plantas?
+Quem dá nome para os objetos da casa?
+Quem já ficou trancado do lado de fora de casa?
+Quem perde o guarda-chuva toda vez que leva?
+Quem seria um ótimo apresentador de programa de auditório?
+Quem ganharia uma competição de comer cachorro-quente?
+Quem anima a festa mesmo sem beber nada?
+Quem esquece a senha do Wi-Fi da própria casa?
+Quem acha que sabe cozinhar, mas não sabe?
+Quem tem o despertador com mais sonecas?
+Quem vive com a bateria do celular em 5%?
+Quem seria um ótimo detetive?
+Quem seria preso por engano num filme?
+Quem adotaria todos os cachorros de rua se pudesse?
+Quem chega na festa e vai direto para a mesa de doces?
+Quem conta a mesma história toda vez que o grupo se encontra?
+Quem tem o gosto musical mais duvidoso?
+Quem faz a melhor imitação de alguém do grupo?
+Quem planeja a viagem inteira numa planilha?
+Quem vai para a viagem sem fazer mala?
+Quem esquece alguma coisa em todo lugar que vai?
+Quem seria jurado de programa de calouros?
+Quem é o mais competitivo em jogo de tabuleiro?
+Quem rouba no Uno?
+Quem tem mais cara de criança?
+Quem tem mais cara de vovô ou vovó?
+Quem viveria tranquilo sem internet por um mês?
+Quem já mandou mensagem para o grupo errado?
+Quem dá o melhor conselho?
+Quem dá o pior conselho com mais confiança?
+Quem tem mais medo de barata?
+Quem sempre sabe a fofoca antes de todo mundo?
+Quem seria o primeiro a virar vegano por um desafio?
+Quem lê o final do livro antes de começar?
 `
 },
 {
@@ -418,6 +460,54 @@ Quem tem mais apelidos?
 Quem tem o apelido mais vergonhoso?
 Quem já postou algo e apagou dois minutos depois?
 Quem esquece que o vídeo está com som no transporte público?
+Quem já fingiu que conhecia uma música para não ficar de fora?
+Quem já stalkeou o ex do atual?
+Quem já fingiu estar no telefone para evitar alguém?
+Quem já comeu comida do chão depois da regra dos 5 segundos?
+Quem já dormiu no transporte e passou do ponto?
+Quem já riu num velório?
+Quem já mandou figurinha sem saber o que significava?
+Quem já mentiu a idade?
+Quem já fingiu que estava doente para faltar em algum compromisso?
+Quem já colou numa prova e se deu mal?
+Quem já usou a mesma roupa três dias seguidos?
+Quem já ficou bêbado num almoço de família?
+Quem já saiu de uma loja sem pagar sem querer?
+Quem já deu um presente que tinha ganhado de outra pessoa?
+Quem já bateu o carro tentando estacionar?
+Quem já fingiu que não viu alguém conhecido na rua?
+Quem já falou mal de alguém que estava ouvindo?
+Quem já caiu na frente de muita gente?
+Quem já tomou um fora em público?
+Quem já cortou o próprio cabelo e se arrependeu?
+Quem já culpou o cachorro por um pum?
+Quem já respondeu "kkkk" sem achar graça nenhuma?
+Quem já cantou errado a letra da música com convicção?
+Quem já fingiu que entendeu uma piada?
+Quem já gastou o salário inteiro em uma semana?
+Quem já comprou algo só porque estava em promoção e nunca usou?
+Quem já fez um perfil fake?
+Quem já mandou print da conversa de alguém do grupo para outra pessoa?
+Quem já esqueceu o nome de alguém no meio da conversa?
+Quem já chegou numa festa sem ser convidado?
+Quem já dormiu na casa de alguém e saiu antes de todo mundo acordar?
+Quem já fingiu ser outra pessoa no telefone?
+Quem já ficou com vergonha alheia de si mesmo vendo vídeo antigo?
+Quem já se perdeu voltando para casa bêbado?
+Quem já usou desculpa de "minha internet caiu"?
+Quem já deixou alguém no vácuo de propósito?
+Quem já começou dieta na segunda e parou na terça?
+Quem já pediu dinheiro emprestado e "esqueceu" de devolver?
+Quem já mandou "oi sumido" às duas da manhã?
+Quem seria cancelado na internet primeiro?
+Quem tem o histórico de pesquisa mais vergonhoso?
+Quem tem a pior foto de documento?
+Quem já foi enganado por um golpe bobo?
+Quem já mandou áudio xingando e depois apagou?
+Quem acha que é bom de karaokê, mas não é?
+Quem já confundiu a mãe de alguém com a namorada?
+Quem já entrou no banheiro errado?
+Quem já se escondeu de um vendedor numa loja?
 `
 },
 {
@@ -568,6 +658,33 @@ Quem já teve um romance de cinema na vida real?
 Quem toparia um date no escuro, sem ver a pessoa?
 Quem já se declarou por carta?
 Quem já mandou flores pra alguém?
+Quem já mandou mensagem para o ex depois de beber?
+Quem já teve um crush em alguém do grupo?
+Quem tem o maior número de ex?
+Quem já levou um fora pelo WhatsApp?
+Quem já terminou namoro pelo WhatsApp?
+Quem já beijou duas pessoas na mesma festa?
+Quem já voltou com o ex mais de uma vez?
+Quem tem mais matches no aplicativo de namoro?
+Quem já foi a um encontro só pela comida de graça?
+Quem já mentiu sobre a profissão para impressionar alguém?
+Quem já ficou com alguém e não lembrou o nome no dia seguinte?
+Quem já ficou com o crush de um amigo?
+Quem tem mais lábia para paquerar?
+Quem já mandou nude para a pessoa errada?
+Quem já foi pego no flagra pelos pais?
+Quem já deu um perdido no encontro?
+Quem é mais ciumento?
+Quem já stalkeou o perfil de alguém até 2015?
+Quem já curtiu foto antiga sem querer?
+Quem já teve um caso de verão?
+Quem já ficou com alguém mais velho bem mais velho?
+Quem já fingiu estar solteiro numa festa?
+Quem se casaria primeiro em Las Vegas?
+Quem já foi o "contatinho" de alguém?
+Quem já mandou "tô com saudade" sem estar com saudade nenhuma?
+Quem já usou cantada ruim e funcionou?
+Quem já ficou com alguém só por causa de uma aposta?
 `
 }
 ];

@@ -17,6 +17,8 @@ Quantas câmaras tem o coração humano?|4|câmaras: dois átrios e dois ventrí
 Quantos litros de sangue tem, em média, um adulto?|5|litros, aproximadamente
 Quantas vértebras tem a coluna cervical humana, a do pescoço?|7|vértebras, o mesmo número da girafa
 Quantos ossinhos tem o ouvido médio?|3|ossos: martelo, bigorna e estribo
+Quantas vértebras tem a coluna de um adulto?|33|vértebras (algumas se fundem no sacro e no cóccix)
+Quantos pulmões tem o ser humano?|2|pulmões
 
 # Brasil
 Quantos estados tem o Brasil, sem contar o Distrito Federal?|26|estados
@@ -69,6 +71,7 @@ Em que ano Dom Pedro II foi coroado imperador?|1841|
 Em que ano o Brasil foi bicampeão mundial, no Chile?|1962|
 Em que ano o Brasil foi tetracampeão mundial, nos Estados Unidos?|1994|
 Quantos quilômetros tem a Ponte Rio-Niterói, arredondando?|13|km
+Em que ano a Lei Áurea aboliu a escravidão no Brasil?|1888|
 
 # Mundo
 Quantos países são membros da ONU?|193|países
@@ -92,6 +95,7 @@ Quantos metros de altura tem o Burj Khalifa?|828|metros
 Quantos metros tem a Estátua da Liberdade, contando o pedestal?|93|metros
 Quantos estados tem a Austrália, sem contar os territórios?|6|estados
 Quantas províncias tem o Canadá, sem contar os territórios?|10|províncias
+Em que ano o homem pisou na Lua pela primeira vez?|1969|
 
 # Ciência e natureza
 Quantos planetas tem o Sistema Solar?|8|planetas
@@ -120,6 +124,8 @@ A que temperatura a água congela, em graus Fahrenheit?|32|°F
 Quantos braços tem um polvo?|8|braços
 Quantas patas tem um caranguejo, contando as pinças?|10|patas
 Quantos planetas anões são reconhecidos oficialmente no Sistema Solar?|5|Ceres, Plutão, Haumea, Makemake e Éris
+A quantos graus Celsius a água ferve ao nível do mar?|100|°C
+Quantos minutos, aproximadamente, a luz do Sol leva para chegar à Terra?|8|minutos, mais ou menos
 
 # Números e contas
 Quantos lados tem um icoságono?|20|lados
@@ -211,6 +217,9 @@ Quantos jogadores cada time tem em quadra no vôlei?|6|jogadores
 Quantos jogadores cada time tem em quadra no basquete?|5|jogadores
 Quantos títulos mundiais de Fórmula 1 Nelson Piquet conquistou?|3|títulos
 Quantos games, no mínimo, um jogador precisa vencer para fechar um set de tênis?|6|games
+Quantos buracos tem um campo de golfe oficial?|18|buracos
+Quantos quilômetros tem uma maratona, arredondando?|42|km (42,195 km)
+Quantas peças cada jogador tem no início de uma partida de xadrez?|16|peças
 
 # Cultura pop
 Quantas teclas tem um piano comum?|88|teclas
@@ -280,5 +289,7 @@ Quantos dias tem um ano bissexto?|366|dias
 Quantos dígitos tem um CNPJ?|14|dígitos
 Quantos meses do ano têm 31 dias?|7|meses
 Quantos dias tem fevereiro num ano bissexto?|29|dias
+Quantos segundos tem uma hora?|3600|segundos
+Quantas cores tem o arco-íris, na divisão mais comum?|7|cores
 `;
 if (typeof module !== "undefined") module.exports = NUMEROS;
