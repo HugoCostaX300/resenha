@@ -15,13 +15,13 @@
    PICTURE: a própria mesa: rival no topo segurando as cartas, vazas no feltro, sua mão embaixo
    COLOUR and TYPE: feltro verde-garrafa, madeira sangue velho, osso, vermelhão; Alfa Slab One + Asap, Rye nos índices das cartas
    LAYOUT: tela única em coluna: topo, rival, mesa, ações, mão fixa no pé */
-:root{color-scheme:dark;--wood:#2a120d;--wood2:#3d1b13;--felt:#11463a;--felt2:#0a2c25;--bone:#f3ead6;--ink:#f3ead6;--dim:#b9ab90;--red:#e2442b;--gold:#e9b43c;--bg:#170a07;
+:root{color-scheme:dark;--wood:#2a120d;--wood2:#3d1b13;--felt:#0d362c;--felt2:#061a15;--bone:#f3ead6;--ink:#f3ead6;--dim:#b9ab90;--red:#e2442b;--gold:#e9b43c;--bg:#170a07;
  --cw:min(29vw,126px,17dvh);--sw:min(21vw,92px,10.4dvh)}
 :root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:radial-gradient(120% 70% at 50% 0%,#3a1810,var(--bg) 70%);color:var(--ink);font:16px/1.45 Asap,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:"Alfa Slab One",Georgia,serif;font-weight:400}
+h1,h2{font-family:"IM Fell English SC",Georgia,serif;font-weight:400}
 .app{max-width:760px;margin:0 auto;min-height:100dvh;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto;padding:0 10px}
 .top{display:flex;align-items:center;gap:8px;padding:8px 2px 6px}
 .top h1{margin:0;font-size:21px;flex:1;white-space:nowrap}.top h1 b{color:var(--red);font-weight:400}
@@ -40,7 +40,7 @@ h1,h2{font-family:"Alfa Slab One",Georgia,serif;font-weight:400}
  background:linear-gradient(#5a2a1a,#3d1b13);box-shadow:0 4px 10px #000a,inset 0 1px 0 #ffffff22;max-width:40%}
 .por{width:58px;height:58px;border-radius:50%;background:#0b0504;border:3px solid var(--wood2);overflow:hidden}
 .rname{color:var(--bone)}
-.rname{font-family:"Alfa Slab One";font-size:18px;line-height:1.1}
+.rname{font-family:"IM Fell English SC";font-size:18px;line-height:1.1}
 .chips{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
 .chip{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle,#fff 0 22%,var(--red) 24% 60%,#fff 62% 70%,var(--red) 72%);box-shadow:0 1px 0 #0008}
 .chips.pulsa{animation:pulsa .5s}
@@ -52,10 +52,10 @@ h1,h2{font-family:"Alfa Slab One",Georgia,serif;font-weight:400}
 .backs.mostra{width:auto;height:auto;display:flex;gap:4px;bottom:8px}.backs.mostra .bk{position:static;transform:none;width:44px}
 .bubble{position:absolute;right:8px;top:10px;max-width:min(42%,230px);background:var(--bone);color:#2a120d;padding:6px 12px;border-radius:14px 14px 14px 2px;font-weight:700;font-size:15px;opacity:0;transform:scale(.7);transform-origin:0 100%;transition:.16s;box-shadow:0 6px 14px #000a;pointer-events:none;z-index:5}
 .bubble.on{opacity:1;transform:none}
-.bubble.big{font-family:Rye,"Alfa Slab One",serif;font-weight:400;font-size:clamp(17px,4.6vw,22px);line-height:1.15;color:var(--red);animation:grito .4s}
+.bubble.big{font-family:"IM Fell English SC",serif;font-weight:400;font-size:clamp(17px,4.6vw,22px);line-height:1.15;color:var(--red);animation:grito .4s}
 @keyframes grito{30%{transform:scale(1.18) rotate(-3deg)}60%{transform:rotate(2deg)}}
 #bub-p{left:auto;right:12px;top:auto;bottom:calc(100% + 4px);border-radius:14px 14px 2px 14px;transform-origin:100% 100%}
-.mesa{margin-top:-12px;z-index:2;background:radial-gradient(70% 60% at 50% 40%,#1a5e4c,var(--felt) 45%,var(--felt2)) padding-box,repeating-linear-gradient(100deg,#4a2216 0 7px,#3d1b13 7px 15px,#52271a 15px 19px) border-box;border:9px solid transparent;border-radius:26px;box-shadow:inset 0 0 40px #000a,0 10px 30px #000a;padding:10px;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px;position:relative;overflow:hidden}
+.mesa{margin-top:-12px;z-index:2;background:radial-gradient(70% 60% at 50% 40%,#15473a,var(--felt) 45%,var(--felt2)) padding-box,repeating-linear-gradient(100deg,#4a2216 0 7px,#3d1b13 7px 15px,#52271a 15px 19px) border-box;border:9px solid transparent;border-radius:26px;box-shadow:inset 0 0 40px #000a,0 10px 30px #000a;padding:10px;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px;position:relative;overflow:hidden}
 .mesa.treme{animation:treme .1s 4}
 .vazas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-content:center}
 .vaza{display:grid;gap:4px;justify-items:center;align-content:center;position:relative}
@@ -70,8 +70,8 @@ h1,h2{font-family:"Alfa Slab One",Georgia,serif;font-weight:400}
 .info{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .pote{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--dim)}
 .pote svg{width:34px;height:44px;display:block;filter:drop-shadow(0 3px 3px #0008)}
-.pote b{font-family:"Alfa Slab One";font-weight:400;font-size:24px;color:var(--gold)}
-.vale{font-family:"Alfa Slab One";color:var(--bone);background:#ffffff1c;border-radius:8px;padding:2px 8px;font-size:13px}
+.pote b{font-family:"IM Fell English SC";font-weight:400;font-size:24px;color:var(--gold)}
+.vale{font-family:"IM Fell English SC";color:var(--bone);background:#ffffff1c;border-radius:8px;padding:2px 8px;font-size:13px}
 .vale.quente{background:var(--red)}
 .bandeja{display:flex;gap:3px;align-items:center;padding:4px 8px;background:#0005;border-radius:10px;font-size:12px;color:var(--dim)}
 .bandeja svg{width:18px;height:22px}.bandeja b{color:var(--red);margin-left:4px;white-space:nowrap}
@@ -86,7 +86,7 @@ button.b{--c:#2b1510;font:700 15px Asap,sans-serif;min-height:44px;padding:6px 1
  background:linear-gradient(135deg,#0000 7px,var(--c) 0) top left,linear-gradient(-135deg,#0000 7px,var(--c) 0) top right,linear-gradient(45deg,#0000 7px,var(--c) 0) bottom left,linear-gradient(-45deg,#0000 7px,var(--c) 0) bottom right;background-size:51% 51%;background-repeat:no-repeat;filter:drop-shadow(0 3px 0 #0008)}
 button.b:hover{--c:#3d1f17}button.b:active{transform:translateY(2px);filter:none}
 button.b:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-button.b.hot{background:radial-gradient(circle at 35% 30%,#f2674d,#c9302a 60%,#8e1f1a);border-radius:18px 12px 20px 11px;box-shadow:inset 0 0 0 3px #00000026,inset 0 0 0 5px #ffffff1c;color:#fff;font-family:"Alfa Slab One";font-weight:400;letter-spacing:.02em;text-shadow:0 1px 0 #0006}
+button.b.hot{background:radial-gradient(circle at 35% 30%,#f2674d,#c9302a 60%,#8e1f1a);border-radius:18px 12px 20px 11px;box-shadow:inset 0 0 0 3px #00000026,inset 0 0 0 5px #ffffff1c;color:#fff;font-family:"IM Fell English SC";font-weight:400;letter-spacing:.02em;text-shadow:0 1px 0 #0006}
 button.b.hot:hover{filter:drop-shadow(0 3px 0 #0008) brightness(1.08)}
 button.b.ok{--c:var(--bone);color:#2a120d}button.b.ok:hover{--c:#fff6e0}
 .dock{position:sticky;bottom:0;height:calc(var(--cw)*1.18);z-index:3;pointer-events:none}
@@ -116,7 +116,7 @@ button.b.ok{--c:var(--bone);color:#2a120d}button.b.ok:hover{--c:#fff6e0}
 .copo svg{width:100%;height:100%}.copo:disabled{cursor:default}
 .copo:not(:disabled):hover{transform:translateY(-6px) rotate(-4deg)}
 .copo:focus-visible{outline:3px solid var(--gold)}
-.reveal{font-family:"Alfa Slab One";font-size:28px;min-height:40px}
+.reveal{font-family:"IM Fell English SC";font-size:28px;min-height:40px}
 .reveal.morte{color:var(--red)}.reveal.ufa{color:#9fd8b0}
 .rivais{display:flex;gap:8px;justify-content:center;margin:14px 0}
 .rivais .mini{width:52px;height:52px;border-radius:50%;overflow:hidden;border:2px solid #ffffff30;background:#0b0504}
@@ -141,7 +141,7 @@ body.morte .app{filter:sepia(.85) saturate(.55) brightness(.6);transition:filter
 .mesa::before{content:'';position:absolute;inset:-60px 30% auto;height:160px;background:radial-gradient(closest-side,#ffcf7a2e,#0000);pointer-events:none}
 .lugar{position:absolute;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:3px;z-index:2;text-align:center}
 .plq{padding:4px 10px 5px;border-radius:6px;background:linear-gradient(#5a2a1a,#3d1b13);border:2px solid #120604;box-shadow:0 3px 8px #000a;font-size:13px;line-height:1.2;max-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.plq b{font-family:"Alfa Slab One";font-weight:400;font-size:14px;display:block;overflow:hidden;text-overflow:ellipsis}
+.plq b{font-family:"IM Fell English SC";font-weight:400;font-size:14px;display:block;overflow:hidden;text-overflow:ellipsis}
 .plq.A{border-color:#e9b43c}.plq.B{border-color:#e2442b}
 .plq.vez{box-shadow:0 0 0 3px #ffcf7a,0 0 18px #ffcf7a99}
 .plq.off{opacity:.5}
@@ -167,14 +167,14 @@ body.morte .app{filter:sepia(.85) saturate(.55) brightness(.6);transition:filter
 .campo input{font:600 18px Asap,sans-serif;padding:10px 12px;border-radius:10px;border:2px solid #ffffff30;background:#0006;color:var(--bone);min-height:46px;width:100%}
 .campo input:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
 .linha{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
-.codigo{font-family:"Alfa Slab One";font-size:44px;letter-spacing:.12em;color:var(--gold);line-height:1}
+.codigo{font-family:"IM Fell English SC";font-size:44px;letter-spacing:.12em;color:var(--gold);line-height:1}
 .qr{width:150px;margin:8px auto;background:#fff;border-radius:8px;padding:6px}.qr svg{display:block;width:100%;height:auto}
 .modos{display:flex;gap:6px;justify-content:center;margin:10px 0}
 .modos button[aria-pressed=true]{--c:var(--gold);color:#2a120d}
 .colunas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0;text-align:left}
 .col{background:#0005;border-radius:12px;padding:10px;border:2px solid}
 .col.A{border-color:#e9b43c}.col.B{border-color:#e2442b}
-.col h3{margin:0 0 6px;font-family:"Alfa Slab One";font-weight:400;font-size:17px}
+.col h3{margin:0 0 6px;font-family:"IM Fell English SC";font-weight:400;font-size:17px}
 .col p{margin:3px 0;color:var(--bone)}
 .col .vago{color:#ffffff55}
 .aviso{color:var(--gold)!important;font-weight:700}
@@ -182,7 +182,7 @@ body.morte .app{filter:sepia(.85) saturate(.55) brightness(.6);transition:filter
 .toast.sinal{background:#1b2c3a;color:#dbeefa;border:2px solid #8fb3c8}
 .falas{display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .falas button{font-size:14px}
-.box h3{font-family:"Alfa Slab One";font-weight:400;margin:14px 0 6px;font-size:18px}
+.box h3{font-family:"IM Fell English SC";font-weight:400;margin:14px 0 6px;font-size:18px}
 .peq{font-size:13px;color:var(--dim)}
 @media(max-width:420px){.plq{max-width:92px;font-size:12px}.codigo{font-size:36px}}
 
@@ -193,7 +193,7 @@ body.morte .app{filter:sepia(.85) saturate(.55) brightness(.6);transition:filter
 .hab{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:8px 10px;border-radius:10px;border:2px solid #ffffff26;background:#00000040;color:var(--bone);font:inherit;cursor:pointer;min-height:44px;text-align:left}
 .hab:hover:not(:disabled){border-color:var(--gold)}.hab:focus-visible{outline:3px solid var(--gold)}
 .hab:disabled{opacity:.4;cursor:default}
-.hab b{font-family:"Alfa Slab One";font-weight:400;font-size:15px;line-height:1.15}
+.hab b{font-family:"IM Fell English SC";font-weight:400;font-size:15px;line-height:1.15}
 .hab .cus{color:var(--gold);font-weight:700;white-space:nowrap}.hab .cus{display:flex;align-items:center;gap:4px}.hab .cus::before{content:'';width:11px;height:11px;border-radius:50%;background:radial-gradient(circle,#fff 0 22%,var(--red) 24% 60%,#fff 62% 70%,var(--red) 72%)}
 .hab small{grid-column:1/-1;color:var(--dim);font-size:13px;line-height:1.3}
 .efs{display:flex;gap:4px;flex-wrap:wrap}.efs span{font-size:12px;padding:2px 8px;border-radius:6px;background:#8e1f1a;color:#fff;font-weight:700}
@@ -201,9 +201,26 @@ body.morte .app{filter:sepia(.85) saturate(.55) brightness(.6);transition:filter
 .mk.mv em{background:#7ed13a;color:#111}.mk.mo em{background:var(--bone);color:#2a120d}
 .copo .mk{width:100%;height:100%}.copo .mk em{font-size:12px}
 .visto{display:inline-block;width:26px;margin-right:4px;outline:2px solid #8fb3c8;border-radius:3px}
-.toast.fx{background:var(--gold);color:#2a120d;font-family:"Alfa Slab One";font-weight:400;font-size:20px;top:40%;animation:grito .5s}
+.toast.fx{background:var(--gold);color:#2a120d;font-family:"IM Fell English SC";font-weight:400;font-size:20px;top:40%;animation:grito .5s}
 
 .lugar .bubble.baixo{bottom:auto;top:calc(100% + 2px);transform-origin:50% 0}
+
+/* visual sombrio v5 */
+h1,h2,.rname,.pote b,.vale,.hab b,.toast,.bubble.big,.banner h2{font-family:"IM Fell English SC",Georgia,serif!important;font-weight:400;letter-spacing:.02em}
+.top h1 b{color:#c0262c}
+.bubble{background:#e9dcc0;border:1px solid #6b4a1f;border-radius:4px 4px 4px 0;color:#1e0c08}
+.bubble.big{color:#7d1015;font-size:clamp(19px,5vw,25px)}
+button.b.hot{background:linear-gradient(#741519,#3a0709);border-radius:3px;box-shadow:inset 0 0 0 1px #c9952f,inset 0 0 0 3px #3a0709,inset 0 0 0 4px #c9952f66;color:#f0d9a0;font-family:"IM Fell English SC",Georgia,serif;font-size:17px;letter-spacing:.05em;text-shadow:0 1px 0 #000}
+button.b.hot:hover{filter:drop-shadow(0 3px 0 #0008) brightness(1.18)}
+button.b.ok{--c:#e2d3b0;color:#1e0c08}button.b.ok:hover{--c:#f0e4c6}
+.mesa{box-shadow:inset 0 0 60px #000d,0 10px 30px #000a}
+.banner{border-color:#c9952f;border-radius:6px;background:#0e0604f0}
+.box{border-radius:8px;border-color:#c9952f55}
+.tag{border-radius:2px;background:#c9952f}
+.corsel{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;margin:8px 0}
+.corsel button{padding:0;border:0;background:none;cursor:pointer;border-radius:3px;aspect-ratio:2/3}
+.corsel button svg{width:100%;height:100%;display:block}
+.corsel button:hover,.corsel button:focus-visible{outline:2px solid #c9952f}
 </style>
 </head>
 <body>
@@ -225,7 +242,9 @@ body.morte .app{filter:sepia(.85) saturate(.55) brightness(.6);transition:filter
 <symbol id="s-bastos" viewBox="-10 -40 20 80"><g stroke="#120a06" stroke-width="1.1" stroke-linejoin="round"><path d="M5.6-13L10.2-17.6Q12-16.4 10.8-14.6L6.2-9.6Z" fill="url(#gBas)"/><path d="M-5.4 1.5L-10.4-1.8Q-12 0-10.6 1.6L-5.2 5.4Z" fill="url(#gBas)"/><path d="M-2.5 38Q-4.2 12-6.8-16Q-8.2-35.5 0-37.2Q8.2-35.5 6.8-16Q4.2 12 2.5 38Z" fill="url(#gBas)"/><path d="M-3.8-30Q-2.6-20-3.6-8M2.4-26Q3.6-14 2-2M-1.4 6Q-0.6 18-1.2 30" fill="none" stroke="#1c0f07" stroke-width=".6" opacity=".7"/><ellipse cx="-2.6" cy="-23" rx="2" ry="2.6" fill="#1c0f07" stroke="#a87a48" stroke-width=".6"/><ellipse cx="2.4" cy="-6" rx="1.7" ry="2.2" fill="#1c0f07" stroke="#a87a48" stroke-width=".6"/><ellipse cx="-1.6" cy="13" rx="1.4" ry="1.9" fill="#1c0f07" stroke="#a87a48" stroke-width=".6"/><path d="M-3.6 28.5H3.6V31.5H-3.6Z" fill="#3a3632"/><circle cx="-1.6" cy="30" r=".5" fill="#9a948c" stroke="none"/><circle cx="1.6" cy="30" r=".5" fill="#9a948c" stroke="none"/></g></symbol>
 <pattern id="pt" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#3a0c0e"/><path d="M0 0H9M0 0V9" stroke="#b8862b" stroke-width=".6" opacity=".45"/><circle cx="4.5" cy="4.5" r=".9" fill="#b8862b" opacity=".55"/></pattern>
 <g id="caveira"><path d="M-8 2Q-9-10 0-10Q9-10 8 2Q7 6 5 7V11H-5V7Q-7 6-8 2Z" fill="#e6dabd" stroke="#120a06" stroke-width="1.2" stroke-linejoin="round"/><path d="M4-9Q9-6 8 2Q7 6 5 7V11H2Q7 2 4-9Z" fill="#000" opacity=".22"/><ellipse cx="-3.4" cy="-1" rx="2.7" ry="3" fill="#120a06"/><ellipse cx="3.4" cy="-1" rx="2.7" ry="3" fill="#120a06"/><circle cx="-3.2" cy="-.6" r=".9" fill="#ff5a2a"/><circle cx="3.6" cy="-.6" r=".9" fill="#ff5a2a"/><path d="M0 2.6L-1.4 5.2H1.4Z" fill="#120a06"/><path d="M-5 8.6H5M-3 7V11M-1 7V11M1 7V11M3 7V11" stroke="#120a06" stroke-width=".6"/></g>
+<g id="bobo"><g stroke="#120a06" stroke-width="1" stroke-linejoin="round"><path d="M-9-6Q-14-20-25-21Q-17-15-12-3Z" fill="#7d1015"/><path d="M9-6Q14-20 25-21Q17-15 12-3Z" fill="#3a1d5a"/><path d="M-6-8Q0-30 6-8Z" fill="#c9952f"/><path d="M-11-5Q0-12 11-5V-1Q0-8-11-1Z" fill="#c9952f"/><circle cx="-25" cy="-21" r="2.4" fill="url(#gOro)"/><circle cx="25" cy="-21" r="2.4" fill="url(#gOro)"/><circle cx="0" cy="-29" r="2.4" fill="url(#gOro)"/></g><use href="#caveira" y="1"/></g>
 <symbol id="verso" viewBox="0 0 100 150"><rect x="1" y="1" width="98" height="148" rx="6" fill="#1e0607" stroke="#120a06" stroke-width="1.4"/><rect x="6" y="6" width="88" height="138" rx="2" fill="url(#pt)"/><rect x="6" y="6" width="88" height="138" rx="2" fill="none" stroke="#b8862b" stroke-width="1.3"/><rect x="9" y="9" width="82" height="132" rx="1" fill="none" stroke="#b8862b" stroke-width=".5"/><path d="M6 2.5L9.5 6L6 9.5L2.5 6ZM94 2.5L97.5 6L94 9.5L90.5 6ZM6 140.5L9.5 144L6 147.5L2.5 144ZM94 140.5L97.5 144L94 147.5L90.5 144Z" fill="#b8862b"/><ellipse cx="50" cy="75" rx="24" ry="33" fill="#0c0405" stroke="#b8862b" stroke-width="1.5"/><ellipse cx="50" cy="75" rx="20.5" ry="29.5" fill="none" stroke="#b8862b" stroke-width=".5"/><g stroke="#120a06" stroke-width="1" fill="#e6dabd"><path d="M36 92L64 58M36 58L64 92" stroke="#e6dabd" stroke-width="3.4" stroke-linecap="round"/><circle cx="35" cy="57" r="2.4"/><circle cx="37.5" cy="55.5" r="2.4"/><circle cx="65" cy="57" r="2.4"/><circle cx="62.5" cy="55.5" r="2.4"/><circle cx="35" cy="93" r="2.4"/><circle cx="37.5" cy="94.5" r="2.4"/><circle cx="65" cy="93" r="2.4"/><circle cx="62.5" cy="94.5" r="2.4"/></g><use href="#caveira" transform="translate(50 74) scale(1.55)"/><path d="M50 108L52 112L50 116L48 112Z" fill="#b8862b"/><path d="M50 34L52 38L50 42L48 38Z" fill="#b8862b"/></symbol>
+<pattern id="pBarba" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".55" fill="#1c1008" opacity=".5"/><circle cx="3" cy="3" r=".45" fill="#1c1008" opacity=".4"/></pattern>
 </defs>
 </svg>
 <div class="app">
@@ -267,7 +286,7 @@ function envPts(cs){let best=-1;for(const s of SUITS){const v=cs.filter(c=>c.s==
 const temFlor=cs=>cs.every(c=>c.s===cs[0].s);
 const florPts=cs=>20+cs.reduce((a,c)=>a+ev(c.n),0);
 function baralho(){const d=[];for(const s of SUITS)for(const n of [1,2,3,4,5,6,7,10,11,12])d.push({n,s});for(let i=d.length-1;i>0;i--){const j=rnd()*(i+1)|0;[d[i],d[j]]=[d[j],d[i]]}return d}
-const nome=c=>`${FIG[c.n]||c.n} de ${SN[c.s]}`;
+const nome=c=>c.cor&&!c.n?'Coringa':`${FIG[c.n]||c.n} de ${SN[c.s]}${c.cor?' (coringa)':''}`;
 
 // ---------- Arte das cartas (baralho espanhol) ----------
 const ROUPA={oros:['#7a5312','#2a1c0c'],copas:['#7d1418','#2a0a0c'],espadas:['#25406a','#121c2e'],bastos:['#2f5228','#14220f']};
@@ -338,7 +357,18 @@ function moldura(g){ // linha interna com as "pausas" do baralho espanhol (pinta
  const xs=[[],[50],[41,59],[34,50,66]][g];let h='';
  for(const y of[6,144]){let x0=6;for(const x of xs){h+=`M${x0} ${y}H${x-4}`;x0=x+4}h+=`M${x0} ${y}H94`}
  return `<path d="${h}M6 6V144M94 6V144" fill="none" stroke="${K}" stroke-width="1.2"/><path d="M8.5 8.5H91.5V141.5H8.5Z" fill="none" stroke="${K}" stroke-width=".45" opacity=".7"/>`}
+const NUMS=[1,2,3,4,5,6,7,10,11,12],CORINGA_P=.08;
+function coringaSVG(){
+ const F=`font-family="'IM Fell English SC',Georgia,serif"`;
+ return `<svg viewBox="0 0 100 150" role="img" aria-label="Coringa"><rect x="1" y="1" width="98" height="148" rx="6" fill="#140a1c" stroke="#c9952f" stroke-width="1.6"/><rect x="6" y="6" width="88" height="138" rx="2" fill="url(#gFundo)" stroke="#c9952f" stroke-width="1"/><rect x="9" y="9" width="82" height="132" rx="1" fill="none" stroke="#7a3aa8" stroke-width=".8"/>
+ <g stroke="#c9952f" stroke-width=".5" opacity=".5">${Array.from({length:24},(_,i)=>{const a=i*Math.PI/12,r2=i%2?36:44;return `<path d="M${(50+Math.cos(a)*24).toFixed(1)} ${(68+Math.sin(a)*24).toFixed(1)}L${(50+Math.cos(a)*r2).toFixed(1)} ${(68+Math.sin(a)*r2).toFixed(1)}"/>`}).join('')}</g>
+ <use href="#bobo" transform="translate(50 72) scale(1.55)"/>
+ <text x="50" y="124" ${F} font-size="12" text-anchor="middle" fill="#f0d9a0" letter-spacing="1.5">CORINGA</text><text x="50" y="133" ${F} font-size="5.6" text-anchor="middle" fill="#b8a0d0">vale qualquer carta</text></svg>`}
+function seletorCoringa(){
+ return `<div class="corsel">${SUITS.map(s=>NUMS.map(n=>`<button data-cor="${n}-${s}" aria-label="${FIG[n]||n} de ${SN[s]}">${cartaSVG({n,s})}</button>`).join('')).join('')}</div>`}
+function corAuto(mao,c){const t=[];for(const s of SUITS)for(const n of NUMS)t.push({n,s});t.sort((a,b)=>power(b)-power(a));const f=t.find(x=>!mao.some(y=>y!==c&&y.n===x.n&&y.s===x.s))||t[0];c.n=f.n;c.s=f.s}
 function cartaSVG(c){
+ if(c.cor&&!c.n)return coringaSVG();
  const t=TINTA[c.s],g={oros:0,copas:1,espadas:2,bastos:3}[c.s],fig=c.n>=10,L=longo(c.s);
  const F=`font-family="'IM Fell English SC',Georgia,serif"`;
  const idx=`<text x="${c.n>9?13.5:12.5}" y="24" ${F} font-size="18" text-anchor="middle" fill="${t}" stroke="${t}" stroke-width=".4">${c.n}</text>${L?simb(c.s,12.5,35,14,0):simb(c.s,12.5,33,8.5)}`;
@@ -353,7 +383,8 @@ function cartaSVG(c){
  else{if(L)for(const[x,y,r,l]of PL[c.n])h+=simb(c.s,x,y,l,r);else for(const[x,y,d]of PR[c.n])h+=simb(c.s,x,y,d)}
  h+=idx+`<g transform="rotate(180 50 75)">${idx}</g>`;
  const sl=SELO[c.n+c.s];
- if(sl)h+=`<g transform="translate(86 17)"><path d="M0-7.2L2.4-6.6L4.8-5.2L6.6-3L7.2 0L6.6 3L4.9 5.3L2.4 6.8L0 7.2L-2.6 6.7L-4.9 5.1L-6.7 2.8L-7.1 0L-6.6-2.7L-5.1-5.1L-2.7-6.8Z" fill="#8a1015" stroke="#4a0508" stroke-width=".8"/><circle r="4.9" fill="none" stroke="#c0393e" stroke-width=".6"/><text y="2.3" ${F} font-size="6.4" text-anchor="middle" fill="#f0d9a0">${sl}</text></g>`;
+ if(c.cor)h+=`<rect x="2.5" y="2.5" width="95" height="145" rx="5" fill="none" stroke="#9a4ad8" stroke-width="3"/><g transform="translate(86 17)"><circle r="8" fill="#1e0f2a" stroke="#c9952f" stroke-width="1"/><use href="#bobo" transform="translate(0 2.5) scale(.26)"/></g>`;
+ else if(sl)h+=`<g transform="translate(86 17)"><path d="M0-7.2L2.4-6.6L4.8-5.2L6.6-3L7.2 0L6.6 3L4.9 5.3L2.4 6.8L0 7.2L-2.6 6.7L-4.9 5.1L-6.7 2.8L-7.1 0L-6.6-2.7L-5.1-5.1L-2.7-6.8Z" fill="#8a1015" stroke="#4a0508" stroke-width=".8"/><circle r="4.9" fill="none" stroke="#c0393e" stroke-width=".6"/><text y="2.3" ${F} font-size="6.4" text-anchor="middle" fill="#f0d9a0">${sl}</text></g>`;
  return h+'</svg>';
 }
 const verso=()=>`<svg viewBox="0 0 100 150"><use href="#verso" width="100" height="150"/></svg>`;
@@ -481,19 +512,26 @@ function novaMao(){
  for(let s=0;s<n;s++){H.orig[s]=d.slice(3*s,3*s+3);H.hands[s]=H.orig[s].slice()}
  G.fase='loja';G.castigo=null;
  log(`Mão ${G.maoNo} · aposta ${H.ante} · ${G.seats[mao].nome} é mão.`);
+ if(rnd()<CORINGA_P){const s=rnd()*n|0,i=rnd()*3|0,c={n:0,s:'',cor:true};H.hands[s][i]=c;H.orig[s][i]=c;log('Alguém tirou um coringa…')}
+ clearTimeout(lojaT);lojaT=setTimeout(fechaLoja,LOJA_MS);
+ transmitir();
+}
+function florInicio(){
+ const n=G.n,mao=H.mao;
  const fl={A:[],B:[]};for(let s=0;s<n;s++)if(temFlor(H.orig[s])){fl[tm(s)].push(florPts(H.orig[s]));setTimeout(()=>falaTodos(s,'Flor!',true),300+s*500)}
  if(fl.A.length||fl.B.length){
   H.env.done=true;let w,u;
   if(fl.A.length&&fl.B.length){const a=Math.max(...fl.A),b=Math.max(...fl.B);w=a>b?'A':b>a?'B':tm(mao);u=6;log(`Flor contra flor: ${TNOME.A} ${a}, ${TNOME.B} ${b}.`)}
   else{w=fl.A.length?'A':'B';u=3}
   pagar(ot(w),w,u*H.ante,`flor (${u})`);
-  if(quebrou())return fimJogo(null,'fichas');
+  if(quebrou()){fimJogo(null,'fichas');return true}
  }
- clearTimeout(lojaT);lojaT=setTimeout(fechaLoja,LOJA_MS);
- transmitir();
+ return false;
 }
 let lojaT=0;
-function fechaLoja(){clearTimeout(lojaT);if(!H||G.fase!=='loja')return;G.fase='jogo';transmitir()}
+function fechaLoja(){clearTimeout(lojaT);if(!H||G.fase!=='loja')return;
+ for(let s=0;s<G.n;s++)for(const c of H.hands[s])if(c.cor&&!c.n)corAuto(H.hands[s],c);
+ G.fase='jogo';if(florInicio())return;transmitir()}
 function facanha(T,k,s){const[nm,v]=FX[k];G.chips[T]+=v;const quem=s!=null?G.seats[s].nome:nomeTime(T);log(`${nm}! ${quem} ganha ${v} moedas.`);for(const p of G.seats)enviarPara(p.cid,{t:'fx',txt:`${nm}! +${v}`,quem})}
 function comprar(s,k,alvo){
  const hb=HAB.find(x=>x.k===k),T=tm(s);if(!hb||H.loja.compras.includes(s)||H.loja.pronto[s])return;
@@ -513,7 +551,7 @@ function comprar(s,k,alvo){
 }
 function hostAcao(s,a,arg){
  if(G.fase==='copo'&&a==='copo'&&G.castigo&&s===G.castigo.seat&&G.castigo.copo==null)return beber(+arg);
- if(G.fase==='loja'&&H){if(a==='comprar'&&arg&&typeof arg==='object')return comprar(s,String(arg.k),arg.alvo);if(a==='pronto'){H.loja.pronto[s]=true;if(H.loja.pronto.every(Boolean))return fechaLoja();transmitir()}return}
+ if(G.fase==='loja'&&H){if(a==='coringa'&&arg&&typeof arg==='object'){const c=H.hands[s].find(x=>x.cor&&!x.n),n=+arg.n,su=String(arg.s);if(c&&NUMS.includes(n)&&SUITS.includes(su)){c.n=n;c.s=su;transmitir()}return}if(a==='comprar'&&arg&&typeof arg==='object')return comprar(s,String(arg.k),arg.alvo);if(a==='pronto'){H.loja.pronto[s]=true;if(H.loja.pronto.every(Boolean))return fechaLoja();transmitir()}return}
  if(G.fase!=='jogo'||!H||H.ended||!pode(H,s))return;
  const q=quem(H),T=tm(s);
  if(a==='jogar'){
@@ -787,7 +825,7 @@ function render(ant){
  $('acoes').innerHTML=B.map(([k,t,c])=>`<button class="b ${c}" data-a="${k}">${t}</button>`).join('')+`<button class="b" data-go="falar">${v.n>2?'Falar / sinal':'Falar'}</button>`;
  // camadas
  $('banner').innerHTML=h&&h.ended&&h.res&&v.fase==='resultado'?`<div class="banner"><h2>${h.res.w===meuT?(v.n>2?'Mão do seu time':'Mão sua'):(v.n>2?'Mão do time '+TNOME[h.res.w]:'Mão de '+esc(v.seats[1-eu].nome))}</h2><p>${h.res.a} moedas${h.truco.val>=2?' · alguém vai beber':''}</p></div>`:'';
- if(v.fase==='loja'){const k=h.loja.pronto[eu]?'lojaesp'+h.loja.pronto.filter(x=>!x).length:lojaSel?'lojaalvo':'loja';if(telaAtual!==k)telaLoja()}
+ if(v.fase==='loja'){const k=h.minha.some(c=>c.cor&&!c.n)?'lojacor':h.loja.pronto[eu]?'lojaesp'+h.loja.pronto.filter(x=>!x).length:lojaSel?'lojaalvo':'loja';if(telaAtual!==k)telaLoja()}
  else if(v.fase==='copo'){const k='copo'+v.castigo.copo;if(telaAtual!==k)telaCopo()}
  else if(v.fase==='fim'){if(telaAtual!=='fim')telaFim()}
  else if(['copo','fim','lobby','con','inicio','loja'].some(x=>telaAtual.startsWith(x))||$('ov').classList.contains('loja')){lojaSel=null;fecha();document.body.classList.remove('morte')}
@@ -799,6 +837,7 @@ function efeitos(v,h){const meuT=tm(v.eu),nt=t=>v.n===2?(t===meuT?'você':esc(v.
 let lojaSel=null,lojaTick=0;
 function telaLoja(){
  const v=V,h=v.h,meuT=tm(v.eu),din=v.chips[meuT],rivais=v.seats.map((p,i)=>i).filter(i=>tm(i)!==meuT);
+ if(h.minha.some(c=>c.cor&&!c.n)){ov(`<h2>Coringa!</h2><p>Você tirou o coringa. Escolha que carta ele vai ser nesta mão. <span id="lojat"></span></p>${seletorCoringa()}`,'loja');telaAtual='lojacor';const fim=Date.now()+h.loja.resta;clearInterval(lojaTick);lojaTick=setInterval(()=>{const e=$('lojat');if(!e){clearInterval(lojaTick);return}e.textContent=`Fecha em ${Math.max(0,Math.ceil((fim-Date.now())/1000))}s.`},500);return}
  if(h.loja.pronto[v.eu]){const f=h.loja.pronto.filter(x=>!x).length;ov(`<h2>Loja fechada</h2><p>${h.loja.comprei?'Compra feita.':'Você passou.'} Esperando ${f} jogador${f>1?'es':''}…</p>`,'loja');telaAtual='lojaesp'+f;return}
  if(lojaSel){const hb=HAB.find(x=>x.k===lojaSel);ov(`<h2>${hb.n}</h2><p>Em quem?</p><div class="linha">${rivais.map(i=>`<button class="b hot" data-alvo="${i}">${esc(v.seats[i].nome)}</button>`).join('')}</div><div class="linha"><button class="b" data-go="lojavolta">Voltar</button></div>`,'loja');telaAtual='lojaalvo';return}
  ov(`<h2>Loja da bodega</h2><p>Mão ${v.maoNo}. ${v.n>2?'Seu time tem':'Você tem'} <b>${din} moedas</b>. Uma compra por mão. <span id="lojat"></span></p>
@@ -823,7 +862,7 @@ const REGRAS=`<ul>
       <li><b>Envido</b> (só na 1ª vaza, antes de jogar sua carta): duas do mesmo naipe = 20 + valores (figuras valem 0). Envido 2, real envido 3, falta envido = all-in. Recusado paga o que já estava aceito (mínimo 1). Empate: ganha quem é mão. Com truco na mesa, “o envido está primeiro”.</li>
       <li><b>Flor</b> (três do mesmo naipe): vale 3 apostas na hora e cancela o envido. As duas com flor: a maior leva 6.</li>
       <li><b>Castigo:</b> quem perde uma mão em que o truco foi aceito bebe um copo da bandeja. São 6 copos e um é veneno, então o risco cresce a cada gole. Veneno ou fichas zeradas: eliminado.</li>
-      <li><b>Times:</b> 1x1, 2x2 ou 3x3, sentados alternados. No envido vale o maior ponto do time. Qualquer um do time pode responder a um truco ou envido. Mazo entrega a mão do time.</li><li><b>Quem bebe:</b> do time que perdeu a mão trucada, bebe quem cantou ou aceitou a última aposta. Veneno ou moedas zeradas: o time perde a partida.</li><li><b>Moedas:</b> cada time começa com 150. Ganha nas apostas e com façanhas: blefe insano (+50, o rival correu do seu truco e você não tinha carta boa), envido mentiroso (+30, correram do seu envido e você tinha 23 ou menos), virada (+40, perdeu a 1ª vaza e levou a mão), coragem (+20, aceitou vale quatro), sobrevivente (+25, bebeu e não era veneno).</li><li><b>Loja:</b> no começo de cada mão, cada um pode comprar uma habilidade: espiar, mordaça, cabresto, mão nova, troca forçada, copo marcado ou seguro.</li><li><b>Sinais:</b> no 2x2 e 3x3 dá para mandar um sinal secreto para o parceiro.</li>
+      <li><b>Times:</b> 1x1, 2x2 ou 3x3, sentados alternados. No envido vale o maior ponto do time. Qualquer um do time pode responder a um truco ou envido. Mazo entrega a mão do time.</li><li><b>Quem bebe:</b> do time que perdeu a mão trucada, bebe quem cantou ou aceitou a última aposta. Veneno ou moedas zeradas: o time perde a partida.</li><li><b>Moedas:</b> cada time começa com 150. Ganha nas apostas e com façanhas: blefe insano (+50, o rival correu do seu truco e você não tinha carta boa), envido mentiroso (+30, correram do seu envido e você tinha 23 ou menos), virada (+40, perdeu a 1ª vaza e levou a mão), coragem (+20, aceitou vale quatro), sobrevivente (+25, bebeu e não era veneno).</li><li><b>Loja:</b> no começo de cada mão, cada um pode comprar uma habilidade: espiar, mordaça, cabresto, mão nova, troca forçada, copo marcado ou seguro.</li><li><b>Coringa:</b> raro (cerca de 1 mão a cada 12). Quem tira escolhe, antes da mão, que carta ele vai ser. Vale como essa carta em tudo, inclusive envido e flor.</li><li><b>Sinais:</b> no 2x2 e 3x3 dá para mandar um sinal secreto para o parceiro.</li>
     </ul>`;
 
 // ---------- Eventos ----------
@@ -832,6 +871,7 @@ document.addEventListener('click',e=>{
  const c=e.target.closest('.carta');if(c&&!c.disabled){meuRect=c.getBoundingClientRect();return enviar({t:'acao',a:'jogar',arg:+c.dataset.i})}
  const a=e.target.closest('[data-a]');if(a)return enviar({t:'acao',a:a.dataset.a});
  const cp=e.target.closest('[data-copo]');if(cp&&!cp.disabled){$('box').querySelectorAll('.copo').forEach(x=>x.disabled=true);return enviar({t:'acao',a:'copo',arg:+cp.dataset.copo})}
+ const cr=e.target.closest('[data-cor]');if(cr){const[n,su]=cr.dataset.cor.split('-');telaAtual='';return enviar({t:'acao',a:'coringa',arg:{n:+n,s:su}})}
  const hb=e.target.closest('[data-hab]');if(hb&&!hb.disabled){const x=HAB.find(y=>y.k===hb.dataset.hab);const rv=V.seats.map((p,i)=>i).filter(i=>tm(i)!==tm(V.eu));if(x.alvo&&rv.length>1){lojaSel=x.k;telaAtual='';return render()}enviar({t:'acao',a:'comprar',arg:{k:x.k,alvo:rv[0]}});telaAtual='';return render()}
  const al=e.target.closest('[data-alvo]');if(al){const k=lojaSel;lojaSel=null;telaAtual='';enviar({t:'acao',a:'comprar',arg:{k,alvo:+al.dataset.alvo}});return render()}
  const md=e.target.closest('[data-modo]');if(md)return enviar({t:'modo',n:+md.dataset.modo});
