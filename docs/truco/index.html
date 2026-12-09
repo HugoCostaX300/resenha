@@ -5,23 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#170a07">
 <title>Truco Maldito online</title>
-<meta name="description" content="Truco espanhol online de 2 a 6 pessoas (1x1, 2x2, 3x3), apostado em fichas, com copo envenenado.">
+<meta name="description" content="Truco espanhol online de 2 a 6 pessoas (1x1, 2x2, 3x3), apostado em moedas, com loja de habilidades e copo envenenado.">
 <link rel="icon" type="image/png" href="../icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Asap:wght@400;600;700&family=Rye&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Asap:wght@400;600;700&family=Rye&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
 <style>
-/* VOICE: bar de beira de estrada à meia-noite, perigoso e debochado (versão online)
+/* VOICE: bar de beira de estrada à meia-noite, perigoso e debochado
    IDEA: a mesa de feltro gasto, cartas espanholas clássicas, a mão do jogador em leque
    PICTURE: a própria mesa: rival no topo segurando as cartas, vazas no feltro, sua mão embaixo
    COLOUR and TYPE: feltro verde-garrafa, madeira sangue velho, osso, vermelhão; Alfa Slab One + Asap, Rye nos índices das cartas
    LAYOUT: tela única em coluna: topo, rival, mesa, ações, mão fixa no pé */
-:root{color-scheme:dark;--wood:#2a120d;--wood2:#3d1b13;--felt:#11463a;--felt2:#0a2c25;--bone:#f3ead6;--ink:#f3ead6;--dim:#b9ab90;--red:#e2442b;--gold:#e9b43c;--bg:#170a07;
+:root{color-scheme:dark;--wood:#2a120d;--wood2:#3d1b13;--felt:#0d362c;--felt2:#061a15;--bone:#f3ead6;--ink:#f3ead6;--dim:#b9ab90;--red:#e2442b;--gold:#e9b43c;--bg:#170a07;
  --cw:min(29vw,126px,17dvh);--sw:min(21vw,92px,10.4dvh)}
 :root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:radial-gradient(120% 70% at 50% 0%,#3a1810,var(--bg) 70%);color:var(--ink);font:16px/1.45 Asap,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:"Alfa Slab One",Georgia,serif;font-weight:400}
+h1,h2{font-family:"IM Fell English SC",Georgia,serif;font-weight:400}
 .app{max-width:760px;margin:0 auto;min-height:100dvh;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto;padding:0 10px}
 .top{display:flex;align-items:center;gap:8px;padding:8px 2px 6px}
 .top h1{margin:0;font-size:21px;flex:1;white-space:nowrap}.top h1 b{color:var(--red);font-weight:400}
@@ -40,7 +40,7 @@ h1,h2{font-family:"Alfa Slab One",Georgia,serif;font-weight:400}
  background:linear-gradient(#5a2a1a,#3d1b13);box-shadow:0 4px 10px #000a,inset 0 1px 0 #ffffff22;max-width:40%}
 .por{width:58px;height:58px;border-radius:50%;background:#0b0504;border:3px solid var(--wood2);overflow:hidden}
 .rname{color:var(--bone)}
-.rname{font-family:"Alfa Slab One";font-size:18px;line-height:1.1}
+.rname{font-family:"IM Fell English SC";font-size:18px;line-height:1.1}
 .chips{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
 .chip{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle,#fff 0 22%,var(--red) 24% 60%,#fff 62% 70%,var(--red) 72%);box-shadow:0 1px 0 #0008}
 .chips.pulsa{animation:pulsa .5s}
@@ -52,10 +52,10 @@ h1,h2{font-family:"Alfa Slab One",Georgia,serif;font-weight:400}
 .backs.mostra{width:auto;height:auto;display:flex;gap:4px;bottom:8px}.backs.mostra .bk{position:static;transform:none;width:44px}
 .bubble{position:absolute;right:8px;top:10px;max-width:min(42%,230px);background:var(--bone);color:#2a120d;padding:6px 12px;border-radius:14px 14px 14px 2px;font-weight:700;font-size:15px;opacity:0;transform:scale(.7);transform-origin:0 100%;transition:.16s;box-shadow:0 6px 14px #000a;pointer-events:none;z-index:5}
 .bubble.on{opacity:1;transform:none}
-.bubble.big{font-family:Rye,"Alfa Slab One",serif;font-weight:400;font-size:clamp(17px,4.6vw,22px);line-height:1.15;color:var(--red);animation:grito .4s}
+.bubble.big{font-family:"IM Fell English SC",serif;font-weight:400;font-size:clamp(17px,4.6vw,22px);line-height:1.15;color:var(--red);animation:grito .4s}
 @keyframes grito{30%{transform:scale(1.18) rotate(-3deg)}60%{transform:rotate(2deg)}}
 #bub-p{left:auto;right:12px;top:auto;bottom:calc(100% + 4px);border-radius:14px 14px 2px 14px;transform-origin:100% 100%}
-.mesa{margin-top:-12px;z-index:2;background:radial-gradient(70% 60% at 50% 40%,#1a5e4c,var(--felt) 45%,var(--felt2)) padding-box,repeating-linear-gradient(100deg,#4a2216 0 7px,#3d1b13 7px 15px,#52271a 15px 19px) border-box;border:9px solid transparent;border-radius:26px;box-shadow:inset 0 0 40px #000a,0 10px 30px #000a;padding:10px;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px;position:relative;overflow:hidden}
+.mesa{margin-top:-12px;z-index:2;background:radial-gradient(70% 60% at 50% 40%,#15473a,var(--felt) 45%,var(--felt2)) padding-box,repeating-linear-gradient(100deg,#4a2216 0 7px,#3d1b13 7px 15px,#52271a 15px 19px) border-box;border:9px solid transparent;border-radius:26px;box-shadow:inset 0 0 40px #000a,0 10px 30px #000a;padding:10px;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px;position:relative;overflow:hidden}
 .mesa.treme{animation:treme .1s 4}
 .vazas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-content:center}
 .vaza{display:grid;gap:4px;justify-items:center;align-content:center;position:relative}
@@ -70,8 +70,8 @@ h1,h2{font-family:"Alfa Slab One",Georgia,serif;font-weight:400}
 .info{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .pote{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--dim)}
 .pote svg{width:34px;height:44px;display:block;filter:drop-shadow(0 3px 3px #0008)}
-.pote b{font-family:"Alfa Slab One";font-weight:400;font-size:24px;color:var(--gold)}
-.vale{font-family:"Alfa Slab One";color:var(--bone);background:#ffffff1c;border-radius:8px;padding:2px 8px;font-size:13px}
+.pote b{font-family:"IM Fell English SC";font-weight:400;font-size:24px;color:var(--gold)}
+.vale{font-family:"IM Fell English SC";color:var(--bone);background:#ffffff1c;border-radius:8px;padding:2px 8px;font-size:13px}
 .vale.quente{background:var(--red)}
 .bandeja{display:flex;gap:3px;align-items:center;padding:4px 8px;background:#0005;border-radius:10px;font-size:12px;color:var(--dim)}
 .bandeja svg{width:18px;height:22px}.bandeja b{color:var(--red);margin-left:4px;white-space:nowrap}
@@ -86,7 +86,7 @@ button.b{--c:#2b1510;font:700 15px Asap,sans-serif;min-height:44px;padding:6px 1
  background:linear-gradient(135deg,#0000 7px,var(--c) 0) top left,linear-gradient(-135deg,#0000 7px,var(--c) 0) top right,linear-gradient(45deg,#0000 7px,var(--c) 0) bottom left,linear-gradient(-45deg,#0000 7px,var(--c) 0) bottom right;background-size:51% 51%;background-repeat:no-repeat;filter:drop-shadow(0 3px 0 #0008)}
 button.b:hover{--c:#3d1f17}button.b:active{transform:translateY(2px);filter:none}
 button.b:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-button.b.hot{background:radial-gradient(circle at 35% 30%,#f2674d,#c9302a 60%,#8e1f1a);border-radius:18px 12px 20px 11px;box-shadow:inset 0 0 0 3px #00000026,inset 0 0 0 5px #ffffff1c;color:#fff;font-family:"Alfa Slab One";font-weight:400;letter-spacing:.02em;text-shadow:0 1px 0 #0006}
+button.b.hot{background:radial-gradient(circle at 35% 30%,#f2674d,#c9302a 60%,#8e1f1a);border-radius:18px 12px 20px 11px;box-shadow:inset 0 0 0 3px #00000026,inset 0 0 0 5px #ffffff1c;color:#fff;font-family:"IM Fell English SC";font-weight:400;letter-spacing:.02em;text-shadow:0 1px 0 #0006}
 button.b.hot:hover{filter:drop-shadow(0 3px 0 #0008) brightness(1.08)}
 button.b.ok{--c:var(--bone);color:#2a120d}button.b.ok:hover{--c:#fff6e0}
 .dock{position:sticky;bottom:0;height:calc(var(--cw)*1.18);z-index:3;pointer-events:none}
@@ -116,7 +116,7 @@ button.b.ok{--c:var(--bone);color:#2a120d}button.b.ok:hover{--c:#fff6e0}
 .copo svg{width:100%;height:100%}.copo:disabled{cursor:default}
 .copo:not(:disabled):hover{transform:translateY(-6px) rotate(-4deg)}
 .copo:focus-visible{outline:3px solid var(--gold)}
-.reveal{font-family:"Alfa Slab One";font-size:28px;min-height:40px}
+.reveal{font-family:"IM Fell English SC";font-size:28px;min-height:40px}
 .reveal.morte{color:var(--red)}.reveal.ufa{color:#9fd8b0}
 .rivais{display:flex;gap:8px;justify-content:center;margin:14px 0}
 .rivais .mini{width:52px;height:52px;border-radius:50%;overflow:hidden;border:2px solid #ffffff30;background:#0b0504}
@@ -141,7 +141,7 @@ body.morte .app{filter:sepia(.85) saturate(.55) brightness(.6);transition:filter
 .mesa::before{content:'';position:absolute;inset:-60px 30% auto;height:160px;background:radial-gradient(closest-side,#ffcf7a2e,#0000);pointer-events:none}
 .lugar{position:absolute;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:3px;z-index:2;text-align:center}
 .plq{padding:4px 10px 5px;border-radius:6px;background:linear-gradient(#5a2a1a,#3d1b13);border:2px solid #120604;box-shadow:0 3px 8px #000a;font-size:13px;line-height:1.2;max-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.plq b{font-family:"Alfa Slab One";font-weight:400;font-size:14px;display:block;overflow:hidden;text-overflow:ellipsis}
+.plq b{font-family:"IM Fell English SC";font-weight:400;font-size:14px;display:block;overflow:hidden;text-overflow:ellipsis}
 .plq.A{border-color:#e9b43c}.plq.B{border-color:#e2442b}
 .plq.vez{box-shadow:0 0 0 3px #ffcf7a,0 0 18px #ffcf7a99}
 .plq.off{opacity:.5}
@@ -167,14 +167,14 @@ body.morte .app{filter:sepia(.85) saturate(.55) brightness(.6);transition:filter
 .campo input{font:600 18px Asap,sans-serif;padding:10px 12px;border-radius:10px;border:2px solid #ffffff30;background:#0006;color:var(--bone);min-height:46px;width:100%}
 .campo input:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
 .linha{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
-.codigo{font-family:"Alfa Slab One";font-size:44px;letter-spacing:.12em;color:var(--gold);line-height:1}
+.codigo{font-family:"IM Fell English SC";font-size:44px;letter-spacing:.12em;color:var(--gold);line-height:1}
 .qr{width:150px;margin:8px auto;background:#fff;border-radius:8px;padding:6px}.qr svg{display:block;width:100%;height:auto}
 .modos{display:flex;gap:6px;justify-content:center;margin:10px 0}
 .modos button[aria-pressed=true]{--c:var(--gold);color:#2a120d}
 .colunas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0;text-align:left}
 .col{background:#0005;border-radius:12px;padding:10px;border:2px solid}
 .col.A{border-color:#e9b43c}.col.B{border-color:#e2442b}
-.col h3{margin:0 0 6px;font-family:"Alfa Slab One";font-weight:400;font-size:17px}
+.col h3{margin:0 0 6px;font-family:"IM Fell English SC";font-weight:400;font-size:17px}
 .col p{margin:3px 0;color:var(--bone)}
 .col .vago{color:#ffffff55}
 .aviso{color:var(--gold)!important;font-weight:700}
@@ -182,25 +182,69 @@ body.morte .app{filter:sepia(.85) saturate(.55) brightness(.6);transition:filter
 .toast.sinal{background:#1b2c3a;color:#dbeefa;border:2px solid #8fb3c8}
 .falas{display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .falas button{font-size:14px}
-.box h3{font-family:"Alfa Slab One";font-weight:400;margin:14px 0 6px;font-size:18px}
+.box h3{font-family:"IM Fell English SC";font-weight:400;margin:14px 0 6px;font-size:18px}
 .peq{font-size:13px;color:var(--dim)}
 @media(max-width:420px){.plq{max-width:92px;font-size:12px}.codigo{font-size:36px}}
+
+.ov.loja{inset:0 0 calc(var(--cw)*1.05) 0;background:#0b0403cc;padding:10px}
+.ov.loja .box{padding:16px;max-height:100%;overflow:auto}
+.ov.loja .box h2{font-size:26px}
+.habs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0;text-align:left}
+.hab{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:8px 10px;border-radius:10px;border:2px solid #ffffff26;background:#00000040;color:var(--bone);font:inherit;cursor:pointer;min-height:44px;text-align:left}
+.hab:hover:not(:disabled){border-color:var(--gold)}.hab:focus-visible{outline:3px solid var(--gold)}
+.hab:disabled{opacity:.4;cursor:default}
+.hab b{font-family:"IM Fell English SC";font-weight:400;font-size:15px;line-height:1.15}
+.hab .cus{color:var(--gold);font-weight:700;white-space:nowrap}.hab .cus{display:flex;align-items:center;gap:4px}.hab .cus::before{content:'';width:11px;height:11px;border-radius:50%;background:radial-gradient(circle,#fff 0 22%,var(--red) 24% 60%,#fff 62% 70%,var(--red) 72%)}
+.hab small{grid-column:1/-1;color:var(--dim);font-size:13px;line-height:1.3}
+.efs{display:flex;gap:4px;flex-wrap:wrap}.efs span{font-size:12px;padding:2px 8px;border-radius:6px;background:#8e1f1a;color:#fff;font-weight:700}
+.mk{position:relative;display:inline-block}.mk em{position:absolute;left:50%;bottom:-3px;translate:-50% 0;font-style:normal;font-size:9px;font-weight:700;padding:0 3px;border-radius:3px;line-height:1.3}
+.mk.mv em{background:#7ed13a;color:#111}.mk.mo em{background:var(--bone);color:#2a120d}
+.copo .mk{width:100%;height:100%}.copo .mk em{font-size:12px}
+.visto{display:inline-block;width:26px;margin-right:4px;outline:2px solid #8fb3c8;border-radius:3px}
+.toast.fx{background:var(--gold);color:#2a120d;font-family:"IM Fell English SC";font-weight:400;font-size:20px;top:40%;animation:grito .5s}
+
+.lugar .bubble.baixo{bottom:auto;top:calc(100% + 2px);transform-origin:50% 0}
+
+/* visual sombrio v5 */
+h1,h2,.rname,.pote b,.vale,.hab b,.toast,.bubble.big,.banner h2{font-family:"IM Fell English SC",Georgia,serif!important;font-weight:400;letter-spacing:.02em}
+.top h1 b{color:#c0262c}
+.bubble{background:#e9dcc0;border:1px solid #6b4a1f;border-radius:4px 4px 4px 0;color:#1e0c08}
+.bubble.big{color:#7d1015;font-size:clamp(19px,5vw,25px)}
+button.b.hot{background:linear-gradient(#741519,#3a0709);border-radius:3px;box-shadow:inset 0 0 0 1px #c9952f,inset 0 0 0 3px #3a0709,inset 0 0 0 4px #c9952f66;color:#f0d9a0;font-family:"IM Fell English SC",Georgia,serif;font-size:17px;letter-spacing:.05em;text-shadow:0 1px 0 #000}
+button.b.hot:hover{filter:drop-shadow(0 3px 0 #0008) brightness(1.18)}
+button.b.ok{--c:#e2d3b0;color:#1e0c08}button.b.ok:hover{--c:#f0e4c6}
+.mesa{box-shadow:inset 0 0 60px #000d,0 10px 30px #000a}
+.banner{border-color:#c9952f;border-radius:6px;background:#0e0604f0}
+.box{border-radius:8px;border-color:#c9952f55}
+.tag{border-radius:2px;background:#c9952f}
+.corsel{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;margin:8px 0}
+.corsel button{padding:0;border:0;background:none;cursor:pointer;border-radius:3px;aspect-ratio:2/3}
+.corsel button svg{width:100%;height:100%;display:block}
+.corsel button:hover,.corsel button:focus-visible{outline:2px solid #c9952f}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs>
-<radialGradient id="gOro" cx=".4" cy=".35"><stop offset="0" stop-color="#fff1b0"/><stop offset=".55" stop-color="#f2c230"/><stop offset="1" stop-color="#b8780a"/></radialGradient>
-<linearGradient id="gCopa" x1="0" x2="1"><stop offset="0" stop-color="#b8780a"/><stop offset=".35" stop-color="#ffe27a"/><stop offset="1" stop-color="#c98a0e"/></linearGradient>
-<linearGradient id="gLam" x1="0" x2="1"><stop offset="0" stop-color="#6d8fc4"/><stop offset=".5" stop-color="#dce8f8"/><stop offset="1" stop-color="#5a7db5"/></linearGradient>
-<linearGradient id="gBas" x1="0" x2="1"><stop offset="0" stop-color="#2f6b2a"/><stop offset=".45" stop-color="#7cc25e"/><stop offset="1" stop-color="#2a5a24"/></linearGradient>
-<symbol id="s-oros" viewBox="-20 -20 40 40"><circle r="18.5" fill="url(#gOro)" stroke="#1a1a1a" stroke-width="1.5"/><circle r="15" fill="none" stroke="#b5161b" stroke-width="1.3" stroke-dasharray="2.2 1.8"/><circle r="10" fill="#f6d35a" stroke="#1a1a1a" stroke-width="1.1"/><path d="M0-9.5V-5M0 9.5V5M-9.5 0H-5M9.5 0H5M-6.7-6.7L-3.6-3.6M6.7 6.7L3.6 3.6M-6.7 6.7L-3.6 3.6M6.7-6.7L3.6-3.6" stroke="#b5161b" stroke-width="1.4"/><circle r="3.6" fill="#d6301f" stroke="#1a1a1a" stroke-width="1"/></symbol>
-<symbol id="s-copas" viewBox="-20 -20 40 40"><g stroke="#1a1a1a" stroke-width="1.4" stroke-linejoin="round"><path d="M-14.5-18H14.5Q15.5-3 4 2.5Q2 4.5 2 7.5H-2Q-2 4.5-4 2.5Q-15.5-3-14.5-18Z" fill="url(#gCopa)"/><path d="M-14.6-18H14.6L14.4-13.5H-14.4Z" fill="#d6301f"/><ellipse cy="-5" rx="3.2" ry="4" fill="#2c5aa0"/><rect x="-2.2" y="7" width="4.4" height="5" fill="#f2c230"/><ellipse cy="9.5" rx="4.5" ry="2" fill="#d6301f"/><path d="M-11 18.5Q-10 12.5 0 12Q10 12.5 11 18.5Z" fill="url(#gCopa)"/></g></symbol>
-<symbol id="s-espadas" viewBox="-10 -40 20 80"><g stroke="#1a1a1a" stroke-width="1.2" stroke-linejoin="round"><path d="M0-39L3.6-31V13H-3.6V-31Z" fill="url(#gLam)"/><path d="M0-30V11" stroke="#2c5aa0" stroke-width=".9"/><path d="M-9.5 15Q-9.5 19-5.5 18H5.5Q9.5 19 9.5 15Q9.5 11.5 6 13H-6Q-9.5 11.5-9.5 15Z" fill="#f2c230"/><rect x="-2.3" y="18" width="4.6" height="12" fill="#d6301f"/><path d="M-2.3 21H2.3M-2.3 24H2.3M-2.3 27H2.3" stroke-width=".7"/><circle cy="33" r="3.6" fill="#f2c230"/></g></symbol>
-<symbol id="s-bastos" viewBox="-10 -40 20 80"><g stroke="#1a1a1a" stroke-width="1.2" stroke-linejoin="round"><path d="M-2.6 38Q-4.6 10-6.8-18Q-8-36 0-37Q8-36 6.8-18Q4.6 10 2.6 38Z" fill="url(#gBas)"/><path d="M5.5-14Q11-17 12-23Q6-22.5 5.3-18Z" fill="#3d8a3a"/><path d="M-5.3 2Q-11 0-12.5-6Q-6.5-5.5-5.6-2Z" fill="#3d8a3a"/><ellipse cx="-2.2" cy="-24" rx="1.8" ry="2.4" fill="#7a4a1f"/><ellipse cx="2.4" cy="-8" rx="1.6" ry="2.2" fill="#7a4a1f"/><ellipse cx="-1.6" cy="12" rx="1.4" ry="2" fill="#7a4a1f"/><path d="M-3.4 30H3.4" stroke="#d6301f" stroke-width="2.4"/></g></symbol>
-<pattern id="pt" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#2c4f94"/><circle cx="6" cy="6" r="3.2" fill="#d6301f"/><circle cx="0" cy="0" r="1.6" fill="#f2c230"/><circle cx="12" cy="12" r="1.6" fill="#f2c230"/></pattern>
-<radialGradient id="gPapel" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#fdf8ec"/><stop offset="1" stop-color="#ecdcb8"/></radialGradient>
-<symbol id="verso" viewBox="0 0 100 150"><rect x="1" y="1" width="98" height="148" rx="9" fill="#fbf6e9" stroke="#c9b48a"/><rect x="6" y="6" width="88" height="138" rx="5" fill="url(#pt)" stroke="#1a1a1a" stroke-width="1.5"/><rect x="11" y="11" width="78" height="128" rx="4" fill="none" stroke="#f2c230" stroke-width="2"/><ellipse cx="50" cy="75" rx="20" ry="26" fill="#fbf6e9" stroke="#1a1a1a" stroke-width="1.5"/><use href="#s-oros" x="36" y="61" width="28" height="28"/></symbol>
+<radialGradient id="gOro" cx=".38" cy=".32"><stop offset="0" stop-color="#f6dd8e"/><stop offset=".5" stop-color="#c9952f"/><stop offset="1" stop-color="#6b4510"/></radialGradient>
+<radialGradient id="gOro2" cx=".6" cy=".65"><stop offset="0" stop-color="#e2b850"/><stop offset="1" stop-color="#7a5012"/></radialGradient>
+<linearGradient id="gCopa" x1="0" x2="1"><stop offset="0" stop-color="#6b4510"/><stop offset=".32" stop-color="#f0cf7a"/><stop offset=".6" stop-color="#b8862b"/><stop offset="1" stop-color="#4a2e08"/></linearGradient>
+<linearGradient id="gLam" x1="0" x2="1"><stop offset="0" stop-color="#2c3644"/><stop offset=".45" stop-color="#d7dde4"/><stop offset=".55" stop-color="#8d99a8"/><stop offset="1" stop-color="#1e2631"/></linearGradient>
+<linearGradient id="gBas" x1="0" x2="1"><stop offset="0" stop-color="#24140a"/><stop offset=".4" stop-color="#8a5a30"/><stop offset=".7" stop-color="#5a3519"/><stop offset="1" stop-color="#1c0f07"/></linearGradient>
+<radialGradient id="gPapel" cx=".5" cy=".42" r=".78"><stop offset="0" stop-color="#f4ead0"/><stop offset=".62" stop-color="#e6d3a6"/><stop offset="1" stop-color="#bf9c5e"/></radialGradient>
+<radialGradient id="gBorda" cx=".5" cy=".5" r=".72"><stop offset=".72" stop-color="#4a2a0a" stop-opacity="0"/><stop offset="1" stop-color="#3a1e06" stop-opacity=".45"/></radialGradient>
+<radialGradient id="gFundo" cx=".5" cy=".4" r=".75"><stop offset="0" stop-color="#5a3824"/><stop offset=".6" stop-color="#2a170e"/><stop offset="1" stop-color="#0c0604"/></radialGradient>
+<radialGradient id="gBrilho"><stop offset="0" stop-color="#ff5a2a" stop-opacity=".9"/><stop offset="1" stop-color="#ff5a2a" stop-opacity="0"/></radialGradient>
+<pattern id="pManchas" width="47" height="61" patternUnits="userSpaceOnUse"><g fill="#6b4a1f"><circle cx="8" cy="12" r="3.2" opacity=".07"/><circle cx="31" cy="7" r="1.2" opacity=".12"/><circle cx="40" cy="38" r="5" opacity=".05"/><circle cx="17" cy="47" r="1.6" opacity=".1"/><circle cx="24" cy="28" r=".7" opacity=".18"/><circle cx="4" cy="33" r=".9" opacity=".15"/><circle cx="36" cy="55" r="2.2" opacity=".07"/><circle cx="44" cy="20" r=".6" opacity=".2"/></g></pattern>
+<symbol id="s-oros" viewBox="-20 -20 40 40"><circle r="18.6" fill="url(#gOro)" stroke="#120a06" stroke-width="1.6"/><circle r="16.9" fill="none" stroke="#4a2e08" stroke-width="1.5" stroke-dasharray=".1 2.3" stroke-linecap="round"/><circle r="15.2" fill="none" stroke="#4a2e08" stroke-width=".9"/><circle r="11.2" fill="url(#gOro2)" stroke="#120a06" stroke-width="1"/><path d="M0.00 -9.50L1.45 -3.51L6.72 -6.72L3.51 -1.45L9.50 0.00L3.51 1.45L6.72 6.72L1.45 3.51L0.00 9.50L-1.45 3.51L-6.72 6.72L-3.51 1.45L-9.50 0.00L-3.51 -1.45L-6.72 -6.72L-1.45 -3.51Z" fill="#6e0f13" stroke="#120a06" stroke-width=".7" stroke-linejoin="round"/><circle r="2.4" fill="#e8c062" stroke="#120a06" stroke-width=".6"/><path d="M13.5-11A18 18 0 0 1-11 13.5A15.5 15.5 0 0 0 13.5-11Z" fill="#000" opacity=".25"/></symbol>
+<symbol id="s-copas" viewBox="-20 -20 40 40"><g stroke="#120a06" stroke-width="1.3" stroke-linejoin="round"><path d="M-13.5-17H13.5Q14-4 3.6 1.6Q1.9 3.2 1.9 6.5H-1.9Q-1.9 3.2-3.6 1.6Q-14-4-13.5-17Z" fill="url(#gCopa)"/><path d="M-12.6-11.5H12.6" stroke="#4a2e08" stroke-width="1.1" fill="none"/><path d="M-12-9H12" stroke="#4a2e08" stroke-width="1.6" stroke-dasharray=".1 2" stroke-linecap="round" fill="none"/><ellipse cy="-4" rx="2.6" ry="3.3" fill="#6e0f13"/><ellipse cy="-17" rx="13.5" ry="2.6" fill="#3a0508"/><path d="M8.5-15.6Q9.6-11 8.6-8.5Q7.4-11 8.5-15.6Z" fill="#7d1015" stroke-width=".6"/><rect x="-2.1" y="6" width="4.2" height="6.5" fill="url(#gCopa)"/><ellipse cy="9.2" rx="4" ry="1.9" fill="url(#gOro)"/><path d="M-11.5 18.6Q-10.5 13 0 12.4Q10.5 13 11.5 18.6Z" fill="url(#gCopa)"/></g><path d="M4-16.5H13.4Q13.8-4 3.6 1.6Q8.5-6 4-16.5Z" fill="#000" opacity=".22"/></symbol>
+<symbol id="s-espadas" viewBox="-10 -40 20 80"><g stroke="#120a06" stroke-width="1.1" stroke-linejoin="round"><path d="M0-39.5L3.4-32V12.5H-3.4V-32Z" fill="url(#gLam)"/><path d="M0-31V10.5" stroke="#1a222c" stroke-width=".8"/><path d="M-9.6 13Q-9.4 17-5.2 15.8H5.2Q9.4 17 9.6 13Q9.2 10.6 6 12.4H-6Q-9.2 10.6-9.6 13Z" fill="url(#gOro)"/><circle cx="-9.2" cy="12.6" r="1.2" fill="url(#gOro)"/><circle cx="9.2" cy="12.6" r="1.2" fill="url(#gOro)"/><rect x="-2.2" y="15.8" width="4.4" height="13" fill="#2a1a10"/><path d="M-2.2 18.5L2.2 20.5M-2.2 21.5L2.2 23.5M-2.2 24.5L2.2 26.5" stroke="#8a6a44" stroke-width=".7"/><circle cy="32" r="3.5" fill="url(#gOro)"/><circle cy="32" r="1.2" fill="#6e0f13" stroke-width=".5"/></g></symbol>
+<symbol id="s-bastos" viewBox="-10 -40 20 80"><g stroke="#120a06" stroke-width="1.1" stroke-linejoin="round"><path d="M5.6-13L10.2-17.6Q12-16.4 10.8-14.6L6.2-9.6Z" fill="url(#gBas)"/><path d="M-5.4 1.5L-10.4-1.8Q-12 0-10.6 1.6L-5.2 5.4Z" fill="url(#gBas)"/><path d="M-2.5 38Q-4.2 12-6.8-16Q-8.2-35.5 0-37.2Q8.2-35.5 6.8-16Q4.2 12 2.5 38Z" fill="url(#gBas)"/><path d="M-3.8-30Q-2.6-20-3.6-8M2.4-26Q3.6-14 2-2M-1.4 6Q-0.6 18-1.2 30" fill="none" stroke="#1c0f07" stroke-width=".6" opacity=".7"/><ellipse cx="-2.6" cy="-23" rx="2" ry="2.6" fill="#1c0f07" stroke="#a87a48" stroke-width=".6"/><ellipse cx="2.4" cy="-6" rx="1.7" ry="2.2" fill="#1c0f07" stroke="#a87a48" stroke-width=".6"/><ellipse cx="-1.6" cy="13" rx="1.4" ry="1.9" fill="#1c0f07" stroke="#a87a48" stroke-width=".6"/><path d="M-3.6 28.5H3.6V31.5H-3.6Z" fill="#3a3632"/><circle cx="-1.6" cy="30" r=".5" fill="#9a948c" stroke="none"/><circle cx="1.6" cy="30" r=".5" fill="#9a948c" stroke="none"/></g></symbol>
+<pattern id="pt" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#3a0c0e"/><path d="M0 0H9M0 0V9" stroke="#b8862b" stroke-width=".6" opacity=".45"/><circle cx="4.5" cy="4.5" r=".9" fill="#b8862b" opacity=".55"/></pattern>
+<g id="caveira"><path d="M-8 2Q-9-10 0-10Q9-10 8 2Q7 6 5 7V11H-5V7Q-7 6-8 2Z" fill="#e6dabd" stroke="#120a06" stroke-width="1.2" stroke-linejoin="round"/><path d="M4-9Q9-6 8 2Q7 6 5 7V11H2Q7 2 4-9Z" fill="#000" opacity=".22"/><ellipse cx="-3.4" cy="-1" rx="2.7" ry="3" fill="#120a06"/><ellipse cx="3.4" cy="-1" rx="2.7" ry="3" fill="#120a06"/><circle cx="-3.2" cy="-.6" r=".9" fill="#ff5a2a"/><circle cx="3.6" cy="-.6" r=".9" fill="#ff5a2a"/><path d="M0 2.6L-1.4 5.2H1.4Z" fill="#120a06"/><path d="M-5 8.6H5M-3 7V11M-1 7V11M1 7V11M3 7V11" stroke="#120a06" stroke-width=".6"/></g>
+<g id="bobo"><g stroke="#120a06" stroke-width="1" stroke-linejoin="round"><path d="M-9-6Q-14-20-25-21Q-17-15-12-3Z" fill="#7d1015"/><path d="M9-6Q14-20 25-21Q17-15 12-3Z" fill="#3a1d5a"/><path d="M-6-8Q0-30 6-8Z" fill="#c9952f"/><path d="M-11-5Q0-12 11-5V-1Q0-8-11-1Z" fill="#c9952f"/><circle cx="-25" cy="-21" r="2.4" fill="url(#gOro)"/><circle cx="25" cy="-21" r="2.4" fill="url(#gOro)"/><circle cx="0" cy="-29" r="2.4" fill="url(#gOro)"/></g><use href="#caveira" y="1"/></g>
+<symbol id="verso" viewBox="0 0 100 150"><rect x="1" y="1" width="98" height="148" rx="6" fill="#1e0607" stroke="#120a06" stroke-width="1.4"/><rect x="6" y="6" width="88" height="138" rx="2" fill="url(#pt)"/><rect x="6" y="6" width="88" height="138" rx="2" fill="none" stroke="#b8862b" stroke-width="1.3"/><rect x="9" y="9" width="82" height="132" rx="1" fill="none" stroke="#b8862b" stroke-width=".5"/><path d="M6 2.5L9.5 6L6 9.5L2.5 6ZM94 2.5L97.5 6L94 9.5L90.5 6ZM6 140.5L9.5 144L6 147.5L2.5 144ZM94 140.5L97.5 144L94 147.5L90.5 144Z" fill="#b8862b"/><ellipse cx="50" cy="75" rx="24" ry="33" fill="#0c0405" stroke="#b8862b" stroke-width="1.5"/><ellipse cx="50" cy="75" rx="20.5" ry="29.5" fill="none" stroke="#b8862b" stroke-width=".5"/><g stroke="#120a06" stroke-width="1" fill="#e6dabd"><path d="M36 92L64 58M36 58L64 92" stroke="#e6dabd" stroke-width="3.4" stroke-linecap="round"/><circle cx="35" cy="57" r="2.4"/><circle cx="37.5" cy="55.5" r="2.4"/><circle cx="65" cy="57" r="2.4"/><circle cx="62.5" cy="55.5" r="2.4"/><circle cx="35" cy="93" r="2.4"/><circle cx="37.5" cy="94.5" r="2.4"/><circle cx="65" cy="93" r="2.4"/><circle cx="62.5" cy="94.5" r="2.4"/></g><use href="#caveira" transform="translate(50 74) scale(1.55)"/><path d="M50 108L52 112L50 116L48 112Z" fill="#b8862b"/><path d="M50 34L52 38L50 42L48 38Z" fill="#b8862b"/></symbol>
+<pattern id="pBarba" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".55" fill="#1c1008" opacity=".5"/><circle cx="3" cy="3" r=".45" fill="#1c1008" opacity=".4"/></pattern>
 </defs>
 </svg>
 <div class="app">
@@ -242,11 +286,11 @@ function envPts(cs){let best=-1;for(const s of SUITS){const v=cs.filter(c=>c.s==
 const temFlor=cs=>cs.every(c=>c.s===cs[0].s);
 const florPts=cs=>20+cs.reduce((a,c)=>a+ev(c.n),0);
 function baralho(){const d=[];for(const s of SUITS)for(const n of [1,2,3,4,5,6,7,10,11,12])d.push({n,s});for(let i=d.length-1;i>0;i--){const j=rnd()*(i+1)|0;[d[i],d[j]]=[d[j],d[i]]}return d}
-const nome=c=>`${FIG[c.n]||c.n} de ${SN[c.s]}`;
+const nome=c=>c.cor&&!c.n?'Coringa':`${FIG[c.n]||c.n} de ${SN[c.s]}${c.cor?' (coringa)':''}`;
 
 // ---------- Arte das cartas (baralho espanhol) ----------
-const ROUPA={oros:['#2c5aa0','#f2c230'],copas:['#d6301f','#f2c230'],espadas:['#2c5aa0','#d6301f'],bastos:['#3d8a3a','#d6301f']};
-const TINTA={oros:'#9a6a00',copas:'#b5161b',espadas:'#1f4a8c',bastos:'#2f6b2a'};
+const ROUPA={oros:['#7a5312','#2a1c0c'],copas:['#7d1418','#2a0a0c'],espadas:['#25406a','#121c2e'],bastos:['#2f5228','#14220f']};
+const TINTA={oros:'#7a4f0a',copas:'#7d1015',espadas:'#1d2f4a',bastos:'#23421f'};
 const longo=s=>s==='espadas'||s==='bastos';
 const PR={1:[[50,75,58]],2:[[50,44,30],[50,106,30]],3:[[50,36,27],[50,75,27],[50,114,27]],4:[[32,46,26],[68,46,26],[32,104,26],[68,104,26]],
  5:[[32,40,24],[68,40,24],[50,75,24],[32,110,24],[68,110,24]],6:[[32,38,23],[68,38,23],[32,75,23],[68,75,23],[32,112,23],[68,112,23]],
@@ -260,60 +304,87 @@ function simb(s,x,y,t,r=0){ // t = tamanho (diâmetro ou comprimento)
  if(longo(s))return `<use href="#s-${s}" x="${x-t/8}" y="${y-t/2}" width="${t/4}" height="${t}"${r?` transform="rotate(${r} ${x} ${y})"`:''}/>`;
  return `<use href="#s-${s}" x="${x-t/2}" y="${y-t/2}" width="${t}" height="${t}"/>`;
 }
+const K='#120a06',OURO='#c9952f';
+const cav=(x,y,e=1)=>`<use href="#caveira" transform="translate(${x} ${y}) scale(${e})"/>`;
+const capuz=(cx,cy,cor)=>`<path d="M${cx-11} ${cy+4}Q${cx-11} ${cy-16} ${cx} ${cy-19}Q${cx+11} ${cy-16} ${cx+11} ${cy+4}Q${cx+11} ${cy+12} ${cx+7} ${cy+14}H${cx-7}Q${cx-11} ${cy+12} ${cx-11} ${cy+4}Z" fill="${cor}"/><path d="M${cx} ${cy-19}Q${cx+5} ${cy-26} ${cx+11} ${cy-23}Q${cx+6} ${cy-21} ${cx+4} ${cy-16}Z" fill="${cor}"/><ellipse cx="${cx}" cy="${cy+1}" rx="6.8" ry="8.2" fill="${K}"/><circle cx="${cx-2.6}" cy="${cy}" r="3.4" fill="url(#gBrilho)" stroke="none"/><circle cx="${cx+2.6}" cy="${cy}" r="3.4" fill="url(#gBrilho)" stroke="none"/><circle cx="${cx-2.6}" cy="${cy}" r="1.1" fill="#ffb070" stroke="none"/><circle cx="${cx+2.6}" cy="${cy}" r="1.1" fill="#ffb070" stroke="none"/>`;
 function figura(c){
  const[a,b]=ROUPA[c.s],s=c.s,L=longo(s);
- let h=`<g stroke="#1a1a1a" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round">`;
- const rosto=(cx,cy)=>`<circle cx="${cx}" cy="${cy}" r="8.5" fill="#f4cfa6"/><circle cx="${cx-3}" cy="${cy-1}" r=".9" fill="#1a1a1a" stroke="none"/><circle cx="${cx+3}" cy="${cy-1}" r=".9" fill="#1a1a1a" stroke="none"/><path d="M${cx-2.5} ${cy+4}Q${cx} ${cy+5.5} ${cx+2.5} ${cy+4}" fill="none" stroke-width="1"/>`;
- if(c.n===10){ // Sota: pajem em pé
-  h+=`<rect x="41" y="98" width="7.5" height="28" fill="${b}"/><rect x="51.5" y="98" width="7.5" height="28" fill="${b}"/>
-  <path d="M37 126H49V131H35Z M51 126H63L65 131H51Z" fill="#1a1a1a"/>
-  <path d="M35 104L39 62Q50 56 61 62L65 104Q50 99 35 104Z" fill="${a}"/>
-  <path d="M38 80H62V85H38Z" fill="${b}"/><path d="M50 62V104" fill="none" stroke-dasharray="1 3"/>
-  <path d="M42 61L50 69L58 61Q50 57 42 61Z" fill="#fff"/>
-  <path d="M39 64L31 86L36 88L42 72Z" fill="${a}"/><path d="M61 64L68 82L64 85L58 72Z" fill="${a}"/>
-  ${rosto(50,49)}<path d="M41 48Q41 39 50 39Q59 39 59 48Q56 44 50 44Q44 44 41 48Z" fill="#8a5a2b"/>
-  <path d="M38 42Q50 30 62 42Q50 38 38 42Z" fill="${b}"/><path d="M58 38Q70 28 66 21Q63 32 55 36Z" fill="#fff"/>`;
+ let h=`<g stroke="${K}" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round">`;
+ if(c.n===10){ // Sota: encapuzado
+  h+=`<path d="M33 131L38 66Q50 58 62 66L67 131Z" fill="${a}"/>
+  <path d="M44 70L41 129M50 68V130M56 70L59 129" fill="none" stroke-width=".7" opacity=".55"/>
+  <path d="M33 131H67" stroke="${OURO}" stroke-width="1.6"/>
+  <path d="M38 86H62V91H38Z" fill="${b}"/><rect x="47.5" y="85.5" width="5" height="6" fill="url(#gOro)" stroke-width=".7"/>
+  <path d="M38 68L30 90L35 92L42 74Z" fill="${b}"/><path d="M62 68L69 86L65 89L58 74Z" fill="${b}"/>
+  <circle cx="33" cy="91" r="2.6" fill="#e6dabd"/><circle cx="67" cy="87.5" r="2.6" fill="#e6dabd"/>
+  ${capuz(50,52,b)}`;
   h+='</g>'+(L?simb(s,68,72,64,-8):simb(s,31,90,20));
  }
- else if(c.n===11){ // Cavalo: cavaleiro montado
-  h+=`<path d="M24 98Q14 104 16 118Q22 108 27 104Z" fill="#6b4220"/>
-  <path d="M30 112V130M39 114V131M60 114V131M68 111V129" stroke="#6b4220" stroke-width="4.5"/>
-  <path d="M28 132H34M37 133H43M58 133H64M66 131H72" stroke-width="2.5"/>
-  <ellipse cx="48" cy="104" rx="25" ry="12" fill="#b9814a"/>
-  <path d="M64 98Q70 80 79 74L88 80Q86 86 81 87Q76 96 73 108Z" fill="#b9814a"/><path d="M66 92Q70 80 78 74L75 72Q66 78 63 92Z" fill="#6b4220"/>
-  <circle cx="82" cy="78" r=".9" fill="#1a1a1a" stroke="none"/>
-  <path d="M33 94H61L59 114H35Z" fill="${a}"/><path d="M33 94H61" stroke="${b}" stroke-width="3"/>
-  <path d="M40 96L43 66Q50 60 57 66L60 96Z" fill="${b}"/><path d="M50 66V96" fill="none" stroke-dasharray="1 3"/>
-  <path d="M43 70L35 82L39 85L46 76Z" fill="${b}"/>
-  ${rosto(50,53)}<path d="M38 47Q50 41 62 47Q50 44 38 47Z" fill="${a}"/><path d="M42 46Q42 34 50 34Q58 34 58 46Z" fill="${a}"/>`;
+ else if(c.n===11){ // Cavalo: cavaleiro encapuzado em cavalo negro
+  h+=`<path d="M25 98Q12 103 15 121Q18 112 22 110Q20 106 28 104Z" fill="#0a0604"/>
+  <path d="M30 112V130M39 114V131M60 114V131M68 111V129" stroke="#1d1510" stroke-width="4.6"/>
+  <path d="M28 132H34M37 133H43M58 133H64M66 131H72" stroke-width="2.6"/>
+  <ellipse cx="48" cy="104" rx="25" ry="12" fill="#1d1510"/>
+  <path d="M30 100Q48 94 66 100" fill="none" stroke="#5a4330" stroke-width=".8"/>
+  <path d="M64 98Q70 80 79 74L88 80Q86 86 81 87Q76 96 73 108Z" fill="#1d1510"/>
+  <path d="M66 94Q66 80 77 72L73 69Q62 74 61 92Z" fill="#0a0604"/><path d="M73 69L71 64L76 70M69 72L65 68L71 75" fill="none" stroke="#0a0604" stroke-width="1.4"/>
+  <circle cx="82" cy="78" r="4" fill="url(#gBrilho)" stroke="none"/><circle cx="82" cy="78" r="1.2" fill="#ffb070" stroke="none"/>
+  <path d="M33 94H61L59 114H35Z" fill="${a}"/><path d="M33 94H61M35 114H59" stroke="${OURO}" stroke-width="1.4"/>
+  <path d="M40 96L43 66Q50 60 57 66L60 96Z" fill="${b}"/>
+  <path d="M43 70L35 82L39 85L46 76Z" fill="${b}"/><circle cx="35.5" cy="82.5" r="2.4" fill="#e6dabd"/>
+  ${capuz(50,52,a)}`;
   h+='</g>'+(L?simb(s,62,62,56,10):simb(s,33,78,20));
  }
- else{ // Rei: manto longo, coroa, barba
-  h+=`<path d="M32 130L37 64Q50 57 63 64L68 130Z" fill="${a}"/>
-  <path d="M35 66Q27 100 30 130H38L40 70Z" fill="${b}"/><path d="M65 66Q73 100 70 130H62L60 70Z" fill="${b}"/>
-  <path d="M46 64H54V130H46Z" fill="#fbf6e9"/><path d="M50 72v1M50 84v1M50 96v1M50 108v1M50 120v1" stroke-width="2.2"/>
-  <path d="M32 130H68" stroke-width="2"/>
-  <path d="M40 64Q50 72 60 64Q50 60 40 64Z" fill="#fbf6e9"/>
-  ${rosto(50,48)}<path d="M41.5 50Q41 63 50 66Q59 63 58.5 50Q55 55 50 55Q45 55 41.5 50Z" fill="#d9d2c4"/>
-  <path d="M40 42L41 30L45.5 35.5L50 27L54.5 35.5L59 30L60 42Z" fill="#f2c230"/><circle cx="50" cy="36" r="1.6" fill="#d6301f"/>`;
-  h+='</g>'+(L?simb(s,69,74,66,-6):simb(s,30,88,21));
+ else{ // Rei: rei caveira
+  h+=`<circle cx="50" cy="44" r="17" fill="none" stroke="${OURO}" stroke-width=".8" stroke-dasharray="1 2.2" opacity=".7"/>
+  <path d="M30 131L36 66Q50 58 64 66L70 131Z" fill="${a}"/>
+  <path d="M34 68Q24 100 27 131H37L39 72Z" fill="${b}"/><path d="M66 68Q76 100 73 131H63L61 72Z" fill="${b}"/>
+  <path d="M45 66H55V131H45Z" fill="#160d08"/>
+  <path d="M50 76v.1M50 88v.1M50 100v.1M50 112v.1M50 124v.1" stroke="${OURO}" stroke-width="2.6"/>
+  <path d="M30 131H70" stroke="${OURO}" stroke-width="1.6"/><path d="M36 66L30 131M64 66L70 131" stroke="${OURO}" stroke-width="1" fill="none"/>
+  <path d="M36 66Q50 77 64 66Q58 60 50 62Q42 60 36 66Z" fill="#e6dabd"/>
+  <path d="M41 66v2.5M47 69v2.5M53 69v2.5M59 66v2.5" stroke-width="1.6"/>
+  ${cav(50,47,1.05)}
+  <path d="M40 38L41 25L45.5 31L50 22L54.5 31L59 25L60 38Z" fill="url(#gOro)"/><path d="M40 38H60" stroke-width="1.6"/>
+  <circle cx="41" cy="25" r="1.3" fill="url(#gOro)"/><circle cx="50" cy="22" r="1.3" fill="url(#gOro)"/><circle cx="59" cy="25" r="1.3" fill="url(#gOro)"/>
+  <circle cx="50" cy="33.5" r="2" fill="#6e0f13" stroke-width=".7"/>`;
+  h+='</g>'+(L?simb(s,69,74,66,-6):simb(s,30,88,21))+`<circle cx="${L?66:30}" cy="${L?92:98}" r="2.6" fill="#e6dabd" stroke="${K}" stroke-width="1"/>`;
  }
  return h;
 }
+const SELO={'1espadas':'I','1bastos':'II','7espadas':'III','7oros':'IV'};
+function moldura(g){ // linha interna com as "pausas" do baralho espanhol (pinta)
+ const xs=[[],[50],[41,59],[34,50,66]][g];let h='';
+ for(const y of[6,144]){let x0=6;for(const x of xs){h+=`M${x0} ${y}H${x-4}`;x0=x+4}h+=`M${x0} ${y}H94`}
+ return `<path d="${h}M6 6V144M94 6V144" fill="none" stroke="${K}" stroke-width="1.2"/><path d="M8.5 8.5H91.5V141.5H8.5Z" fill="none" stroke="${K}" stroke-width=".45" opacity=".7"/>`}
+const NUMS=[1,2,3,4,5,6,7,10,11,12],CORINGA_P=.08;
+function coringaSVG(){
+ const F=`font-family="'IM Fell English SC',Georgia,serif"`;
+ return `<svg viewBox="0 0 100 150" role="img" aria-label="Coringa"><rect x="1" y="1" width="98" height="148" rx="6" fill="#140a1c" stroke="#c9952f" stroke-width="1.6"/><rect x="6" y="6" width="88" height="138" rx="2" fill="url(#gFundo)" stroke="#c9952f" stroke-width="1"/><rect x="9" y="9" width="82" height="132" rx="1" fill="none" stroke="#7a3aa8" stroke-width=".8"/>
+ <g stroke="#c9952f" stroke-width=".5" opacity=".5">${Array.from({length:24},(_,i)=>{const a=i*Math.PI/12,r2=i%2?36:44;return `<path d="M${(50+Math.cos(a)*24).toFixed(1)} ${(68+Math.sin(a)*24).toFixed(1)}L${(50+Math.cos(a)*r2).toFixed(1)} ${(68+Math.sin(a)*r2).toFixed(1)}"/>`}).join('')}</g>
+ <use href="#bobo" transform="translate(50 72) scale(1.55)"/>
+ <text x="50" y="124" ${F} font-size="12" text-anchor="middle" fill="#f0d9a0" letter-spacing="1.5">CORINGA</text><text x="50" y="133" ${F} font-size="5.6" text-anchor="middle" fill="#b8a0d0">vale qualquer carta</text></svg>`}
+function seletorCoringa(){
+ return `<div class="corsel">${SUITS.map(s=>NUMS.map(n=>`<button data-cor="${n}-${s}" aria-label="${FIG[n]||n} de ${SN[s]}">${cartaSVG({n,s})}</button>`).join('')).join('')}</div>`}
+function corAuto(mao,c){const t=[];for(const s of SUITS)for(const n of NUMS)t.push({n,s});t.sort((a,b)=>power(b)-power(a));const f=t.find(x=>!mao.some(y=>y!==c&&y.n===x.n&&y.s===x.s))||t[0];c.n=f.n;c.s=f.s}
 function cartaSVG(c){
- const t=TINTA[c.s],g={oros:0,copas:1,espadas:2,bastos:3}[c.s];
- let h=`<svg viewBox="0 0 100 150" role="img" aria-label="${nome(c)}"><rect x="1" y="1" width="98" height="148" rx="9" fill="url(#gPapel)" stroke="#bda97f" stroke-width="1.5"/>
- <rect x="7" y="7" width="86" height="136" rx="3" fill="none" stroke="#1a1a1a" stroke-width="1.3"/>`;
- for(const x of [[],[50],[41,59],[35,50,65]][g])h+=`<rect x="${x-4}" y="5" width="8" height="4" fill="#fbf6e9"/><rect x="${x-4}" y="141" width="8" height="4" fill="#fbf6e9"/>`;
- h+=`<text x="10" y="26" font-family="Rye,serif" font-size="17" fill="${t}">${c.n}</text><text x="90" y="124" font-family="Rye,serif" font-size="17" fill="${t}" text-anchor="end" transform="rotate(180 ${c.n>9?80:85} 130)">${c.n}</text>`;
- if(c.n===1){
-  h+=`<g opacity=".35" stroke="${t}" stroke-width=".8">${Array.from({length:16},(_,i)=>{const a=i*Math.PI/8;return `<path d="M${50+Math.cos(a)*24} ${75+Math.sin(a)*24}L${50+Math.cos(a)*38} ${75+Math.sin(a)*38}"/>`}).join('')}</g>`;
-  const pr=c.s==='espadas'||c.s==='bastos';
-  h+= longo(c.s)?simb(c.s,50,75,120,0):simb(c.s,50,75,58);
-  if(pr)h+=`<path d="M26 118Q50 110 74 118L72 126Q50 118 28 126Z" fill="#d6301f" stroke="#1a1a1a" stroke-width="1"/>`;
+ if(c.cor&&!c.n)return coringaSVG();
+ const t=TINTA[c.s],g={oros:0,copas:1,espadas:2,bastos:3}[c.s],fig=c.n>=10,L=longo(c.s);
+ const F=`font-family="'IM Fell English SC',Georgia,serif"`;
+ const idx=`<text x="${c.n>9?13.5:12.5}" y="24" ${F} font-size="18" text-anchor="middle" fill="${t}" stroke="${t}" stroke-width=".4">${c.n}</text>${L?simb(c.s,12.5,35,14,0):simb(c.s,12.5,33,8.5)}`;
+ let h=`<svg viewBox="0 0 100 150" role="img" aria-label="${nome(c)}"><rect x="1" y="1" width="98" height="148" rx="6" fill="url(#gPapel)"/><rect x="1" y="1" width="98" height="148" rx="6" fill="url(#pManchas)"/><rect x="1" y="1" width="98" height="148" rx="6" fill="url(#gBorda)" stroke="#3a2612" stroke-width="1.4"/>${moldura(g)}`;
+ if(fig){h+=`<rect x="21" y="11" width="58" height="128" rx="2" fill="url(#gFundo)" stroke="${OURO}" stroke-width="1"/><rect x="23.5" y="13.5" width="53" height="123" fill="none" stroke="${OURO}" stroke-width=".4" opacity=".6"/>
+  <svg x="21" y="11" width="58" height="128" viewBox="21 11 58 128"><g transform="translate(50 76) scale(${c.n===11?.84:.92}) translate(${c.n===11?-54:-50} -76)">${figura(c)}</g></svg>`}
+ else if(c.n===1){
+  h+=`<g stroke="${K}" stroke-width=".6" opacity=".55">${Array.from({length:24},(_,i)=>{const a=i*Math.PI/12,r2=i%2?33:40;return `<path d="M${(50+Math.cos(a)*23).toFixed(1)} ${(75+Math.sin(a)*23).toFixed(1)}L${(50+Math.cos(a)*r2).toFixed(1)} ${(75+Math.sin(a)*r2).toFixed(1)}"/>`}).join('')}</g><circle cx="50" cy="75" r="21" fill="none" stroke="${K}" stroke-width=".5" opacity=".5"/>`;
+  h+= L?simb(c.s,50,72,116,0):simb(c.s,50,75,56);
+  if(L)h+=`<path d="M22 121Q50 112 78 121L76 131Q50 122 24 131Z" fill="#7d1015" stroke="${K}" stroke-width="1"/><path d="M22 121L16 124L20 127L24 131M78 121L84 124L80 127L76 131" fill="#5a0a0e" stroke="${K}" stroke-width="1"/><text x="50" y="128" ${F} font-size="7.5" text-anchor="middle" fill="#f0d9a0" letter-spacing="1">ANCHO</text>`;
  }
- else if(c.n<=7){if(longo(c.s))for(const[x,y,r,l]of PL[c.n])h+=simb(c.s,x,y,l,r);else for(const[x,y,d]of PR[c.n])h+=simb(c.s,x,y,d)}
- else h+=figura(c);
+ else{if(L)for(const[x,y,r,l]of PL[c.n])h+=simb(c.s,x,y,l,r);else for(const[x,y,d]of PR[c.n])h+=simb(c.s,x,y,d)}
+ h+=idx+`<g transform="rotate(180 50 75)">${idx}</g>`;
+ const sl=SELO[c.n+c.s];
+ if(c.cor)h+=`<rect x="2.5" y="2.5" width="95" height="145" rx="5" fill="none" stroke="#9a4ad8" stroke-width="3"/><g transform="translate(86 17)"><circle r="8" fill="#1e0f2a" stroke="#c9952f" stroke-width="1"/><use href="#bobo" transform="translate(0 2.5) scale(.26)"/></g>`;
+ else if(sl)h+=`<g transform="translate(86 17)"><path d="M0-7.2L2.4-6.6L4.8-5.2L6.6-3L7.2 0L6.6 3L4.9 5.3L2.4 6.8L0 7.2L-2.6 6.7L-4.9 5.1L-6.7 2.8L-7.1 0L-6.6-2.7L-5.1-5.1L-2.7-6.8Z" fill="#8a1015" stroke="#4a0508" stroke-width=".8"/><circle r="4.9" fill="none" stroke="#c0393e" stroke-width=".6"/><text y="2.3" ${F} font-size="6.4" text-anchor="middle" fill="#f0d9a0">${sl}</text></g>`;
  return h+'</svg>';
 }
 const verso=()=>`<svg viewBox="0 0 100 150"><use href="#verso" width="100" height="150"/></svg>`;
@@ -345,10 +416,23 @@ function decide(ws,maoT){
 // funções que valem tanto para o estado real (host) quanto para a vista (todos)
 function quem(h){if(h.env.pend)return{team:ot(tm(h.env.by))};if(h.truco.pend)return{team:ot(tm(h.truco.pend.by))};return{seat:h.turn}}
 function pode(h,s){if(!h||h.ended)return false;const q=quem(h);return q.team?tm(s)===q.team:q.seat===s}
-const podeEnv=(h,s)=>!h.env.done&&!h.env.pend&&h.tricks.length===1&&!h.tricks[0].cards[s]&&h.truco.val===1;
-function podeTruco(h,s){if(h.env.pend)return false;if(h.truco.pend)return h.truco.pend.val<4&&tm(h.truco.pend.by)!==tm(s);return h.truco.val<4&&h.truco.raiser!==tm(s)&&h.turn===s}
+const podeEnv=(h,s)=>!(h.ef&&h.ef.mordaca[tm(s)])&&!h.env.done&&!h.env.pend&&h.tricks.length===1&&!h.tricks[0].cards[s]&&h.truco.val===1;
+function podeTruco(h,s){if(h.env.pend||(h.ef&&h.ef.mordaca[tm(s)]))return false;if(h.truco.pend)return h.truco.pend.val<4&&tm(h.truco.pend.by)!==tm(s);return h.truco.val<4&&h.truco.raiser!==tm(s)&&h.turn===s}
+const preso=(h,s)=>!!(h.ef&&h.ef.cabresto[tm(s)]);
 function envOp(h){const c=h.env.calls;if(!c.length)return['envido','real','falta'];const l=c[c.length-1];if(l==='falta')return[];if(l==='real')return['falta'];
  return c.filter(x=>x==='envido').length<2?['envido','real','falta']:['real','falta']}
+
+// ---------- Moedas e habilidades ----------
+const HAB=[
+ {k:'espiar',n:'Espiar',c:60,alvo:1,d:'Vê uma carta do rival. Só você sabe.'},
+ {k:'mordaca',n:'Mordaça',c:120,alvo:1,d:'O time rival não pode cantar nada nesta mão.'},
+ {k:'cabresto',n:'Cabresto',c:120,alvo:1,d:'O time rival é obrigado a dizer quero pra tudo.'},
+ {k:'maonova',n:'Mão nova',c:80,alvo:0,d:'Troca suas 3 cartas por outras do baralho.'},
+ {k:'troca',n:'Troca forçada',c:140,alvo:1,d:'Troca a sua mão com a de um rival.'},
+ {k:'copo',n:'Copo marcado',c:70,alvo:0,d:'Descobre se um copo da bandeja é veneno. Só você sabe.'},
+ {k:'seguro',n:'Seguro',c:100,alvo:0,d:'Se seu time perder a mão trucada, ninguém bebe. Segredo até usar.'}];
+const FX={blefe:['Blefe insano',50],mentira:['Envido mentiroso',30],virada:['Virada',40],coragem:['Coragem',20],sobrevive:['Sobrevivente',25]};
+const MOEDAS0=150,LOJA_MS=30000;
 
 // ---------- Rede ----------
 const NET={papel:null,peer:null,conn:null,codigo:'',nome:'',status:'',conns:new Map(),saindo:false,tent:0};
@@ -409,13 +493,13 @@ function iniciar(){
  if(G||!lobbyOk())return;
  const A=L.jog.filter(x=>x.team==='A'),B=L.jog.filter(x=>x.team==='B'),n=L.modo,seats=[];
  for(let i=0;i<n/2;i++){seats.push({...A[i]});seats.push({...B[i]})}
- G={n,seats,chips:{A:120,B:120},copos:null,maoNext:rnd()*n|0,maoNo:0,fase:'jogo',castigo:null,over:null,log:[],placar:LS.get('tm-placar-'+NET.codigo,{A:0,B:0})};
+ G={n,seats,chips:{A:MOEDAS0,B:MOEDAS0},marcas:{},copos:null,maoNext:rnd()*n|0,maoNo:0,fase:'jogo',castigo:null,over:null,log:[],placar:LS.get('tm-placar-'+NET.codigo,{A:0,B:0})};
  novaBandeja();novaMao();
 }
-function revanche(){Object.assign(G,{chips:{A:120,B:120},maoNo:0,castigo:null,over:null,log:[]});novaBandeja();novaMao()}
-function novaBandeja(){const v=rnd()*6|0;G.copos=Array.from({length:6},(_,i)=>({veneno:i===v,bebido:false}))}
+function revanche(){Object.assign(G,{chips:{A:MOEDAS0,B:MOEDAS0},marcas:{},maoNo:0,castigo:null,over:null,log:[]});novaBandeja();novaMao()}
+function novaBandeja(){if(G)G.marcas={};const v=rnd()*6|0;G.copos=Array.from({length:6},(_,i)=>({veneno:i===v,bebido:false}))}
 const coposRest=()=>G.copos.filter(c=>!c.bebido).length;
-function pagar(de,para,amt,por){const a=Math.min(amt,G.chips[de]);G.chips[de]-=a;G.chips[para]+=a;log(`${nomeTime(para)} leva ${a} fichas (${por}).`);return a}
+function pagar(de,para,amt,por){const a=Math.min(amt,G.chips[de]);G.chips[de]-=a;G.chips[para]+=a;log(`${nomeTime(para)} leva ${a} moedas (${por}).`);return a}
 const nomeTime=t=>G.n===2?G.seats[t==='A'?0:1].nome:'Time '+TNOME[t];
 const quebrou=()=>G.chips.A<=0||G.chips.B<=0;
 const cur=()=>H.tricks[H.tricks.length-1];
@@ -423,22 +507,51 @@ let vooId=0,autoT=0;
 function novaMao(){
  const d=baralho(),n=G.n,mao=G.maoNext;G.maoNext=(mao+1)%n;G.maoNo++;
  H={mao,orig:[],hands:[],tricks:[{lead:mao,cards:Array(n).fill(null),w:null,ws:null}],turn:mao,
-  truco:{val:1,raiser:null,pend:null,resp:{A:null,B:null}},env:{done:false,pend:false,calls:[],by:null},ended:false,res:null,ante:5+5*Math.floor((G.maoNo-1)/5),voo:null,envRev:null};
+  truco:{val:1,raiser:null,pend:null,resp:{A:null,B:null}},env:{done:false,pend:false,calls:[],by:null},ended:false,res:null,ante:5+5*Math.floor((G.maoNo-1)/5),voo:null,envRev:null,
+  deck:d.slice(3*n),loja:{pronto:Array(n).fill(false),compras:[],fim:Date.now()+LOJA_MS},ef:{mordaca:{A:0,B:0},cabresto:{A:0,B:0},seguro:{A:0,B:0}},vistos:Array.from({length:n},()=>[])};
  for(let s=0;s<n;s++){H.orig[s]=d.slice(3*s,3*s+3);H.hands[s]=H.orig[s].slice()}
- G.fase='jogo';G.castigo=null;
+ G.fase='loja';G.castigo=null;
  log(`Mão ${G.maoNo} · aposta ${H.ante} · ${G.seats[mao].nome} é mão.`);
+ if(rnd()<CORINGA_P){const s=rnd()*n|0,i=rnd()*3|0,c={n:0,s:'',cor:true};H.hands[s][i]=c;H.orig[s][i]=c;log('Alguém tirou um coringa…')}
+ clearTimeout(lojaT);lojaT=setTimeout(fechaLoja,LOJA_MS);
+ transmitir();
+}
+function florInicio(){
+ const n=G.n,mao=H.mao;
  const fl={A:[],B:[]};for(let s=0;s<n;s++)if(temFlor(H.orig[s])){fl[tm(s)].push(florPts(H.orig[s]));setTimeout(()=>falaTodos(s,'Flor!',true),300+s*500)}
  if(fl.A.length||fl.B.length){
   H.env.done=true;let w,u;
   if(fl.A.length&&fl.B.length){const a=Math.max(...fl.A),b=Math.max(...fl.B);w=a>b?'A':b>a?'B':tm(mao);u=6;log(`Flor contra flor: ${TNOME.A} ${a}, ${TNOME.B} ${b}.`)}
   else{w=fl.A.length?'A':'B';u=3}
   pagar(ot(w),w,u*H.ante,`flor (${u})`);
-  if(quebrou())return fimJogo(null,'fichas');
+  if(quebrou()){fimJogo(null,'fichas');return true}
  }
+ return false;
+}
+let lojaT=0;
+function fechaLoja(){clearTimeout(lojaT);if(!H||G.fase!=='loja')return;
+ for(let s=0;s<G.n;s++)for(const c of H.hands[s])if(c.cor&&!c.n)corAuto(H.hands[s],c);
+ G.fase='jogo';if(florInicio())return;transmitir()}
+function facanha(T,k,s){const[nm,v]=FX[k];G.chips[T]+=v;const quem=s!=null?G.seats[s].nome:nomeTime(T);log(`${nm}! ${quem} ganha ${v} moedas.`);for(const p of G.seats)enviarPara(p.cid,{t:'fx',txt:`${nm}! +${v}`,quem})}
+function comprar(s,k,alvo){
+ const hb=HAB.find(x=>x.k===k),T=tm(s);if(!hb||H.loja.compras.includes(s)||H.loja.pronto[s])return;
+ if(G.chips[T]<=hb.c)return;
+ if(hb.alvo){alvo=+alvo;if(!(alvo>=0&&alvo<G.n)||tm(alvo)===T)alvo=(s+1)%G.n}
+ const nm=G.seats[s].nome;
+ if(k==='espiar'){const c=pick(H.hands[alvo]);H.vistos[s].push({alvo,c});log(`${nm} comprou uma habilidade secreta.`)}
+ else if(k==='mordaca'){H.ef.mordaca[tm(alvo)]=1;falaTodos(s,'Mordaça!',true)}
+ else if(k==='cabresto'){H.ef.cabresto[tm(alvo)]=1;falaTodos(s,'Cabresto!',true)}
+ else if(k==='maonova'){H.hands[s]=H.deck.splice(0,3);H.orig[s]=H.hands[s].slice();log(`${nm} pediu mão nova.`)}
+ else if(k==='troca'){[H.hands[s],H.hands[alvo]]=[H.hands[alvo],H.hands[s]];[H.orig[s],H.orig[alvo]]=[H.orig[alvo],H.orig[s]];H.vistos.forEach(v=>v.length=0);falaTodos(s,'Troca forçada!',true);log(`${nm} trocou de mão com ${G.seats[alvo].nome}.`)}
+ else if(k==='copo'){const m=G.marcas[s]||(G.marcas[s]=[]);const l=G.copos.map((c,i)=>i).filter(i=>!G.copos[i].bebido&&!m.some(x=>x.i===i));if(!l.length)return;const i=pick(l);m.push({i,v:G.copos[i].veneno});log(`${nm} comprou uma habilidade secreta.`)}
+ else if(k==='seguro'){H.ef.seguro[T]=1;log(`${nm} comprou uma habilidade secreta.`)}
+ G.chips[T]-=hb.c;H.loja.compras.push(s);H.loja.pronto[s]=true;
+ if(H.loja.pronto.every(Boolean))return fechaLoja();
  transmitir();
 }
 function hostAcao(s,a,arg){
  if(G.fase==='copo'&&a==='copo'&&G.castigo&&s===G.castigo.seat&&G.castigo.copo==null)return beber(+arg);
+ if(G.fase==='loja'&&H){if(a==='coringa'&&arg&&typeof arg==='object'){const c=H.hands[s].find(x=>x.cor&&!x.n),n=+arg.n,su=String(arg.s);if(c&&NUMS.includes(n)&&SUITS.includes(su)){c.n=n;c.s=su;transmitir()}return}if(a==='comprar'&&arg&&typeof arg==='object')return comprar(s,String(arg.k),arg.alvo);if(a==='pronto'){H.loja.pronto[s]=true;if(H.loja.pronto.every(Boolean))return fechaLoja();transmitir()}return}
  if(G.fase!=='jogo'||!H||H.ended||!pode(H,s))return;
  const q=quem(H),T=tm(s);
  if(a==='jogar'){
@@ -462,20 +575,20 @@ function hostAcao(s,a,arg){
  else if(a==='quero'){
   if(!q.team)return;falaTodos(s,'Quero!',false);
   if(H.env.pend)resolveEnv(true,s);
-  else{H.truco.val=H.truco.pend.val;H.truco.raiser=tm(H.truco.pend.by);H.truco.resp[T]=s;H.truco.pend=null;log(`Truco aceito: a mão vale ${H.truco.val}× (${H.truco.val*H.ante} fichas). Quem perder, bebe.`)}
+  else{if(H.truco.pend.val===4)facanha(T,'coragem',s);H.truco.val=H.truco.pend.val;H.truco.raiser=tm(H.truco.pend.by);H.truco.resp[T]=s;H.truco.pend=null;log(`Truco aceito: a mão vale ${H.truco.val}× (${H.truco.val*H.ante} fichas). Quem perder, bebe.`)}
  }
  else if(a==='naoquero'){
-  if(!q.team)return;falaTodos(s,'Não quero.',false);
+  if(!q.team||preso(H,s))return;falaTodos(s,'Não quero.',false);
   if(H.env.pend)resolveEnv(false,s);
-  else{const by=H.truco.pend.by;H.truco.pend=null;return fimMao(tm(by),H.truco.val,'não quis')}
+  else{const by=H.truco.pend.by;H.truco.pend=null;if(Math.max(...H.orig[by].map(power))<=7)facanha(tm(by),'blefe',by);return fimMao(tm(by),H.truco.val,'não quis')}
  }
  else if(a in EN){
-  if(H.env.pend){if(!q.team||!envOp(H).includes(a))return}
+  if(H.env.pend){if(!q.team||!envOp(H).includes(a)||(H.ef.mordaca[T]))return}
   else{if(!podeEnv(H,s))return;H.env.calls=[];H.env.pend=true}
   H.env.calls.push(a);H.env.by=s;falaTodos(s,EN[a]+'!',true);
  }
  else if(a==='mazo'){
-  if(H.env.pend)return;falaTodos(s,'Vou ao mazo.',false);
+  if(H.env.pend||preso(H,s))return;falaTodos(s,'Vou ao mazo.',false);
   H.truco.pend=null;return fimMao(ot(T),H.truco.val,'mazo');
  }
  else return;
@@ -484,7 +597,7 @@ function hostAcao(s,a,arg){
 }
 function resolveEnv(ok,s){
  const c=H.env.calls,byT=tm(H.env.by);H.env.pend=false;H.env.done=true;
- if(!ok){const u=c.length===1?1:c.slice(0,-1).reduce((x,y)=>x+(y==='envido'?2:3),0);pagar(ot(byT),byT,u*H.ante,'envido recusado')}
+ if(!ok){const u=c.length===1?1:c.slice(0,-1).reduce((x,y)=>x+(y==='envido'?2:3),0);if(envPts(H.orig[H.env.by])<=23)facanha(byT,'mentira',H.env.by);pagar(ot(byT),byT,u*H.ante,'envido recusado')}
  else{
   const best={A:-1,B:-1},quemT={A:0,B:0};
   for(let i=0;i<G.n;i++){const p=envPts(H.orig[i]),T=tm(i);if(p>best[T]){best[T]=p;quemT[T]=i}}
@@ -499,8 +612,10 @@ function resolveEnv(ok,s){
 }
 function fimMao(w,u,por){
  H.ended=true;const l=ot(w);
+ if(por==='vazas'&&H.tricks[0].w===l)facanha(w,'virada',null);
  const a=pagar(l,w,u*H.ante,`mão a ${u}× · ${por}`);
- const cast=H.truco.val>=2?(H.truco.resp[l]!=null?H.truco.resp[l]:G.seats.findIndex((p,i)=>tm(i)===l)):null;
+ let seg=false;if(H.truco.val>=2&&H.ef.seguro[l]){seg=true;log(`Seguro! ${nomeTime(l)} não bebe.`);for(const p of G.seats)enviarPara(p.cid,{t:'fx',txt:'Seguro! Ninguém bebe',quem:nomeTime(l)})}
+ const cast=H.truco.val>=2&&!seg?(H.truco.resp[l]!=null?H.truco.resp[l]:G.seats.findIndex((p,i)=>tm(i)===l)):null;
  H.res={w,a,por};G.fase='resultado';transmitir();
  clearTimeout(autoT);
  autoT=setTimeout(()=>{
@@ -513,6 +628,7 @@ function beber(i){
  const c=G.copos[i];if(!c||c.bebido)return;c.bebido=true;G.castigo.copo=i;G.castigo.veneno=c.veneno;
  log(`${G.seats[G.castigo.seat].nome} bebeu o copo ${i+1}: ${c.veneno?'VENENO':'só cachaça'}.`);transmitir();
  clearTimeout(autoT);
+ if(!c.veneno)facanha(G.castigo.team,'sobrevive',G.castigo.seat);
  autoT=setTimeout(()=>{if(c.veneno)return fimJogo(G.castigo.team,'veneno');if(coposRest()===1){novaBandeja();log('Sobrou só o veneno. Bandeja nova.')}novaMao()},2800);
 }
 function fimJogo(loser,why){
@@ -526,8 +642,9 @@ function vista(s){
  const h=H;
  return{fase:G.fase,codigo:NET.codigo,n:G.n,eu:s,status:NET.status,
   seats:G.seats.map((p,i)=>({nome:p.nome,online:p.online,nc:h?h.hands[i].length:0})),
-  chips:G.chips,copos:G.copos.map(c=>({b:c.bebido,v:c.bebido&&c.veneno})),maoNo:G.maoNo,castigo:G.castigo,over:G.over,placar:G.placar,log:G.log.slice(0,16),
-  h:h&&{mao:h.mao,minha:h.hands[s],tricks:h.tricks,turn:h.turn,truco:h.truco,env:{done:h.env.done,pend:h.env.pend,calls:h.env.calls,by:h.env.by},ended:h.ended,res:h.res,ante:h.ante,voo:h.voo,envRev:h.envRev,revel:h.ended?h.hands:null}};
+  chips:G.chips,marcas:G.marcas[s]||[],copos:G.copos.map(c=>({b:c.bebido,v:c.bebido&&c.veneno})),maoNo:G.maoNo,castigo:G.castigo,over:G.over,placar:G.placar,log:G.log.slice(0,16),
+  h:h&&{mao:h.mao,minha:h.hands[s],tricks:h.tricks,turn:h.turn,truco:h.truco,env:{done:h.env.done,pend:h.env.pend,calls:h.env.calls,by:h.env.by},ended:h.ended,res:h.res,ante:h.ante,voo:h.voo,envRev:h.envRev,revel:h.ended?h.hands:null,
+   ef:{mordaca:h.ef.mordaca,cabresto:h.ef.cabresto,seguro:h.ef.seguro[tm(s)]},vistos:h.vistos[s],loja:{pronto:h.loja.pronto,comprei:h.loja.compras.includes(s),resta:Math.max(0,h.loja.fim-Date.now())}}};
 }
 function transmitir(){
  if(NET.papel!=='host')return;
@@ -539,6 +656,7 @@ function hostRetomar(){
  const s=LS.get('tm-host',null);if(!s)return;
  NET.papel='host';NET.codigo=s.codigo;NET.nome=s.nome;L=s.L;G=s.G;H=s.H;
  for(const p of jogadores())p.online=p.cid===CID;
+ if(G&&G.fase==='loja'){lojaT=setTimeout(fechaLoja,8000)}
  if(G&&G.fase==='resultado'){autoT=setTimeout(()=>{if(quebrou())return fimJogo(null,'fichas');novaMao()},1500)}
  abrirHost();transmitir();
 }
@@ -569,6 +687,7 @@ function receber(m){
  if(m.t==='estado'){const ant=V;V=m.v;render(ant);return}
  if(m.t==='fala')return mostraFala(m.s,m.txt,m.big);
  if(m.t==='sinal')return toast(`Sinal de ${m.de}: ${m.txt}`,'sinal');
+ if(m.t==='fx')return toast(`${m.txt} · ${m.quem}`,'fx');
  if(m.t==='erro'){toast(m.msg);if(m.fatal)sair()}
 }
 
@@ -596,7 +715,7 @@ function telaInicio(){
  const nomeS=LS.get('tm-nome',''),hs=LS.get('tm-host',null),cs=LS.get('tm-cli',null),fresco=x=>x&&Date.now()-x.t<3*3600e3;
  let cod='';const m=location.hash.match(/sala-([A-Z]{4})/i);if(m)cod=m[1].toUpperCase();
  ov(`<div class="leque">${cartaSVG({n:1,s:'espadas'})}${cartaSVG({n:1,s:'bastos'})}${cartaSVG({n:7,s:'oros'})}</div>
- <h2>Truco Maldito online</h2><p>Truco espanhol apostado em fichas, de 2 a 6 pessoas (1x1, 2x2 ou 3x3), cada um no seu celular. Perdeu mão trucada, alguém do time bebe. Um copo é veneno.</p>
+ <h2>Truco Maldito online</h2><p>Truco espanhol apostado em moedas, de 2 a 6 pessoas (1x1, 2x2 ou 3x3), cada um no seu celular. Perdeu mão trucada, alguém do time bebe. Um copo é veneno.</p>
  ${temPeer()?'':'<p class="aviso">Não consegui carregar a biblioteca de rede. Confira a internet e recarregue.</p>'}
  <div class="campo"><label for="nm">Seu nome</label><input id="nm" maxlength="16" autocomplete="nickname" value="${esc(nomeS)}"></div>
  ${fresco(hs)?`<div class="linha"><button class="b ok" data-go="retomar">Retomar sala ${esc(hs.codigo)}</button></div>`:''}
@@ -629,7 +748,7 @@ function telaCopo(){
  const v=V,c=v.castigo,eu=c.seat===v.eu,nm=v.seats[c.seat].nome,rest=v.copos.filter(x=>!x.b).length+(c.copo!=null?1:0);
  ov(`<h2>${eu?'Escolha seu copo':esc(nm)+' vai beber'}</h2>
  <p>${eu?'Seu time perdeu a mão trucada e foi você quem apostou.':`O time ${esc(TNOME[c.team])} perdeu a mão trucada.`} Chance de veneno: <b>1 em ${rest}</b>.</p>
- <div class="copos">${v.copos.map((x,i)=>`<button class="copo" data-copo="${i}" ${x.b||!eu||c.copo!=null?'disabled':''} aria-label="Copo ${i+1}">${copoSVG(x.b?(x.v?'veneno':'vazio'):'cheio')}</button>`).join('')}</div>
+ <div class="copos">${v.copos.map((x,i)=>`<button class="copo" data-copo="${i}" ${x.b||!eu||c.copo!=null?'disabled':''} aria-label="Copo ${i+1}">${marca(v,i,copoSVG(x.b?(x.v?'veneno':'vazio'):'cheio'))}</button>`).join('')}</div>
  <div class="reveal ${c.copo==null?'':c.veneno?'morte':'ufa'}">${c.copo==null?(eu?'':'…'):c.veneno?'VENENO.':'Só cachaça. Ufa.'}</div>`,'frio');
  telaAtual='copo'+c.copo;
 }
@@ -637,7 +756,7 @@ function telaFim(){
  const v=V,o=v.over,meu=tm(v.eu),ganhou=o.loser!==meu,host=NET.papel==='host';
  const quem=v.n===2?v.seats[o.loser==='A'?0:1].nome:'O time '+TNOME[o.loser];
  if(!ganhou&&!reduz)document.body.classList.add('morte');else document.body.classList.remove('morte');
- ov(`<h2>${ganhou?'Vitória':'Fim da linha'}</h2><p>${esc(quem)} ${o.why==='veneno'?'bebeu o veneno':'ficou sem fichas'}.</p>
+ ov(`<h2>${ganhou?'Vitória':'Fim da linha'}</h2><p>${esc(quem)} ${o.why==='veneno'?'bebeu o veneno':'ficou sem moedas'}.</p>
  <p>Placar da sala: ${TNOME.A} <b>${v.placar.A}</b> · ${TNOME.B} <b>${v.placar.B}</b></p>
  ${host?`<div class="linha"><button class="b hot" data-go="revanche">Revanche</button><button class="b" data-go="lobby">Voltar à sala</button></div>`:'<p class="peq">Esperando quem criou a sala decidir a revanche.</p>'}
  <div class="linha"><button class="b" data-go="sair">Sair</button></div>`);
@@ -651,7 +770,7 @@ function montaLugares(v){
  let h='';
  for(let i=0;i<v.n;i++){
   const k=(i-v.eu+v.n)%v.n,ang=(90+k*360/v.n)*Math.PI/180,cx=Math.cos(ang),cy=Math.sin(ang);
-  if(k)h+=`<div class="lugar" id="lg-${i}" style="left:${(50+41*cx).toFixed(1)}%;top:${(50+40*cy).toFixed(1)}%"><div class="bubble" id="bub-${i}"></div><div class="plq ${tm(i)}" id="pq-${i}"></div><div class="minib" id="mb-${i}"></div></div>`;
+  if(k)h+=`<div class="lugar" id="lg-${i}" style="left:${(50+41*cx).toFixed(1)}%;top:${(50+40*cy).toFixed(1)}%"><div class="bubble${cy<-.5?' baixo':''}" id="bub-${i}"></div><div class="plq ${tm(i)}" id="pq-${i}"></div><div class="minib" id="mb-${i}"></div></div>`;
   h+=`<div class="jog" id="jg-${i}" style="left:${(50+(k?20:0)*cx).toFixed(1)}%;top:${(50+(k?21:24)*cy).toFixed(1)}%"></div>`;
  }
  $('lugares').innerHTML=h;
@@ -670,7 +789,8 @@ function render(ant){
   if(i!==eu){
    $('pq-'+i).className=`plq ${tm(i)} ${h&&!h.ended&&pode(h,i)&&!quem(h).team?'vez':''} ${p.online?'':'off'}`;
    $('pq-'+i).innerHTML=`<b>${esc(p.nome)}</b><span class="tm">${v.n>2?(tm(i)===meuT?'parceiro':'rival'):''}${h&&h.mao===i?' · mão':''}${p.online?'':' · fora'}</span>`;
-   $('mb-'+i).innerHTML=h&&h.revel?h.revel[i].map(c=>`<span style="width:24px">${cartaSVG(c)}</span>`).join(''):Array.from({length:p.nc},verso).join('');
+   const vi=h&&!h.revel?h.vistos.filter(x=>x.alvo===i&&!h.tricks.some(t=>t.cards.some(c=>c&&c.n===x.c.n&&c.s===x.c.s))):[];
+   $('mb-'+i).innerHTML=(vi.length?vi.map(x=>`<span class="visto" title="Carta espiada">${cartaSVG(x.c)}</span>`).join(''):'')+(h&&h.revel?h.revel[i].map(c=>`<span style="width:24px">${cartaSVG(c)}</span>`).join(''):Array.from({length:p.nc},verso).join(''));
   }
  }
  // cartas na mesa: vaza atual, ou a última fechada enquanto a nova está vazia
@@ -682,31 +802,48 @@ function render(ant){
  // placar
  const fx=t=>`<span class="time ${t}"><span class="chip"></span>${v.n===2?esc(v.seats[t==='A'?0:1].nome):TNOME[t]} <span>${v.chips[t]}</span>${t===meuT?'<span class="nos">nós</span>':''}</span>`;
  const q=h&&!h.ended?quem(h):null;
- const st=!h?'':h.ended?(h.res?`${v.n===2?v.seats[h.res.w==='A'?0:1].nome:'Time '+TNOME[h.res.w]} levou ${h.res.a} fichas.`:''):
+ const st=!h?'':v.fase==='loja'?'Loja aberta: compre uma habilidade ou passe.':h.ended?(h.res?`${v.n===2?v.seats[h.res.w==='A'?0:1].nome:'Time '+TNOME[h.res.w]} levou ${h.res.a} moedas.`:''):
   q.team?(q.team===meuT?(h.env.pend?`${esc(v.seats[h.env.by].nome)} cantou ${EN[h.env.calls.at(-1)].toLowerCase()}. ${v.n>2?'Seu time responde.':'Responda.'}`:`${esc(v.seats[h.truco.pend.by].nome)} pediu ${TN[h.truco.pend.val].replace('!','').toLowerCase()}. ${v.n>2?'Seu time responde.':'Responda.'}`):`Esperando ${v.n>2?'o time '+TNOME[q.team]:esc(v.seats[1-eu].nome)} responder`)
   :q.seat===eu?'Sua vez: toque numa carta.':`Vez de ${esc(v.seats[q.seat].nome)}`;
  const vz=h?h.tricks.filter(t=>t.w).map(t=>`<i class="${t.w}">${t.w==='t'?'=':t.w===meuT?'✓':''}</i>`).join(''):'';
  $('placar').innerHTML=`<div class="times">${fx('A')}${fx('B')}</div><div class="pote"><span>${pilha(h?Math.min(8,h.truco.val*2):0)}</span><span>Aposta <b>${h?h.truco.val*h.ante:0}</b></span><span class="vale ${h&&(h.truco.val>1||h.truco.pend)?'quente':''}">${h?(h.truco.pend?TN[h.truco.pend.val].replace('!','')+'?':h.truco.val>1?h.truco.val+'× · bebe':'1×'):''}</span></div>
- <div class="bandeja">${v.copos.map(c=>copoSVG(c.b?(c.v?'veneno':'vazio'):'cheio')).join('')}<b>1 em ${v.copos.filter(c=>!c.b).length}</b></div>
- <div class="vz">Vazas ${vz||'–'}</div><div class="st2 ${q&&!q.team&&q.seat!==eu?'pensa':''}">${st}${STAT[NET.status]?` <span class="aviso">${STAT[NET.status]}</span>`:''}</div>`;
+ <div class="bandeja">${v.copos.map((c,i)=>marca(v,i,copoSVG(c.b?(c.v?'veneno':'vazio'):'cheio'))).join('')}<b>1 em ${v.copos.filter(c=>!c.b).length}</b></div>
+ <div class="vz">Vazas ${vz||'–'}</div>${h?efeitos(v,h):''}<div class="st2 ${q&&!q.team&&q.seat!==eu?'pensa':''}">${st}${STAT[NET.status]?` <span class="aviso">${STAT[NET.status]}</span>`:''}</div>`;
  // minha mão
- const jog=h&&!h.ended&&pode(h,eu)&&!q.team,mm=h?h.minha:[],n=mm.length;
+ const jog=v.fase==='jogo'&&h&&!h.ended&&pode(h,eu)&&!q.team,mm=h?h.minha:[],n=mm.length;
  $('mao').className='mao'+(jog?' vez':'');
  $('mao').innerHTML=mm.map((c,i)=>{const k=i-(n-1)/2;return `<button class="carta" data-i="${i}" ${jog?'':'disabled'} style="--x:calc(var(--cw)*${(k*.62).toFixed(2)});--r:${k*11}deg;--y:${Math.abs(k)*8}px" aria-label="Jogar ${nome(c)}">${cartaSVG(c)}</button>`}).join('');
  $('mnome').textContent=v.seats[eu].nome;$('mtag').innerHTML=h&&h.mao===eu?'<span class="tag">mão</span>':'';
  // ações
  const B=[];
- if(h&&!h.ended&&pode(h,eu)){
-  if(h.env.pend){for(const o of envOp(h))B.push([o,EN[o],'hot']);B.push(['quero','Quero','ok'],['naoquero','Não quero',''])}
-  else if(h.truco.pend){if(podeTruco(h,eu))B.push(['truco',TN[h.truco.pend.val+1],'hot']);if(podeEnv(h,eu))for(const o of['envido','real','falta'])B.push([o,EN[o],'']);B.push(['quero','Quero','ok'],['naoquero','Não quero',''])}
-  else{if(podeTruco(h,eu))B.push(['truco',TN[h.truco.val+1],'hot']);if(podeEnv(h,eu))for(const o of['envido','real','falta'])B.push([o,EN[o],'']);B.push(['mazo','Mazo',''])}
+ if(v.fase==='jogo'&&h&&!h.ended&&pode(h,eu)){
+  const mud=h.ef.mordaca[meuT],pr=preso(h,eu);
+  if(h.env.pend){if(!mud)for(const o of envOp(h))B.push([o,EN[o],'hot']);B.push(['quero','Quero','ok']);if(!pr)B.push(['naoquero','Não quero',''])}
+  else if(h.truco.pend){if(podeTruco(h,eu))B.push(['truco',TN[h.truco.pend.val+1],'hot']);if(podeEnv(h,eu))for(const o of['envido','real','falta'])B.push([o,EN[o],'']);B.push(['quero','Quero','ok']);if(!pr)B.push(['naoquero','Não quero',''])}
+  else{if(podeTruco(h,eu))B.push(['truco',TN[h.truco.val+1],'hot']);if(podeEnv(h,eu))for(const o of['envido','real','falta'])B.push([o,EN[o],'']);if(!pr)B.push(['mazo','Mazo',''])}
  }
  $('acoes').innerHTML=B.map(([k,t,c])=>`<button class="b ${c}" data-a="${k}">${t}</button>`).join('')+`<button class="b" data-go="falar">${v.n>2?'Falar / sinal':'Falar'}</button>`;
  // camadas
- $('banner').innerHTML=h&&h.ended&&h.res&&v.fase==='resultado'?`<div class="banner"><h2>${h.res.w===meuT?(v.n>2?'Mão do seu time':'Mão sua'):(v.n>2?'Mão do time '+TNOME[h.res.w]:'Mão de '+esc(v.seats[1-eu].nome))}</h2><p>${h.res.a} fichas${h.truco.val>=2?' · alguém vai beber':''}</p></div>`:'';
- if(v.fase==='copo'){const k='copo'+v.castigo.copo;if(telaAtual!==k)telaCopo()}
+ $('banner').innerHTML=h&&h.ended&&h.res&&v.fase==='resultado'?`<div class="banner"><h2>${h.res.w===meuT?(v.n>2?'Mão do seu time':'Mão sua'):(v.n>2?'Mão do time '+TNOME[h.res.w]:'Mão de '+esc(v.seats[1-eu].nome))}</h2><p>${h.res.a} moedas${h.truco.val>=2?' · alguém vai beber':''}</p></div>`:'';
+ if(v.fase==='loja'){const k=h.minha.some(c=>c.cor&&!c.n)?'lojacor':h.loja.pronto[eu]?'lojaesp'+h.loja.pronto.filter(x=>!x).length:lojaSel?'lojaalvo':'loja';if(telaAtual!==k)telaLoja()}
+ else if(v.fase==='copo'){const k='copo'+v.castigo.copo;if(telaAtual!==k)telaCopo()}
  else if(v.fase==='fim'){if(telaAtual!=='fim')telaFim()}
- else if(['copo','fim','lobby','con','inicio'].some(x=>telaAtual.startsWith(x))){fecha();document.body.classList.remove('morte')}
+ else if(['copo','fim','lobby','con','inicio','loja'].some(x=>telaAtual.startsWith(x))||$('ov').classList.contains('loja')){lojaSel=null;fecha();document.body.classList.remove('morte')}
+}
+function marca(v,i,svg){const m=(v.marcas||[]).find(x=>x.i===i);return m?`<span class="mk ${m.v?'mv':'mo'}" title="${m.v?'Veneno':'Seguro'}">${svg}<em>${m.v?'veneno':'ok'}</em></span>`:svg}
+function efeitos(v,h){const meuT=tm(v.eu),nt=t=>v.n===2?(t===meuT?'você':esc(v.seats[t==='A'?0:1].nome)):(t===meuT?'seu time':'time '+TNOME[t]);const o=[];
+ for(const t of['A','B']){if(h.ef.mordaca[t])o.push(`Mordaça: ${nt(t)}`);if(h.ef.cabresto[t])o.push(`Cabresto: ${nt(t)}`)}
+ if(h.ef.seguro)o.push('Seguro ativo');return o.length?`<div class="efs">${o.map(x=>`<span>${x}</span>`).join('')}</div>`:''}
+let lojaSel=null,lojaTick=0;
+function telaLoja(){
+ const v=V,h=v.h,meuT=tm(v.eu),din=v.chips[meuT],rivais=v.seats.map((p,i)=>i).filter(i=>tm(i)!==meuT);
+ if(h.minha.some(c=>c.cor&&!c.n)){ov(`<h2>Coringa!</h2><p>Você tirou o coringa. Escolha que carta ele vai ser nesta mão. <span id="lojat"></span></p>${seletorCoringa()}`,'loja');telaAtual='lojacor';const fim=Date.now()+h.loja.resta;clearInterval(lojaTick);lojaTick=setInterval(()=>{const e=$('lojat');if(!e){clearInterval(lojaTick);return}e.textContent=`Fecha em ${Math.max(0,Math.ceil((fim-Date.now())/1000))}s.`},500);return}
+ if(h.loja.pronto[v.eu]){const f=h.loja.pronto.filter(x=>!x).length;ov(`<h2>Loja fechada</h2><p>${h.loja.comprei?'Compra feita.':'Você passou.'} Esperando ${f} jogador${f>1?'es':''}…</p>`,'loja');telaAtual='lojaesp'+f;return}
+ if(lojaSel){const hb=HAB.find(x=>x.k===lojaSel);ov(`<h2>${hb.n}</h2><p>Em quem?</p><div class="linha">${rivais.map(i=>`<button class="b hot" data-alvo="${i}">${esc(v.seats[i].nome)}</button>`).join('')}</div><div class="linha"><button class="b" data-go="lojavolta">Voltar</button></div>`,'loja');telaAtual='lojaalvo';return}
+ ov(`<h2>Loja da bodega</h2><p>Mão ${v.maoNo}. ${v.n>2?'Seu time tem':'Você tem'} <b>${din} moedas</b>. Uma compra por mão. <span id="lojat"></span></p>
+ <div class="habs">${HAB.map(x=>`<button class="hab" data-hab="${x.k}" ${din>x.c?'':'disabled'}><b>${x.n}</b><span class="cus">${x.c}</span><small>${x.d}</small></button>`).join('')}</div>
+ <div class="linha"><button class="b ok" data-go="pronto">Não comprar e jogar</button></div>`,'loja');telaAtual='loja';
+ const fim=Date.now()+h.loja.resta;clearInterval(lojaTick);lojaTick=setInterval(()=>{const e=$('lojat');if(!e){clearInterval(lojaTick);return}e.textContent=`Fecha em ${Math.max(0,Math.ceil((fim-Date.now())/1000))}s.`},500);
 }
 function voar(s,eu){
  if(reduz)return;const el=$('jg-'+s);if(!el)return;
@@ -721,11 +858,11 @@ function telaFalar(){
 const REGRAS=`<ul>
       <li><b>Baralho espanhol, 40 cartas.</b> Força, da maior pra menor: 1 de espadas, 1 de bastos, 7 de espadas, 7 de ouros, 3, 2, 1 de copas e ouros, 12, 11, 10, 7 de copas e bastos, 6, 5, 4.</li>
       <li><b>Mão:</b> 3 cartas, melhor de 3 vazas. Empate (parda) na 1ª: decide a 2ª. Ganhou a 1ª e empatou a 2ª: leva quem ganhou a 1ª. Tudo empatado: leva quem é mão.</li>
-      <li><b>Aposta:</b> cada mão vale a aposta da rodada (sobe a cada 5 mãos). Truco dobra, retruco triplica, vale quatro quadruplica. Só quem aceitou pode subir de novo. Não quero ou ir ao mazo: paga o valor já aceito.</li>
+      <li><b>Aposta:</b> cada mão vale a aposta da rodada, em moedas (sobe a cada 5 mãos). Truco dobra, retruco triplica, vale quatro quadruplica. Só quem aceitou pode subir de novo. Não quero ou ir ao mazo: paga o valor já aceito.</li>
       <li><b>Envido</b> (só na 1ª vaza, antes de jogar sua carta): duas do mesmo naipe = 20 + valores (figuras valem 0). Envido 2, real envido 3, falta envido = all-in. Recusado paga o que já estava aceito (mínimo 1). Empate: ganha quem é mão. Com truco na mesa, “o envido está primeiro”.</li>
       <li><b>Flor</b> (três do mesmo naipe): vale 3 apostas na hora e cancela o envido. As duas com flor: a maior leva 6.</li>
       <li><b>Castigo:</b> quem perde uma mão em que o truco foi aceito bebe um copo da bandeja. São 6 copos e um é veneno, então o risco cresce a cada gole. Veneno ou fichas zeradas: eliminado.</li>
-      <li><b>Times:</b> 1x1, 2x2 ou 3x3, sentados alternados. No envido vale o maior ponto do time. Qualquer um do time pode responder a um truco ou envido. Mazo entrega a mão do time.</li><li><b>Quem bebe:</b> do time que perdeu a mão trucada, bebe quem cantou ou aceitou a última aposta. Veneno ou fichas zeradas: o time perde a partida.</li><li><b>Sinais:</b> no 2x2 e 3x3 dá para mandar um sinal secreto para o parceiro.</li>
+      <li><b>Times:</b> 1x1, 2x2 ou 3x3, sentados alternados. No envido vale o maior ponto do time. Qualquer um do time pode responder a um truco ou envido. Mazo entrega a mão do time.</li><li><b>Quem bebe:</b> do time que perdeu a mão trucada, bebe quem cantou ou aceitou a última aposta. Veneno ou moedas zeradas: o time perde a partida.</li><li><b>Moedas:</b> cada time começa com 150. Ganha nas apostas e com façanhas: blefe insano (+50, o rival correu do seu truco e você não tinha carta boa), envido mentiroso (+30, correram do seu envido e você tinha 23 ou menos), virada (+40, perdeu a 1ª vaza e levou a mão), coragem (+20, aceitou vale quatro), sobrevivente (+25, bebeu e não era veneno).</li><li><b>Loja:</b> no começo de cada mão, cada um pode comprar uma habilidade: espiar, mordaça, cabresto, mão nova, troca forçada, copo marcado ou seguro.</li><li><b>Coringa:</b> raro (cerca de 1 mão a cada 12). Quem tira escolhe, antes da mão, que carta ele vai ser. Vale como essa carta em tudo, inclusive envido e flor.</li><li><b>Sinais:</b> no 2x2 e 3x3 dá para mandar um sinal secreto para o parceiro.</li>
     </ul>`;
 
 // ---------- Eventos ----------
@@ -734,6 +871,9 @@ document.addEventListener('click',e=>{
  const c=e.target.closest('.carta');if(c&&!c.disabled){meuRect=c.getBoundingClientRect();return enviar({t:'acao',a:'jogar',arg:+c.dataset.i})}
  const a=e.target.closest('[data-a]');if(a)return enviar({t:'acao',a:a.dataset.a});
  const cp=e.target.closest('[data-copo]');if(cp&&!cp.disabled){$('box').querySelectorAll('.copo').forEach(x=>x.disabled=true);return enviar({t:'acao',a:'copo',arg:+cp.dataset.copo})}
+ const cr=e.target.closest('[data-cor]');if(cr){const[n,su]=cr.dataset.cor.split('-');telaAtual='';return enviar({t:'acao',a:'coringa',arg:{n:+n,s:su}})}
+ const hb=e.target.closest('[data-hab]');if(hb&&!hb.disabled){const x=HAB.find(y=>y.k===hb.dataset.hab);const rv=V.seats.map((p,i)=>i).filter(i=>tm(i)!==tm(V.eu));if(x.alvo&&rv.length>1){lojaSel=x.k;telaAtual='';return render()}enviar({t:'acao',a:'comprar',arg:{k:x.k,alvo:rv[0]}});telaAtual='';return render()}
+ const al=e.target.closest('[data-alvo]');if(al){const k=lojaSel;lojaSel=null;telaAtual='';enviar({t:'acao',a:'comprar',arg:{k,alvo:+al.dataset.alvo}});return render()}
  const md=e.target.closest('[data-modo]');if(md)return enviar({t:'modo',n:+md.dataset.modo});
  const fl=e.target.closest('[data-fala],[data-sinal]');if(fl){if(Date.now()-ultFala<1200)return;ultFala=Date.now();fecha();render();
   return fl.dataset.fala?enviar({t:'fala',txt:fl.dataset.fala}):(enviar({t:'sinal',txt:fl.dataset.sinal}),toast('Sinal enviado ao seu time.','sinal'))}
@@ -745,6 +885,8 @@ document.addEventListener('click',e=>{
  if(k==='copiar'){const l=linkSala();(navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(()=>toast('Link copiado.'),()=>toast(l));return}
  if(k==='trocar'){const eu=V.jog.find(p=>p.eu);if(eu)enviar({t:'time',team:ot(eu.team)});return}
  if(k==='iniciar')return enviar({t:'iniciar'});
+ if(k==='pronto')return enviar({t:'acao',a:'pronto'});
+ if(k==='lojavolta'){lojaSel=null;telaAtual='';return render()}
  if(k==='revanche'){document.body.classList.remove('morte');return enviar({t:'revanche'})}
  if(k==='lobby'){document.body.classList.remove('morte');return enviar({t:'lobby'})}
  if(k==='sair'){history.replaceState(null,'',location.pathname);return sair()}
