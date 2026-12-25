@@ -767,7 +767,12 @@ input:focus, textarea:focus, select:focus { border-color: var(--holofote); outli
 .net-gente li { display: flex; align-items: center; gap: 10px; padding: 8px 12px; min-height: 48px; border-radius: 12px; background: var(--palco-2); }
 .net-gente li .nm { font-weight: 700; flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .net-gente li small { padding: 2px 8px; border-radius: 99px; background: var(--palco-3); color: var(--texto-2); font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
-.net-gente li.off { opacity: 0.5; }
+.net-gente li.off > :not(.net-tirar) { opacity: 0.5; }
+.net-tirar { flex: none; min-height: 36px; padding: 0 14px; border-radius: 99px; border: 2px solid var(--linha); background: var(--palco-3); color: var(--texto); font: inherit; font-size: 0.85rem; font-weight: 800; cursor: pointer; }
+.net-tirar[data-armado] { border-color: var(--pulo); color: var(--pulo); }
+.net-btn-gente { position: relative; color: var(--texto); }
+.net-btn-gente[aria-pressed="true"] { background: var(--palco-3); }
+.net-badge { position: absolute; top: -6px; right: 0; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 99px; background: var(--pulo); color: #fff; font-size: 0.72rem; font-weight: 900; display: grid; place-items: center; }
 .net-ponto { width: 10px; height: 10px; flex: none; border-radius: 50%; background: var(--acerto); }
 .net-gente li.off .net-ponto { background: var(--texto-2); }
 .net-jogos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -7176,6 +7181,8 @@ button.dp-tok:active { transform: scale(0.95); }
   const NET = {
     papel: null, peer: null, conn: null, conns: new Map(), codigo: '', host: null, view: null,
     status: '', erro: '', parar: false, tentativas: 0, retry: 0, relogio: 0, prazo: 0, restaurando: false,
+    vigia: 0, semSinal: 0, ultimoMsg: 0, hostPinga: false, painel: false, forcar: false,
+    dev: Math.random().toString(36).slice(2, 10),
     meuId: LS.get('net.cid', null), nome: LS.get('net.nome', ''), codigoDigitado: ''
   };
   if (!NET.meuId) { NET.meuId = Math.random().toString(36).slice(2, 10); LS.set('net.cid', NET.meuId); }
@@ -7189,7 +7196,11 @@ button.dp-tok:active { transform: scale(0.95); }
     } catch (e) { /* sem parâmetros */ }
     return cfg;
   }
-  const netNome = (id) => { const p = NET.host && NET.host.jogadores.find((x) => x.id === id); return p ? p.nome : '?'; };
+  const netNome = (id) => {
+    const p = NET.host && NET.host.jogadores.find((x) => x.id === id);
+    if (p) return p.nome;
+    return (NET.host && NET.host.saidos && NET.host.saidos[id]) || '?';
+  };
   const netOnline = (id) => { const p = NET.host && NET.host.jogadores.find((x) => x.id === id); return !!(p && p.online); };
   const netCfgPadrao = () => ({
     mb: { rodadas: 5 }, imp: { impostores: 1, tempo: 180, dica: true }, em: { meta: 8 }, dh: { voltas: 1 }, pto: { rodadas: 10, regra: 'perto' }, pal: { voltas: 1, tempo: 45 }, qd: { rodadas: 5 }, t5: { voltas: 1 }, hf: { rodadas: 5 }
@@ -7233,17 +7244,33 @@ button.dp-tok:active { transform: scale(0.95); }
     if (NET.peer) { try { NET.peer.destroy(); } catch (e) { /* ok */ } }
     const peer = new Peer(NET_PREFIXO + NET.codigo, netPeerCfg());
     NET.peer = peer;
-    peer.on('open', () => { NET.status = 'ok'; NET.tentativas = 0; NET.restaurando = false; netTransmitir(); });
+    NET.semSinal = 0;
+    netLigarVigia();
+    peer.on('open', () => {
+      if (NET.peer !== peer) return;
+      NET.status = 'ok'; NET.tentativas = 0; NET.restaurando = false; NET.semSinal = 0;
+      if (NET.host) NET.host.aberta = true;
+      netTransmitir();
+    });
     peer.on('connection', (conn) => {
+      conn._visto = Date.now();
       conn.on('data', (msg) => netHostRecebe(conn, msg));
       conn.on('close', () => netHostSaiu(conn));
       conn.on('error', () => netHostSaiu(conn));
     });
-    peer.on('disconnected', () => { if (NET.peer === peer && !peer.destroyed) { try { peer.reconnect(); } catch (e) { /* ok */ } } });
+    peer.on('disconnected', () => {
+      if (NET.peer !== peer || peer.destroyed) return;
+      // Quem já está na sala continua jogando (a conexão é direta), mas ninguém novo entra até o servidor voltar
+      if (NET.status === 'ok') { NET.status = 'semrede'; netRender(); }
+      // Tenta na hora só na primeira queda; depois o vigia tenta a cada 3 s (sem ficar num laço sem internet)
+      if (!NET.semSinal) { NET.semSinal = Date.now(); try { peer.reconnect(); } catch (e) { /* ok */ } }
+    });
     peer.on('error', (e) => {
       if (NET.peer !== peer) return;
       if (e.type === 'unavailable-id') {
-        if (NET.restaurando && NET.tentativas++ < 6) { setTimeout(() => { if (NET.papel === 'host' && NET.peer === peer) netAbrirHost(); }, 3000); return; }
+        // Numa sala que já abriu, o código fica preso no servidor por alguns segundos depois de uma queda.
+        // Nunca troca o código nesse caso: o vigia tenta de novo com o mesmo código até o servidor liberar.
+        if (NET.host && (NET.host.aberta || NET.restaurando)) { NET.restaurando = true; return; }
         NET.codigo = novoCodigo();
         netAbrirHost();
         return;
@@ -7254,26 +7281,104 @@ button.dp-tok:active { transform: scale(0.95); }
       }
     });
   }
+  // Vigia: a cada 3 s confere a ligação com o servidor (anfitrião) e se a sala ainda responde (convidado)
+  function netLigarVigia() { if (!NET.vigia) NET.vigia = setInterval(netVigia, 3000); }
+  function netVigia() {
+    const agora = Date.now();
+    if (NET.papel === 'host' && NET.host) {
+      const p = NET.peer;
+      if (NET.status === 'incompativel') return;
+      if (!p || p.destroyed) { NET.restaurando = !!NET.host.aberta; netAbrirHost(); return; }
+      if (p.disconnected) {
+        NET.semSinal = NET.semSinal || agora;
+        // Se a reconexão não pegar em 1 minuto, abre a sala do zero com o mesmo código
+        if (agora - NET.semSinal > 60000) { NET.restaurando = true; netAbrirHost(); return; }
+        try { p.reconnect(); } catch (e) { /* ok */ }
+      } else NET.semSinal = 0;
+      // Quem parou de responder há mais de 40 s caiu, mesmo sem o navegador avisar
+      let mudou = false;
+      for (const [cid, conn] of NET.conns) {
+        if (!conn._ping || agora - (conn._visto || 0) <= 40000) continue;
+        NET.conns.delete(cid);
+        conn._cid = null;
+        try { conn.close(); } catch (e) { /* ok */ }
+        const j = NET.host.jogadores.find((x) => x.id === cid);
+        if (j && j.online) { j.online = false; mudou = true; }
+      }
+      if (mudou) netTransmitir();
+    } else if (NET.papel === 'conv' && !NET.parar) {
+      const c = NET.conn;
+      if (!c || !c.open) return;
+      try { c.send({ t: 'ping' }); } catch (e) { /* ok */ }
+      // A conexão parece aberta, mas a sala parou de responder: reconecta
+      if (NET.hostPinga && agora - NET.ultimoMsg > 12000) netForcarReconexao();
+    }
+  }
+  function netTirar(id) {
+    const H = NET.host;
+    const p = H && H.jogadores.find((x) => x.id === id);
+    if (!p || id === NET.meuId) return;
+    H.saidos = H.saidos || {};
+    H.saidos[id] = p.nome;
+    H.jogadores = H.jogadores.filter((x) => x.id !== id);
+    const conn = NET.conns.get(id);
+    NET.conns.delete(id);
+    if (conn) {
+      conn._cid = null;
+      try { conn.send({ t: 'erro', fatal: true, tirado: true, msg: `${netNome(NET.meuId)} tirou você da sala ${NET.codigo}.` }); } catch (e) { /* ok */ }
+      setTimeout(() => { try { conn.close(); } catch (e) { /* ok */ } }, 500);
+    }
+    // Os pontos ficam guardados: se a pessoa entrar de novo, continua com eles
+    if (H.jogo && NET_TIRAR[H.jogo.tipo]) NET_TIRAR[H.jogo.tipo](H.jogo, id);
+  }
   function netHostRecebe(conn, msg) {
     if (!msg || typeof msg !== 'object' || !NET.host) return;
     const H = NET.host;
+    conn._visto = Date.now();
+    if (msg.t === 'ping') { conn._ping = true; try { conn.send({ t: 'pong' }); } catch (e) { /* ok */ } return; }
     if (msg.t === 'entrar') {
       const nome = String(msg.nome || '').trim().slice(0, 20);
-      const cid = String(msg.cid || '').slice(0, 24);
+      let cid = String(msg.cid || '').slice(0, 24);
       if (!nome || !cid) return;
+      const dev = String(msg.dev || '').slice(0, 24);
+      const OUTRO = 'Você entrou nesta sala por outro celular ou aba. Para jogar por este aqui, toque em Tentar de novo.';
+      H.bloq = H.bloq || {};
       let p = H.jogadores.find((x) => x.id === cid);
       if (!p) {
-        if (H.jogadores.some((x) => norm(x.nome) === norm(nome))) {
-          conn.send({ t: 'erro', fatal: true, msg: `Já tem alguém chamado ${nome} na sala. Entre com outro nome.` });
-          return;
+        const igual = H.jogadores.find((x) => norm(x.nome) === norm(nome));
+        if (igual) {
+          const c = NET.conns.get(igual.id);
+          const ativo = igual.id === NET.meuId || (igual.online && c && c.open && !(c._ping && Date.now() - (c._visto || 0) > 10000));
+          if (ativo) {
+            conn.send({ t: 'erro', fatal: true, msg: `Já tem alguém chamado ${nome} conectado na sala. Se for você em outro celular, espere alguns segundos e tente de novo, ou peça para quem criou a sala tirar o nome antigo.` });
+            return;
+          }
+          // Mesma pessoa voltando por outro navegador ou celular: assume o lugar e os pontos dela
+          try { conn.send({ t: 'id', cid: igual.id }); } catch (e) { /* ok */ }
+          cid = igual.id;
+          p = igual;
+        } else {
+          if (H.jogadores.length >= 20) { conn.send({ t: 'erro', fatal: true, msg: 'A sala já tem 20 pessoas.' }); return; }
+          p = { id: cid, nome, online: true };
+          H.jogadores.push(p);
+          if (H.pontos[cid] == null) H.pontos[cid] = 0;
         }
-        if (H.jogadores.length >= 20) { conn.send({ t: 'erro', fatal: true, msg: 'A sala já tem 20 pessoas.' }); return; }
-        p = { id: cid, nome, online: true };
-        H.jogadores.push(p);
-        if (H.pontos[cid] == null) H.pontos[cid] = 0;
-      } else { p.online = true; }
+      }
+      // Um aparelho que foi trocado por outro não volta sozinho (senão os dois ficam se derrubando)
+      if (dev && H.bloq[cid] === dev && !msg.forcar) { conn.send({ t: 'erro', fatal: true, msg: OUTRO }); return; }
+      if (H.bloq[cid] === dev) delete H.bloq[cid];
+      // Se a vaga passou para outro aparelho, o aparelho anterior fica bloqueado para voltar sozinho
+      H.devDe = H.devDe || {};
+      if (dev && H.devDe[cid] && H.devDe[cid] !== dev) H.bloq[cid] = H.devDe[cid];
+      if (dev) H.devDe[cid] = dev;
+      p.online = true;
       const antiga = NET.conns.get(cid);
-      if (antiga && antiga !== conn) { antiga._cid = null; try { antiga.close(); } catch (e) { /* ok */ } }
+      if (antiga && antiga !== conn) {
+        if (antiga._dev && dev && antiga._dev !== dev) { try { antiga.send({ t: 'erro', fatal: true, msg: OUTRO }); } catch (e) { /* ok */ } }
+        antiga._cid = null;
+        setTimeout(() => { try { antiga.close(); } catch (e) { /* ok */ } }, 300);
+      }
+      conn._dev = dev;
       conn._cid = cid;
       NET.conns.set(cid, conn);
       netTransmitir();
@@ -7321,9 +7426,8 @@ button.dp-tok:active { transform: scale(0.95); }
       if (m.k === 'hf-rodadas' && HF_RODADAS.includes(+m.v)) c.hf.rodadas = +m.v;
     } else if (souHost && m.a === 'comecar' && !H.jogo) netComecar();
     else if (souHost && m.a === 'sala') H.jogo = null;
-    else if (souHost && m.a === 'remover' && !H.jogo) {
-      H.jogadores = H.jogadores.filter((p) => p.id === NET.meuId || p.id !== m.id || p.online);
-    } else if (H.jogo && NET_ACOES[H.jogo.tipo]) NET_ACOES[H.jogo.tipo](pid, m, souHost);
+    else if (souHost && (m.a === 'tirar' || m.a === 'remover')) netTirar(String(m.id || ''));
+    else if (H.jogo && NET_ACOES[H.jogo.tipo]) NET_ACOES[H.jogo.tipo](pid, m, souHost);
     netTransmitir();
   }
   function netAvisoComecar() {
@@ -7380,10 +7484,12 @@ button.dp-tok:active { transform: scale(0.95); }
     NET.papel = 'conv';
     NET.codigo = codigo;
     NET.parar = false;
+    if (!reconexao) NET.forcar = true;
     NET.erro = '';
     if (!reconexao) NET.status = 'conectando';
     const peer = new Peer(netPeerCfg());
     NET.peer = peer;
+    netLigarVigia();
     peer.on('open', () => { if (NET.peer === peer) netConectar(); });
     peer.on('error', (e) => {
       if (NET.peer !== peer || NET.parar) return;
@@ -7393,31 +7499,56 @@ button.dp-tok:active { transform: scale(0.95); }
         return;
       }
       if (e.type === 'browser-incompatible') { NET.status = 'incompativel'; netRender(); return; }
+      // A conversa com a sala é direta: se o servidor cair, quem já está dentro continua jogando
+      if (NET.conn && NET.conn.open) return;
       NET.status = NET.view ? 'reconectando' : 'semrede';
       netRender();
       netAgendarReconexao();
     });
-    peer.on('disconnected', () => { if (NET.peer === peer && !peer.destroyed) { try { peer.reconnect(); } catch (e) { /* ok */ } } });
+    peer.on('disconnected', () => {
+      if (NET.peer !== peer || peer.destroyed || Date.now() - (peer._tentou || 0) < 3000) return;
+      peer._tentou = Date.now();
+      try { peer.reconnect(); } catch (e) { /* ok */ }
+    });
     pedirWake();
     if (!reconexao) ir('net');
   }
   function netConectar() {
     const conn = NET.peer.connect(NET_PREFIXO + NET.codigo, { reliable: true });
     NET.conn = conn;
+    // Às vezes a conexão nunca abre e o navegador não avisa: desiste desta e tenta outra
+    setTimeout(() => {
+      if (NET.conn !== conn || conn.open || NET.papel !== 'conv' || NET.parar) return;
+      NET.conn = null;
+      try { conn.close(); } catch (e) { /* ok */ }
+      if (NET.view) NET.status = 'reconectando';
+      netRender();
+      netAgendarReconexao();
+    }, 12000);
     conn.on('open', () => {
       if (NET.conn !== conn) return;
       NET.status = 'ok';
       NET.tentativas = 0;
-      conn.send({ t: 'entrar', cid: NET.meuId, nome: NET.nome });
+      NET.ultimoMsg = Date.now();
+      conn.send({ t: 'entrar', cid: NET.meuId, nome: NET.nome, dev: NET.dev, forcar: NET.forcar });
+      try { conn.send({ t: 'ping' }); } catch (e) { /* ok */ }
       LS.set('net.ultima', { codigo: NET.codigo, em: Date.now() });
       netRender();
     });
     conn.on('data', (msg) => {
       if (NET.conn !== conn || !msg) return;
-      if (msg.t === 'estado') { NET.view = msg.v; NET.erro = ''; netAoReceber(); netRender(); }
+      NET.ultimoMsg = Date.now();
+      if (msg.t === 'pong') { NET.hostPinga = true; return; }
+      if (msg.t === 'id') {
+        // A sala reconheceu pelo nome que é a mesma pessoa de antes, com outro navegador ou celular
+        const id = String(msg.cid || '').slice(0, 24);
+        if (id) { NET.meuId = id; LS.set('net.cid', id); }
+        return;
+      }
+      if (msg.t === 'estado') { NET.view = msg.v; NET.erro = ''; NET.forcar = false; netAoReceber(); netRender(); }
       else if (msg.t === 'erro') {
         NET.erro = msg.msg;
-        if (msg.fatal) { NET.parar = true; NET.status = 'recusado'; LS.del('net.ultima'); }
+        if (msg.fatal) { NET.parar = true; NET.status = msg.tirado ? 'tirado' : 'recusado'; NET.view = null; NET.painel = false; LS.del('net.ultima'); }
         netRender();
       } else if (msg.t === 'fim') {
         NET.parar = true; NET.status = 'encerrada'; NET.view = null; LS.del('net.ultima'); netRender();
@@ -7433,12 +7564,24 @@ button.dp-tok:active { transform: scale(0.95); }
   function netAgendarReconexao() {
     clearTimeout(NET.retry);
     if (NET.parar || NET.papel !== 'conv') return;
-    if (NET.tentativas++ > 30) { NET.status = 'caiu'; netRender(); return; }
+    const n = NET.tentativas++;
+    // No meio de uma partida, continua tentando (cada vez mais devagar) até a sala voltar
+    if (n > (NET.view ? 120 : 30)) { NET.status = 'caiu'; netRender(); return; }
     NET.retry = setTimeout(() => {
       if (NET.papel !== 'conv' || NET.parar) return;
       if (NET.peer && !NET.peer.destroyed && NET.peer.open) netConectar();
       else netEntrar(NET.codigo, true);
-    }, 2500);
+    }, Math.min(10000, 2500 + n * 300));
+  }
+  function netForcarReconexao() {
+    const c = NET.conn;
+    NET.conn = null;
+    NET.hostPinga = false;
+    try { if (c) c.close(); } catch (e) { /* ok */ }
+    NET.status = 'reconectando';
+    NET.tentativas = 0;
+    netRender();
+    netAgendarReconexao();
   }
   function netAoReceber() {
     const v = NET.view;
@@ -7452,6 +7595,8 @@ button.dp-tok:active { transform: scale(0.95); }
   function netSair(silencioso) {
     clearTimeout(NET.retry);
     clearInterval(NET.relogio);
+    clearInterval(NET.vigia);
+    Object.assign(NET, { vigia: 0, semSinal: 0, hostPinga: false, painel: false });
     if (NET.papel === 'host') {
       for (const conn of NET.conns.values()) { try { conn.send({ t: 'fim' }); } catch (e) { /* ok */ } }
       if (!silencioso) LS.del('net.host');
@@ -8193,6 +8338,117 @@ button.dp-tok:active { transform: scale(0.95); }
 
   const NET_ACOES = { mb: mbNetAcao, imp: impNetAcao, em: emNetAcao, dh: dhNetAcao, pto: ptoNetAcao, pal: palNetAcao, qd: qdNetAcao, t5: t5NetAcao, hf: hfNetAcao };
   const NET_VISOES = { mb: mbNetVisao, imp: impNetVisao, em: emNetVisao, dh: dhNetVisao, pto: ptoNetVisao, pal: palNetVisao, qd: qdNetVisao, t5: t5NetVisao, hf: hfNetVisao };
+  // Quando alguém sai no meio da partida: tira a pessoa da rodada e, se só faltava ela, o jogo segue sozinho
+  const netSemId = (J, id) => { J.ids = (J.ids || []).filter((x) => x !== id); };
+  const NET_TIRAR = {
+    mb: (J, id) => {
+      netSemId(J, id);
+      if (J.fase === 'escrever') {
+        delete J.mentiras[id]; delete J.erros[id];
+        if (!mbFaltamEscrever(J).length && Object.keys(J.mentiras).length) mbNetIrVotar(J);
+      } else if (J.fase === 'votar') {
+        delete J.votos[id];
+        if (!mbFaltamVotar(J).length) mbNetApurar(J);
+      }
+    },
+    imp: (J, id) => {
+      if (!J.ids.includes(id)) return;
+      netSemId(J, id);
+      if (J.fase === 'resultado') return;
+      if (J.impostores.includes(id)) {
+        // Sem o impostor a rodada não faz sentido: se já tinham descoberto, os inocentes ganham; senão, nova rodada
+        if (J.fase === 'chute') impNetPontuar(J, 'inocentes');
+        else impNetRodada(J);
+        return;
+      }
+      delete J.prontos[id]; delete J.votos[id];
+      Object.keys(J.votos).forEach((v) => { if (J.votos[v].includes(id)) delete J.votos[v]; });
+      if (J.inicia === id) J.inicia = J.ids[0];
+      if (J.fase === 'ver' && !impFaltamProntos(J).length) impNetConversa(J);
+      else if (J.fase === 'votar' && !impFaltamVotos(J).length && Object.keys(J.votos).length) impNetApurar(J);
+    },
+    em: (J, id) => {
+      netSemId(J, id);
+      if (J.vaca === id) J.vaca = null;
+      if (J.fase === 'escrever') {
+        delete J.respostas[id];
+        if (!emFaltam(J).length && Object.keys(J.respostas).length) emNetAgrupar(J);
+      } else if (J.fase === 'agrupar') {
+        delete J.respostas[id];
+        J.grupos = J.grupos.map((g) => g.filter((x) => x !== id)).filter((g) => g.length).sort((a, b) => b.length - a.length);
+      }
+    },
+    dh: (J, id) => {
+      netSemId(J, id);
+      if (J.fase === 'escrever') {
+        delete J.respostas[id]; delete J.erros[id];
+        if (!dhFaltam(J).length && Object.keys(J.respostas).length) dhNetIrJulgar(J);
+      }
+    },
+    pto: (J, id) => {
+      netSemId(J, id);
+      if (J.fase === 'chutar') {
+        delete J.chutes[id];
+        if (!ptoFaltam(J).length && Object.keys(J.chutes).length) ptoNetApurar(J);
+      }
+    },
+    pal: (J, id) => {
+      netSemId(J, id);
+      if (J.fase === 'resultado' || J.fase === 'fim') return;
+      const i = (J.ordem || []).indexOf(id);
+      if (i >= 0) {
+        J.ordem.splice(i, 1);
+        if (J.fase === 'debate') {
+          if (i < J.k) J.k--;
+          else if (i === J.k) J.fimFala = null;
+          if (J.k >= J.ordem.length) { J.fase = 'votar'; J.votos = {}; J.k = Math.max(0, J.ordem.length - 1); }
+        }
+      }
+      if (J.fase === 'votar') {
+        delete J.votos[id];
+        Object.keys(J.votos).forEach((v) => { if (J.votos[v] === id) delete J.votos[v]; });
+        if (!palFaltamVotos(J).length && Object.keys(J.votos).length) palNetApurar(J);
+      }
+    },
+    qd: (J, id) => {
+      netSemId(J, id);
+      if (J.fase === 'escrever') {
+        delete J.respostas[id];
+        if (!qdFaltamEscrever(J).length && Object.keys(J.respostas).length >= 2) qdNetIrVotar(J);
+      } else if (J.fase === 'votar') {
+        delete J.votos[id];
+        // A resposta de quem saiu sai da votação (os palpites já dados são renumerados)
+        const k = J.opcoes.findIndex((o) => o.dono === id);
+        if (k >= 0 && J.opcoes.length > 2) {
+          J.opcoes.splice(k, 1);
+          Object.keys(J.votos).forEach((vid) => {
+            const g = {};
+            Object.keys(J.votos[vid]).forEach((i) => { const n = +i; if (n !== k) g[n > k ? n - 1 : n] = J.votos[vid][i]; });
+            J.votos[vid] = g;
+          });
+        }
+        if (!qdFaltamVotar(J).length && Object.keys(J.votos).length) qdNetApurar(J);
+      }
+    },
+    t5: (J, id) => {
+      netSemId(J, id);
+      if (J.fase !== 'ordenar') return;
+      delete J.palpites[id];
+      // Quem montava o ranking saiu antes de mandar: a vez passa para o próximo
+      if (id === J.dono && !J.secreta) { t5NetRodada(J); return; }
+      if (J.secreta && !t5Faltam(J).length && Object.keys(J.palpites).length) t5NetApurar(J);
+    },
+    hf: (J, id) => {
+      netSemId(J, id);
+      if (J.fase === 'resultado' || J.fase === 'fim') return;
+      J.fala = J.fala.filter((x) => x !== id);
+      // Sem o mentiroso a rodada não faz sentido: começa outra história
+      if (id === J.mentiroso) { hfNetRodada(J); return; }
+      delete J.votos[id];
+      Object.keys(J.votos).forEach((v) => { if (J.votos[v] === id) delete J.votos[v]; });
+      if (J.fase === 'votar' && !hfFaltam(J).length && Object.keys(J.votos).length) hfNetApurar(J);
+    }
+  };
 
   // ----- Telas -----
   let netSel = [];
@@ -8239,29 +8495,34 @@ button.dp-tok:active { transform: scale(0.95); }
     const guarda = ativo && ativo.id && ativo.closest && ativo.closest('#t-net') && ativo.tagName === 'INPUT'
       ? { id: ativo.id, valor: ativo.value, ini: ativo.selectionStart, fim: ativo.selectionEnd } : null;
     const v = NET.view;
-    const chaveTela = v ? `${v.tela}|${v.rodada || ''}|${v.pergunta || ''}` : '';
+    const chaveTela = v ? `${v.tela}|${v.rodada || ''}|${v.pergunta || ''}|${(v.opcoes || []).length}` : '';
     if (chaveTela !== NET.ultimaTela) { netSel = []; NET.rascunho = ''; NET.ultimaTela = chaveTela; }
     const jogoAtual = NET.papel && v && v.jogo;
     tela.className = 'tela' + (jogoAtual ? ` acento ${v.jogo}` : '');
+    const emJogo = !!(NET.papel && v && v.jogadores && v.tela !== 'lobby');
+    const offs = emJogo ? v.jogadores.filter((p) => !p.online).length : 0;
     const voltar = `<header class="dd-topo">
       <button class="btn-icone" data-acao="ir" data-tela="lib" aria-label="Voltar para os jogos">‹</button>
       <span class="rotulo">${NET.papel ? `Sala <b>${esc(NET.codigo)}</b>${jogoAtual ? ' · ' + netJogoNome(v.jogo) : ''}` : 'Cada um no seu celular'}</span>
+      ${emJogo ? `<button class="btn-icone net-btn-gente${offs ? ' alerta' : ''}" data-acao="net-painel" aria-pressed="${NET.painel}" aria-label="Quem está na sala${offs ? `, ${offs} sem conexão` : ''}">${GENTE_SVG}${offs ? `<span class="net-badge">${offs}</span>` : ''}</button>` : ''}
     </header>`;
     let h = '';
     if (!NET.papel) h = voltar + netInicioHtml();
-    else if (['naoachou', 'recusado', 'encerrada', 'caiu', 'semrede', 'incompativel'].includes(NET.status) && !(NET.status === 'semrede' && v)) {
+    else if (['naoachou', 'recusado', 'tirado', 'encerrada', 'caiu', 'semrede', 'incompativel'].includes(NET.status) && !(NET.status === 'semrede' && v)) {
       const msg = {
         naoachou: [`Sala ${esc(NET.codigo)} não encontrada`, 'Confira o código com quem criou a sala. Ela precisa estar com o Resenha aberto.'],
         recusado: ['Não deu para entrar', esc(NET.erro)],
+        tirado: ['Você saiu da sala', `${esc(NET.erro)} Se foi por engano, dá para entrar de novo: seus pontos continuam guardados.`],
         encerrada: ['A sala foi encerrada', 'Quem criou a sala saiu. Dá para criar outra ou entrar numa nova.'],
         caiu: ['A conexão caiu', 'Não foi possível voltar para a sala. Confira a internet e tente de novo.'],
         semrede: ['Sem conexão', 'Para criar ou entrar numa sala, os celulares precisam de internet só para se encontrarem.'],
         incompativel: ['Este navegador não suporta o modo em rede', 'Use o Chrome atualizado no Android.']
       }[NET.status];
+      const tentar = { naoachou: 'Tentar de novo', caiu: 'Tentar de novo', semrede: 'Tentar de novo', recusado: 'Tentar de novo', tirado: 'Entrar de novo' }[NET.status];
       h = `${voltar}
         <div class="passe"><h2 class="vez-time" style="font-size:clamp(1.9rem,9vw,2.6rem)">${msg[0]}</h2><p class="instr">${msg[1]}</p></div>
         <div class="pilha" style="margin-top:auto">
-          ${NET.status === 'naoachou' || NET.status === 'caiu' || NET.status === 'semrede' ? `<button class="btn btn-prim btn-grande" data-acao="net-tentar">Tentar de novo</button>` : ''}
+          ${tentar ? `<button class="btn btn-prim btn-grande" data-acao="net-tentar">${tentar}</button>` : ''}
           <button class="btn btn-fantasma" data-acao="net-sair">Voltar</button>
         </div>`;
     } else if (!v) {
@@ -8273,8 +8534,12 @@ button.dp-tok:active { transform: scale(0.95); }
         </div>
         <button class="btn btn-fantasma" style="margin-top:auto" data-acao="net-sair">Cancelar</button>`;
     } else {
-      const aviso = NET.status === 'reconectando' || NET.status === 'semrede' ? '<div class="net-faixa">Reconectando com a sala…</div>' : '';
-      h = voltar + aviso + netVisaoHtml(v);
+      const caido = NET.status === 'reconectando' || NET.status === 'semrede';
+      const aviso = !caido ? '' : NET.papel === 'host'
+        ? '<div class="net-faixa">Sem conexão com a internet. Quem está na sala continua jogando, mas quem cair só volta quando a internet voltar.</div>'
+        : '<div class="net-faixa">Reconectando com a sala…</div>';
+      if (!emJogo) NET.painel = false;
+      h = voltar + aviso + (NET.painel ? netPainelHtml(v) : netVisaoHtml(v));
     }
     tela.innerHTML = h;
     if (guarda) {
@@ -8341,6 +8606,38 @@ button.dp-tok:active { transform: scale(0.95); }
       </div>
       <p class="aviso" id="net-aviso" role="status">${esc(NET.erro || '')}</p>`;
   }
+  const GENTE_SVG = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.6 6.5-5.6s5.9 2 6.5 5.6"/><circle cx="17" cy="9" r="2.8"/><path d="M16.5 14.5c2.6.2 4.4 1.9 5 5"/></svg>';
+  const netCodigoBoxHtml = (v) => `
+    <div class="net-codigo-box">
+      <div class="net-codigo-txt"><span class="rotulo">Código da sala</span><span class="net-codigo">${esc(v.codigo)}</span>
+        <span class="instr" style="font-size:.85rem">No Resenha, toque em <b>Cada um no seu celular</b> e digite o código.</span></div>
+      ${v.souHost ? '<div class="net-qr" id="net-qr" aria-label="QR code para entrar na sala"></div>' : ''}
+    </div>`;
+  // Lista de quem está na sala. Quem criou a sala pode tirar qualquer pessoa, conectada ou não.
+  const netGenteHtml = (v, emJogo) => `<ul class="net-gente">${v.jogadores.map((p) => `
+    <li class="${p.online ? '' : 'off'}"><span class="net-ponto"></span><span class="nm">${esc(p.nome)}</span>
+      ${p.host ? '<small>criou a sala</small>' : ''}${p.id === v.euId ? '<small>você</small>' : ''}${!p.online ? `<small>${emJogo ? 'sem conexão' : 'saiu'}</small>` : ''}
+      ${v.souHost && !p.host ? `<button class="net-tirar" data-acao="net-host" data-a="tirar" data-id="${esc(p.id)}" data-confirma="Tirar?" aria-label="Tirar ${esc(p.nome)} da sala">Tirar</button>` : ''}
+    </li>`).join('')}</ul>`;
+  function netPainelHtml(v) {
+    const on = v.jogadores.filter((p) => p.online).length;
+    return `
+      <div class="grupo" style="gap:8px">
+        <h2 class="vez-time" style="font-size:clamp(1.9rem,9vw,2.6rem)">Quem está na sala</h2>
+        <p class="instr">${v.souHost
+          ? 'Se alguém travou ou caiu e não consegue voltar, toque em <b>Tirar</b>. A pessoa entra de novo com o código e continua com os pontos. Se o jogo estava esperando só por ela, ele segue sozinho.'
+          : 'Quem cai volta sozinho quando a internet voltar. Se alguém ficar travado, quem criou a sala pode tirar e a pessoa entra de novo com o código.'}</p>
+      </div>
+      <div class="grupo">
+        <div class="rotulo-linha"><h3 class="rotulo">Na sala</h3><span class="meta">${on} ${on === 1 ? 'conectada' : 'conectadas'}</span></div>
+        ${netGenteHtml(v, true)}
+      </div>
+      ${netCodigoBoxHtml(v)}
+      <div class="pilha" style="margin-top:auto">
+        <button class="btn btn-prim btn-grande" data-acao="net-painel">Voltar ao jogo</button>
+        ${v.souHost ? '<button class="link" style="align-self:center" data-acao="net-host" data-a="sala" data-confirma="Encerrar a partida e voltar para a sala?">Encerrar partida</button>' : ''}
+      </div>`;
+  }
   function netVisaoHtml(v) {
     const souHost = v.souHost;
     const host = v.jogadores.find((p) => p.host);
@@ -8364,18 +8661,10 @@ button.dp-tok:active { transform: scale(0.95); }
         hf: () => `<div class="grupo"><h3 class="rotulo">Rodadas</h3>${segs('hf-rodadas', HF_RODADAS.map((n) => [n, n]), v.cfg.hf.rodadas)}</div>`
       };
       return `
-        <div class="net-codigo-box">
-          <div class="net-codigo-txt"><span class="rotulo">Código da sala</span><span class="net-codigo">${esc(v.codigo)}</span>
-            <span class="instr" style="font-size:.85rem">No Resenha, toque em <b>Cada um no seu celular</b> e digite o código.</span></div>
-          ${souHost ? '<div class="net-qr" id="net-qr" aria-label="QR code para entrar na sala"></div>' : ''}
-        </div>
+        ${netCodigoBoxHtml(v)}
         <div class="grupo">
           <div class="rotulo-linha"><h3 class="rotulo">Na sala</h3><span class="meta">${on.length} ${on.length === 1 ? 'pessoa' : 'pessoas'}</span></div>
-          <ul class="net-gente">${v.jogadores.map((p) => `
-            <li class="${p.online ? '' : 'off'}"><span class="net-ponto"></span><span class="nm">${esc(p.nome)}</span>
-              ${p.host ? '<small>criou a sala</small>' : ''}${p.id === v.euId ? '<small>você</small>' : ''}${!p.online ? '<small>saiu</small>' : ''}
-              ${souHost && !p.online && !p.host ? `<button class="btn-icone" data-acao="net-host" data-a="remover" data-id="${esc(p.id)}" aria-label="Remover ${esc(p.nome)}">×</button>` : ''}
-            </li>`).join('')}</ul>
+          ${netGenteHtml(v, false)}
         </div>
         ${souHost ? `
         <div class="grupo">
@@ -8879,7 +9168,11 @@ button.dp-tok:active { transform: scale(0.95); }
     },
     'net-voltar': (b) => { if (!NET.nome) { NET.erro = 'Escreva seu nome antes.'; netRender(); return; } netEntrar(b.dataset.v); },
     'net-retomar': () => netRetomarHost(),
-    'net-tentar': () => { if (NET.papel === 'host') { NET.status = 'conectando'; netAbrirHost(); netRender(); } else netEntrar(NET.codigo); },
+    'net-tentar': () => {
+      if (NET.papel === 'host') { NET.status = 'conectando'; NET.restaurando = !!(NET.host && NET.host.aberta); netAbrirHost(); netRender(); }
+      else netEntrar(NET.codigo);
+    },
+    'net-painel': () => { NET.painel = !NET.painel; netRender(); const t = $('#t-net'); if (t) t.scrollTop = 0; },
     'net-sair': () => { netSair(false); NET.codigoDigitado = ''; netRender(); },
     'net-host': (b) => {
       const d = b.dataset, m = { a: d.a };
@@ -8957,7 +9250,21 @@ button.dp-tok:active { transform: scale(0.95); }
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible' && NET.papel) {
       pedirWake();
-      if (NET.papel === 'conv' && NET.conn && !NET.conn.open && !NET.parar) { NET.tentativas = 0; netAgendarReconexao(); }
+      if (NET.papel === 'conv' && !NET.parar) {
+        const c = NET.conn;
+        if (!c || !c.open) { NET.tentativas = 0; netAgendarReconexao(); }
+        else if (NET.hostPinga) {
+          // Voltou de segundo plano: confere se a sala ainda responde. Sem resposta em 4 s, reconecta.
+          const desde = Date.now();
+          try { c.send({ t: 'ping' }); } catch (e) { /* ok */ }
+          setTimeout(() => { if (NET.conn === c && NET.papel === 'conv' && !NET.parar && NET.ultimoMsg < desde) netForcarReconexao(); }, 4000);
+        }
+      } else if (NET.papel === 'host') {
+        // O celular de quem criou a sala pode ter ficado parado: dá um tempo antes de dar alguém como caído
+        const agora = Date.now();
+        for (const conn of NET.conns.values()) conn._visto = Math.max(conn._visto || 0, agora - 20000);
+        netVigia();
+      }
     }
   });
   window.addEventListener('pagehide', () => { if (NET.papel === 'host') netSalvarHost(); });

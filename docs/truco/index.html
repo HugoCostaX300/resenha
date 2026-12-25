@@ -177,6 +177,17 @@ body.morte .app{filter:sepia(.85) saturate(.55) brightness(.6);transition:filter
 .col h3{margin:0 0 6px;font-family:"IM Fell English SC";font-weight:400;font-size:17px}
 .col p{margin:3px 0;color:var(--bone)}
 .col .vago{color:#ffffff55}
+button.lnk{background:none;border:0;color:var(--gold);font:700 14px Asap,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px}
+.col p.pl{display:flex;align-items:center;justify-content:space-between;gap:6px}
+button.b.tirar{min-height:34px;padding:2px 12px;font-size:13px;flex:none}
+button.b.tirar[data-armado]{background:var(--red);color:#fff}
+#bmesa.alerta{border-color:var(--red);color:#ffb4a6}
+.gente{display:flex;flex-direction:column;gap:6px;margin:10px 0 14px}
+.pess{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:#0005;border-left:4px solid #ffffff22}
+.pess.A{border-left-color:var(--gold)}.pess.B{border-left-color:var(--red)}
+.pess .pn{flex:1;min-width:0;display:flex;flex-direction:column}.pess .pn small{color:var(--dim);font-size:12px}
+.pess.off .pn{opacity:.55}
+.pess .pt{width:10px;height:10px;border-radius:50%;background:#5fd17a;flex:none}.pess.off .pt{background:#777}.pess .pt.diabo{background:var(--red)}
 .aviso{color:var(--gold)!important;font-weight:700}
 .toast{position:fixed;left:50%;top:12px;translate:-50% 0;z-index:20;background:var(--bone);color:#2a120d;padding:10px 16px;border-radius:12px;font-weight:700;box-shadow:0 8px 24px #000b;max-width:92vw;animation:entra .25s}
 .toast.sinal{background:#1b2c3a;color:#dbeefa;border:2px solid #8fb3c8}
@@ -251,6 +262,7 @@ button.b.ok{--c:#e2d3b0;color:#1e0c08}button.b.ok:hover{--c:#f0e4c6}
   <header class="top">
     <h1>Truco <b>Maldito</b></h1>
     <span class="pill" id="info"></span>
+    <button class="ib" data-go="mesa" id="bmesa" aria-label="Quem está na mesa" hidden>Mesa</button>
     <button class="ib" data-go="log" aria-label="Histórico">Histórico</button>
     <button class="ib" data-go="regras" aria-label="Regras">?</button>
   </header>
@@ -435,53 +447,110 @@ const FX={blefe:['Blefe insano',50],mentira:['Envido mentiroso',30],virada:['Vir
 const MOEDAS0=150,LOJA_MS=30000;
 
 // ---------- Rede ----------
-const NET={papel:null,peer:null,conn:null,codigo:'',nome:'',status:'',conns:new Map(),saindo:false,tent:0};
+const NET={papel:null,peer:null,conn:null,codigo:'',nome:'',status:'',conns:new Map(),saindo:false,tent:0,aberta:false,vig:0,ult:0,pinga:false,rt:0,semSinal:0,mesaKey:''};
 function peerCfg(){const c={debug:0};try{const q=new URLSearchParams(location.search).get('peer');if(q){const[h,p]=q.split(':');Object.assign(c,{host:h,port:+p||9000,path:'/',secure:false})}}catch(e){}return c}
 const novoCodigo=()=>Array.from({length:4},()=>LETRAS[rnd()*LETRAS.length|0]).join('');
 const temPeer=()=>typeof Peer!=='undefined';
 
 // ===== HOST =====
 let L=null,G=null,H=null; // lobby, partida, mão (só no host)
-function hostCriar(nome){NET.papel='host';NET.nome=nome;NET.codigo=novoCodigo();L={modo:2,jog:[{cid:CID,nome,team:'A',online:true}]};G=null;H=null;abrirHost();transmitir()}
+function hostCriar(nome){NET.papel='host';NET.nome=nome;NET.codigo=novoCodigo();NET.aberta=false;L={modo:2,jog:[{cid:CID,nome,team:'A',online:true}]};G=null;H=null;abrirHost();transmitir()}
 function abrirHost(){
  if(NET.peer)try{NET.peer.destroy()}catch(e){}
- NET.status='conectando';
+ NET.status='conectando';NET.semSinal=0;ligaVigia();
  const peer=new Peer(PREF+NET.codigo,peerCfg());NET.peer=peer;
- peer.on('open',()=>{NET.status='ok';NET.tent=0;transmitir()});
- peer.on('connection',conn=>{conn.on('data',m=>processa(conn.cid,m,conn));conn.on('close',()=>hostSaiu(conn));conn.on('error',()=>hostSaiu(conn))});
- peer.on('disconnected',()=>{if(NET.peer===peer&&!peer.destroyed)try{peer.reconnect()}catch(e){}});
+ peer.on('open',()=>{if(NET.peer!==peer)return;NET.status='ok';NET.tent=0;NET.aberta=true;NET.semSinal=0;transmitir()});
+ peer.on('connection',conn=>{conn._v=Date.now();conn.on('data',m=>processa(conn.cid,m,conn));conn.on('close',()=>hostSaiu(conn));conn.on('error',()=>hostSaiu(conn))});
+ // Quem já está na mesa continua jogando (a conexão é direta); só não entra ninguém até o servidor voltar
+ peer.on('disconnected',()=>{if(NET.peer!==peer||peer.destroyed)return;if(NET.status==='ok'){NET.status='semrede';render()}if(!NET.semSinal){NET.semSinal=Date.now();try{peer.reconnect()}catch(e){}}});
  peer.on('error',e=>{if(NET.peer!==peer)return;
-  if(e.type==='unavailable-id'){if(NET.tent++<8){setTimeout(()=>{if(NET.papel==='host'&&NET.peer===peer)abrirHost()},3000);return}NET.codigo=novoCodigo();NET.tent=0;abrirHost();return}
+  // Numa sala que já abriu, o código fica preso no servidor por uns segundos depois de uma queda.
+  // Nunca troca o código nesse caso (senão ninguém acha mais a sala): o vigia tenta de novo até liberar.
+  if(e.type==='unavailable-id'){if(NET.aberta)return;NET.codigo=novoCodigo();abrirHost();return}
   if(['network','server-error','socket-error','socket-closed','browser-incompatible'].includes(e.type)){NET.status='semrede';render()}});
+}
+// Vigia a cada 3 s: ligação do anfitrião com o servidor, quem parou de responder, e se a sala ainda responde (convidado)
+function ligaVigia(){if(!NET.vig)NET.vig=setInterval(vigia,3000)}
+function vigia(){
+ const ag=Date.now();
+ if(NET.papel==='host'){
+  const p=NET.peer;
+  if(!p||p.destroyed){abrirHost();return}
+  if(p.disconnected){NET.semSinal=NET.semSinal||ag;if(ag-NET.semSinal>60000){abrirHost();return}try{p.reconnect()}catch(e){}}else NET.semSinal=0;
+  let mud=false;
+  for(const[cid,c]of NET.conns){if(!c._ping||ag-(c._v||0)<=40000)continue;NET.conns.delete(cid);c.cid=null;try{c.close()}catch(e){}const j=jogadores().find(x=>x.cid===cid);if(j&&j.online){j.online=false;mud=true}}
+  if(mud)transmitir();
+ }else if(NET.papel==='cli'&&!NET.saindo){
+  const c=NET.conn;
+  if(c&&c.open){try{c.send({t:'ping'})}catch(e){}if(NET.pinga&&ag-NET.ult>12000)forcaReconexao()}
+ }
+}
+// Conexão viva de verdade (aberta e respondendo há pouco tempo)
+const ativo=p=>{if(p.cid===CID)return true;const k=NET.conns.get(p.cid);return !!(p.online&&k&&k.open&&!(k._ping&&Date.now()-(k._v||0)>10000))};
+function avisaTirado(cid){const c=NET.conns.get(cid);NET.conns.delete(cid);if(!c)return;c.cid=null;
+ try{c.send({t:'erro',fatal:true,tirado:true,msg:`${NET.nome} tirou você da mesa. Dá para sentar de novo entrando com o código ${NET.codigo}.`})}catch(e){}
+ setTimeout(()=>{try{c.close()}catch(e){}},500)}
+// O chefe da mesa tira alguém. Na sala de espera a pessoa some da lista; na partida o lugar fica vago e o Diabo joga por ele
+function tirar(i){
+ if(!G){const p=L.jog[i];if(!p||p.cid===CID)return;L.jog.splice(i,1);avisaTirado(p.cid);transmitir();return}
+ const p=G.seats[i];if(!p||p.cid===CID||p.vaga)return;
+ const old=p.cid;p.vaga=true;p.online=false;p.cid=null;
+ log(`${p.nome} saiu da mesa. O Diabo joga no lugar até alguém sentar.`);
+ avisaTirado(old);transmitir();
 }
 const jogadores=()=>G?G.seats:L.jog;
 function hostSaiu(conn){const p=jogadores().find(x=>x.cid===conn.cid);if(p&&NET.conns.get(p.cid)===conn){p.online=false;NET.conns.delete(p.cid);transmitir()}}
 function processa(cid,m,conn){
  if(!m||typeof m!=='object')return;
+ if(conn){conn._v=Date.now();if(m.t==='ping'){conn._ping=true;try{conn.send({t:'pong'})}catch(e){}return}}
  if(m.t==='entrar'){
   const nome=String(m.nome||'').trim().slice(0,16),c=String(m.cid||'').slice(0,24);if(!nome||!c||!conn)return;
-  conn.cid=c;let p=jogadores().find(x=>x.cid===c);
+  let p=jogadores().find(x=>x.cid===c);
   if(!p){
-   if(G){conn.send({t:'erro',fatal:true,msg:'A partida já começou nessa sala.'});return}
-   if(L.jog.length>=6){conn.send({t:'erro',fatal:true,msg:'A sala já tem 6 pessoas.'});return}
-   if(L.jog.some(x=>x.nome.toLowerCase()===nome.toLowerCase())){conn.send({t:'erro',fatal:true,msg:`Já tem alguém chamado ${nome} na sala.`});return}
-   const na=L.jog.filter(x=>x.team==='A').length,nb=L.jog.length-na;
-   p={cid:c,nome,team:na<=nb?'A':'B',online:true};L.jog.push(p);
-   if(L.jog.length>L.modo)L.modo=L.jog.length<=2?2:L.jog.length<=4?4:6;
+   const igual=nome.toLowerCase();
+   if(G){
+    // Mesma pessoa voltando por outro navegador ou celular: senta no lugar dela de novo
+    const mesmo=G.seats.find(x=>!x.vaga&&x.nome.toLowerCase()===igual);
+    if(mesmo){
+     if(ativo(mesmo)){conn.send({t:'erro',fatal:true,msg:`Já tem alguém chamado ${nome} conectado na mesa. Se for você em outro celular, espere uns segundos e tente de novo.`});return}
+     const k=NET.conns.get(mesmo.cid);if(k){NET.conns.delete(mesmo.cid);k.cid=null;try{k.close()}catch(e){}}
+     mesmo.cid=c;p=mesmo;
+    }else{
+     // Lugar vago (alguém foi tirado): quem entrar senta nele
+     const vg=G.seats.find(x=>x.vaga);
+     if(!vg){conn.send({t:'erro',fatal:true,msg:'A partida já começou e a mesa está cheia. Se for para entrar no lugar de alguém, peça para quem criou a sala tirar essa pessoa.'});return}
+     if(G.seats.some(x=>!x.vaga&&x.nome.toLowerCase()===igual)){conn.send({t:'erro',fatal:true,msg:`Já tem alguém chamado ${nome} na mesa.`});return}
+     vg.vaga=false;vg.cid=c;vg.nome=nome;p=vg;log(`${nome} sentou no lugar vago.`);
+    }
+   }else{
+    const mesmo=L.jog.find(x=>x.nome.toLowerCase()===igual);
+    if(mesmo){
+     if(ativo(mesmo)){conn.send({t:'erro',fatal:true,msg:`Já tem alguém chamado ${nome} na sala.`});return}
+     const k=NET.conns.get(mesmo.cid);if(k){NET.conns.delete(mesmo.cid);k.cid=null;try{k.close()}catch(e){}}
+     mesmo.cid=c;p=mesmo;
+    }else{
+     if(L.jog.length>=6){conn.send({t:'erro',fatal:true,msg:'A sala já tem 6 pessoas.'});return}
+     const na=L.jog.filter(x=>x.team==='A').length,nb=L.jog.length-na;
+     p={cid:c,nome,team:na<=nb?'A':'B',online:true};L.jog.push(p);
+     if(L.jog.length>L.modo)L.modo=L.jog.length<=2?2:L.jog.length<=4?4:6;
+    }
+   }
   }
-  p.online=true;const old=NET.conns.get(c);if(old&&old!==conn)try{old.close()}catch(e){}
+  conn.cid=c;
+  p.online=true;const old=NET.conns.get(c);if(old&&old!==conn){old.cid=null;try{old.close()}catch(e){}}
   NET.conns.set(c,conn);transmitir();return;
  }
  if(!cid)return;
  if(m.t==='fala'){if(!G)return;const s=seatDe(cid);const txt=String(m.txt||'').slice(0,40);if(FALAS.includes(txt))falaTodos(s,txt,false);return}
  if(m.t==='sinal'){if(!G||G.n<4)return;const s=seatDe(cid),txt=String(m.txt||'');if(!SINAIS.includes(txt))return;
   for(let i=0;i<G.n;i++)if(i!==s&&tm(i)===tm(s))enviarPara(G.seats[i].cid,{t:'sinal',de:G.seats[s].nome,txt});return}
+ if(m.t==='tirar'&&cid===CID){tirar(+m.i);return}
  if(m.t==='time'&&!G){const p=L.jog.find(x=>x.cid===cid);if(p&&(m.team==='A'||m.team==='B')){p.team=m.team;transmitir()}return}
  if(cid!==CID&&!G)return;
  if(m.t==='modo'&&!G&&cid===CID){if([2,4,6].includes(m.n)){L.modo=m.n;transmitir()}return}
  if(m.t==='iniciar'&&cid===CID)return iniciar();
  if(m.t==='revanche'&&cid===CID&&G&&G.fase==='fim')return revanche();
- if(m.t==='lobby'&&cid===CID&&G&&G.fase==='fim'){L.jog=G.seats.map(p=>({cid:p.cid,nome:p.nome,team:p.team,online:p.online}));G=null;H=null;transmitir();return}
+ if(m.t==='lobby'&&cid===CID&&G&&G.fase==='fim'){L.jog=G.seats.filter(p=>!p.vaga).map(p=>({cid:p.cid,nome:p.nome,team:p.team,online:p.online}));G=null;H=null;transmitir();return}
  if(m.t==='acao'&&G){const s=seatDe(cid);if(s>=0)hostAcao(s,String(m.a),m.arg)}
 }
 const seatDe=cid=>G?G.seats.findIndex(p=>p.cid===cid):-1;
@@ -638,10 +707,10 @@ function fimJogo(loser,why){
  transmitir();
 }
 function vista(s){
- if(!G)return{fase:'lobby',codigo:NET.codigo,modo:L.modo,host:true,jog:L.jog.map(p=>({nome:p.nome,team:p.team,online:p.online,eu:p.cid===s})),ok:lobbyOk(),status:NET.status};
+ if(!G)return{fase:'lobby',codigo:NET.codigo,modo:L.modo,host:true,jog:L.jog.map((p,i)=>({i,nome:p.nome,team:p.team,online:p.online,eu:p.cid===s})),ok:lobbyOk(),status:NET.status};
  const h=H;
  return{fase:G.fase,codigo:NET.codigo,n:G.n,eu:s,status:NET.status,
-  seats:G.seats.map((p,i)=>({nome:p.nome,online:p.online,nc:h?h.hands[i].length:0})),
+  seats:G.seats.map((p,i)=>({nome:p.nome,online:p.online,vaga:!!p.vaga,nc:h?h.hands[i].length:0})),
   chips:G.chips,marcas:G.marcas[s]||[],copos:G.copos.map(c=>({b:c.bebido,v:c.bebido&&c.veneno})),maoNo:G.maoNo,castigo:G.castigo,over:G.over,placar:G.placar,log:G.log.slice(0,16),
   h:h&&{mao:h.mao,minha:h.hands[s],tricks:h.tricks,turn:h.turn,truco:h.truco,env:{done:h.env.done,pend:h.env.pend,calls:h.env.calls,by:h.env.by},ended:h.ended,res:h.res,ante:h.ante,voo:h.voo,envRev:h.envRev,revel:h.ended?h.hands:null,
    ef:{mordaca:h.ef.mordaca,cabresto:h.ef.cabresto,seguro:h.ef.seguro[tm(s)]},vistos:h.vistos[s],loja:{pronto:h.loja.pronto,comprei:h.loja.compras.includes(s),resta:Math.max(0,h.loja.fim-Date.now())}}};
@@ -650,11 +719,34 @@ function transmitir(){
  if(NET.papel!=='host')return;
  if(!G){for(const p of L.jog){const v=vista(p.cid);if(p.cid===CID)receber({t:'estado',v});else enviarPara(p.cid,{t:'estado',v})}}
  else G.seats.forEach((p,i)=>enviarPara(p.cid,{t:'estado',v:vista(i)}));
- LS.set('tm-host',{codigo:NET.codigo,nome:NET.nome,L,G,H,t:Date.now()});
+ LS.set('tm-host',{codigo:NET.codigo,nome:NET.nome,L,G,H,t:Date.now(),aberta:NET.aberta});
+ botVaga();
+}
+// Lugar vago: o Diabo joga sozinho (carta mais fraca, aceita tudo, passa na loja, bebe um copo qualquer)
+let botT=0;
+function botVaga(){
+ clearTimeout(botT);
+ if(NET.papel!=='host'||!G||!H||!G.seats.some(p=>p.vaga))return;
+ botT=setTimeout(()=>{
+  if(!G||!H)return;
+  const vagas=G.seats.map((p,i)=>p.vaga?i:-1).filter(i=>i>=0);if(!vagas.length)return;
+  if(G.fase==='loja'){let mud=false;for(const s of vagas)if(!H.loja.pronto[s]){const c=H.hands[s].find(x=>x.cor&&!x.n);if(c)corAuto(H.hands[s],c);H.loja.pronto[s]=true;mud=true}
+   if(!mud)return;if(H.loja.pronto.every(Boolean))return fechaLoja();return transmitir()}
+  if(G.fase==='copo'&&G.castigo&&G.castigo.copo==null&&vagas.includes(G.castigo.seat)){const l=G.copos.map((c,i)=>i).filter(i=>!G.copos[i].bebido);return beber(pick(l))}
+  if(G.fase!=='jogo'||H.ended)return;
+  const q=quem(H);
+  if(q.team){
+   // Resposta de time: o Diabo só responde se ninguém do time estiver conectado
+   const doTime=G.seats.map((p,i)=>i).filter(i=>tm(i)===q.team);
+   if(doTime.some(i=>!G.seats[i].vaga&&G.seats[i].online))return;
+   const s=doTime.find(i=>G.seats[i].vaga);if(s!=null)hostAcao(s,'quero');return;
+  }
+  if(vagas.includes(q.seat)){const m=H.hands[q.seat];let k=0;m.forEach((c,i)=>{if(power(c)<power(m[k]))k=i});hostAcao(q.seat,'jogar',k)}
+ },1600);
 }
 function hostRetomar(){
  const s=LS.get('tm-host',null);if(!s)return;
- NET.papel='host';NET.codigo=s.codigo;NET.nome=s.nome;L=s.L;G=s.G;H=s.H;
+ NET.papel='host';NET.codigo=s.codigo;NET.nome=s.nome;L=s.L;G=s.G;H=s.H;NET.aberta=s.aberta!==false;
  for(const p of jogadores())p.online=p.cid===CID;
  if(G&&G.fase==='loja'){lojaT=setTimeout(fechaLoja,8000)}
  if(G&&G.fase==='resultado'){autoT=setTimeout(()=>{if(quebrou())return fimJogo(null,'fichas');novaMao()},1500)}
@@ -663,24 +755,37 @@ function hostRetomar(){
 
 // ===== CLIENTE =====
 function cliEntrar(codigo,nome){
- NET.papel='cli';NET.codigo=codigo;NET.nome=nome;NET.saindo=false;NET.status='conectando';V=null;
+ NET.papel='cli';NET.codigo=codigo;NET.nome=nome;NET.saindo=false;NET.status='conectando';NET.tent=0;V=null;
  LS.set('tm-cli',{codigo,nome,t:Date.now()});render();
+ cliPeer();
+}
+function cliPeer(){
  if(NET.peer)try{NET.peer.destroy()}catch(e){}
+ ligaVigia();
  const peer=new Peer(peerCfg());NET.peer=peer;
  peer.on('open',()=>{if(NET.peer===peer)conectar()});
- peer.on('disconnected',()=>{if(NET.peer===peer&&!peer.destroyed)try{peer.reconnect()}catch(e){}});
+ peer.on('disconnected',()=>{if(NET.peer!==peer||peer.destroyed||Date.now()-(peer._t||0)<3000)return;peer._t=Date.now();try{peer.reconnect()}catch(e){}});
  peer.on('error',e=>{if(NET.peer!==peer)return;
-  if(e.type==='peer-unavailable'){NET.status='semsala';render();if(!NET.saindo)setTimeout(()=>{if(NET.peer===peer&&NET.papel==='cli')conectar()},3000);return}
-  if(['network','server-error','socket-error','socket-closed','browser-incompatible'].includes(e.type)){NET.status='semrede';render()}});
+  if(e.type==='peer-unavailable'){NET.status='semsala';render();cliReconectar();return}
+  // A conversa com a mesa é direta: se só o servidor cair, quem já está jogando continua
+  if(NET.conn&&NET.conn.open)return;
+  if(['network','server-error','socket-error','socket-closed','browser-incompatible'].includes(e.type)){NET.status='semrede';render();cliReconectar()}});
 }
+function cliReconectar(){
+ if(NET.papel!=='cli'||NET.saindo)return;clearTimeout(NET.rt);
+ NET.rt=setTimeout(()=>{if(NET.papel!=='cli'||NET.saindo)return;if(NET.peer&&NET.peer.open&&!NET.peer.destroyed)conectar();else cliPeer()},Math.min(10000,2000+(NET.tent++)*300));
+}
+function forcaReconexao(){const c=NET.conn;NET.conn=null;NET.pinga=false;try{c&&c.close()}catch(e){}NET.status='reconectando';NET.tent=0;render();cliReconectar()}
 function conectar(){
  const conn=NET.peer.connect(PREF+NET.codigo,{reliable:true});NET.conn=conn;
- conn.on('open',()=>{NET.status='ok';conn.send({t:'entrar',nome:NET.nome,cid:CID});render()});
- conn.on('data',m=>{if(NET.conn===conn)receber(m)});
- conn.on('close',()=>{if(NET.conn!==conn||NET.saindo)return;NET.status='reconectando';render();setTimeout(()=>{if(NET.conn===conn&&!NET.saindo)conectar()},2000)});
+ // Às vezes a conexão nunca abre e o navegador não avisa: desiste desta e tenta outra
+ setTimeout(()=>{if(NET.conn!==conn||conn.open||NET.saindo||NET.papel!=='cli')return;NET.conn=null;try{conn.close()}catch(e){}cliReconectar()},12000);
+ conn.on('open',()=>{if(NET.conn!==conn)return;NET.status='ok';NET.tent=0;NET.ult=Date.now();conn.send({t:'entrar',nome:NET.nome,cid:CID});try{conn.send({t:'ping'})}catch(e){}render()});
+ conn.on('data',m=>{if(NET.conn!==conn)return;NET.ult=Date.now();if(m&&m.t==='pong'){NET.pinga=true;return}receber(m)});
+ conn.on('close',()=>{if(NET.conn!==conn||NET.saindo)return;NET.conn=null;NET.status='reconectando';render();cliReconectar()});
 }
 function enviar(m){if(NET.papel==='host')processa(CID,m,null);else if(NET.conn&&NET.conn.open)try{NET.conn.send(m)}catch(e){}}
-function sair(){NET.saindo=true;if(NET.papel==='host'){LS.del('tm-host');clearTimeout(autoT)}else LS.del('tm-cli');
+function sair(){NET.saindo=true;clearInterval(NET.vig);clearTimeout(NET.rt);clearTimeout(botT);NET.vig=0;NET.pinga=false;if(NET.papel==='host'){LS.del('tm-host');clearTimeout(autoT)}else LS.del('tm-cli');
  try{NET.peer&&NET.peer.destroy()}catch(e){}Object.assign(NET,{papel:null,peer:null,conn:null,codigo:'',status:''});NET.conns=new Map();L=G=H=null;V=null;fecha();render()}
 let V=null,ultVoo=0;
 function receber(m){
@@ -688,7 +793,7 @@ function receber(m){
  if(m.t==='fala')return mostraFala(m.s,m.txt,m.big);
  if(m.t==='sinal')return toast(`Sinal de ${m.de}: ${m.txt}`,'sinal');
  if(m.t==='fx')return toast(`${m.txt} · ${m.quem}`,'fx');
- if(m.t==='erro'){toast(m.msg);if(m.fatal)sair()}
+ if(m.t==='erro'){if(!m.fatal)return toast(m.msg);const cs=LS.get('tm-cli',null);sair();if(m.tirado&&cs){LS.set('tm-cli',{...cs,t:Date.now()});telaAtual='';render()}toast(m.msg)}
 }
 
 
@@ -730,7 +835,7 @@ function pegaNome(){const n=($('nm').value||'').trim().slice(0,16);if(!n){toast(
 const linkSala=()=>`${location.origin}${location.pathname}#sala-${(V&&V.codigo)||NET.codigo}`;
 function telaLobby(){
  const v=V,host=NET.papel==='host',n=v.modo,eu=v.jog.find(p=>p.eu),
-  col=t=>{const js=v.jog.filter(p=>p.team===t),vag=Math.max(0,n/2-js.length);return `<div class="col ${t}"><h3>Time ${TNOME[t]}</h3>${js.map(p=>`<p>${esc(p.nome)}${p.eu?' (você)':''}${p.online?'':' · fora'}</p>`).join('')}${Array.from({length:vag},()=>'<p class="vago">vaga</p>').join('')}</div>`};
+  col=t=>{const js=v.jog.filter(p=>p.team===t),vag=Math.max(0,n/2-js.length);return `<div class="col ${t}"><h3>Time ${TNOME[t]}</h3>${js.map(p=>`<p class="pl"><span>${esc(p.nome)}${p.eu?' (você)':''}${p.online?'':' · fora'}</span>${host&&!p.eu?`<button class="b tirar" data-tirar="${p.i}" aria-label="Tirar ${esc(p.nome)}">Tirar</button>`:''}</p>`).join('')}${Array.from({length:vag},()=>'<p class="vago">vaga</p>').join('')}</div>`};
  let qr='';try{if(typeof qrcode!=='undefined'){const q=qrcode(0,'M');q.addData(linkSala());q.make();qr=`<div class="qr">${q.createSvgTag({cellSize:4,margin:1,scalable:true})}</div>`}}catch(e){}
  const a=v.jog.filter(p=>p.team==='A').length,b=v.jog.length-a;
  const falta=v.jog.length<n?`Faltam ${n-v.jog.length} jogador${n-v.jog.length>1?'es':''}.`:v.jog.length>n?`Tem gente demais para ${n/2}x${n/2}.`:a!==b?'Os times precisam ter o mesmo tamanho.':'';
@@ -744,12 +849,24 @@ function telaLobby(){
  <div class="linha"><button class="b" data-go="sair">Sair da sala</button></div>`);
  telaAtual='lobby';
 }
+const chaveMesa=v=>v.seats.map(p=>p.nome+p.online+p.vaga).join('|')+NET.status;
+function telaMesa(){
+ const v=V;if(!v||!v.seats){fecha();return}
+ const host=NET.papel==='host';
+ let qr='';try{if(host&&typeof qrcode!=='undefined'){const q=qrcode(0,'M');q.addData(linkSala());q.make();qr=`<div class="qr">${q.createSvgTag({cellSize:4,margin:1,scalable:true})}</div>`}}catch(e){}
+ ov(`<button class="ib x" data-go="fechar" aria-label="Fechar">✕</button><h2>Quem está na mesa</h2>
+ <p class="peq">${host?'Se alguém travou ou caiu e não volta, toque em <b>Tirar</b>. O lugar fica vago e o Diabo joga por ele até alguém sentar: a própria pessoa, entrando de novo com o código, ou outra.':'Quem cai volta sozinho quando a internet voltar. Se alguém travar, quem criou a sala pode tirar, e outra pessoa senta no lugar com o código.'}</p>
+ <div class="gente">${v.seats.map((p,i)=>`<div class="pess ${tm(i)}${p.online||p.vaga?'':' off'}"><span class="pt${p.vaga?' diabo':''}"></span><span class="pn"><b>${esc(p.nome)}</b><small>${i===v.eu?'você':v.n>2&&tm(i)===tm(v.eu)?'parceiro':'rival'}${p.vaga?' · vago, o Diabo joga':p.online?'':' · sem conexão'}</small></span>${host&&i!==v.eu&&!p.vaga?`<button class="b tirar" data-tirar="${i}">Tirar</button>`:''}</div>`).join('')}</div>
+ <p class="peq">Código da sala</p><div class="codigo">${esc(v.codigo)}</div>${qr}
+ <div class="linha"><button class="b" data-go="copiar">Copiar link</button><button class="b" data-go="fechar">Voltar à mesa</button></div>`,'texto');
+ telaAtual='mesa';NET.mesaKey=chaveMesa(v);
+}
 function telaCopo(){
  const v=V,c=v.castigo,eu=c.seat===v.eu,nm=v.seats[c.seat].nome,rest=v.copos.filter(x=>!x.b).length+(c.copo!=null?1:0);
  ov(`<h2>${eu?'Escolha seu copo':esc(nm)+' vai beber'}</h2>
  <p>${eu?'Seu time perdeu a mão trucada e foi você quem apostou.':`O time ${esc(TNOME[c.team])} perdeu a mão trucada.`} Chance de veneno: <b>1 em ${rest}</b>.</p>
  <div class="copos">${v.copos.map((x,i)=>`<button class="copo" data-copo="${i}" ${x.b||!eu||c.copo!=null?'disabled':''} aria-label="Copo ${i+1}">${marca(v,i,copoSVG(x.b?(x.v?'veneno':'vazio'):'cheio'))}</button>`).join('')}</div>
- <div class="reveal ${c.copo==null?'':c.veneno?'morte':'ufa'}">${c.copo==null?(eu?'':'…'):c.veneno?'VENENO.':'Só cachaça. Ufa.'}</div>`,'frio');
+ <div class="reveal ${c.copo==null?'':c.veneno?'morte':'ufa'}">${c.copo==null?(eu?'':'…'):c.veneno?'VENENO.':'Só cachaça. Ufa.'}</div>${c.copo==null&&!eu?'<p class="peq"><button class="lnk" data-go="mesa">Quem está na mesa</button></p>':''}`,'frio');
  telaAtual='copo'+c.copo;
 }
 function telaFim(){
@@ -776,9 +893,10 @@ function montaLugares(v){
  $('lugares').innerHTML=h;
 }
 function render(ant){
- if(!NET.papel){document.body.classList.remove('morte');$('lugares').innerHTML='';layout='';$('acoes').innerHTML='';$('mao').innerHTML='';$('placar').innerHTML='';if(telaAtual!=='inicio')telaInicio();return}
+ if(!NET.papel){$('bmesa').hidden=true;document.body.classList.remove('morte');$('lugares').innerHTML='';layout='';$('acoes').innerHTML='';$('mao').innerHTML='';$('placar').innerHTML='';if(telaAtual!=='inicio')telaInicio();return}
  const v=V;
  $('info').textContent=NET.codigo?'Sala '+NET.codigo:'';
+ {const bm=$('bmesa'),em=!!(v&&v.seats);bm.hidden=!em;const fora=em?v.seats.filter(p=>!p.online&&!p.vaga).length:0;bm.classList.toggle('alerta',fora>0);bm.textContent=fora?`Mesa · ${fora} fora`:'Mesa'}
  if(!v){ov(`<h2>Sala ${esc(NET.codigo)}</h2><p>${STAT[NET.status]||'Conectando…'}</p><div class="linha"><button class="b" data-go="sair">Cancelar</button></div>`);telaAtual='con';return}
  if(v.fase==='lobby'){$('lugares').innerHTML='';layout='';$('acoes').innerHTML='';$('mao').innerHTML='';$('placar').innerHTML='';telaLobby();return}
  montaLugares(v);
@@ -787,8 +905,8 @@ function render(ant){
  for(let i=0;i<v.n;i++){
   const p=v.seats[i];
   if(i!==eu){
-   $('pq-'+i).className=`plq ${tm(i)} ${h&&!h.ended&&pode(h,i)&&!quem(h).team?'vez':''} ${p.online?'':'off'}`;
-   $('pq-'+i).innerHTML=`<b>${esc(p.nome)}</b><span class="tm">${v.n>2?(tm(i)===meuT?'parceiro':'rival'):''}${h&&h.mao===i?' · mão':''}${p.online?'':' · fora'}</span>`;
+   $('pq-'+i).className=`plq ${tm(i)} ${h&&!h.ended&&pode(h,i)&&!quem(h).team?'vez':''} ${p.online||p.vaga?'':'off'}`;
+   $('pq-'+i).innerHTML=`<b>${esc(p.nome)}</b><span class="tm">${v.n>2?(tm(i)===meuT?'parceiro':'rival'):''}${h&&h.mao===i?' · mão':''}${p.vaga?' · vago (Diabo)':p.online?'':' · fora'}</span>`;
    const vi=h&&!h.revel?h.vistos.filter(x=>x.alvo===i&&!h.tricks.some(t=>t.cards.some(c=>c&&c.n===x.c.n&&c.s===x.c.s))):[];
    $('mb-'+i).innerHTML=(vi.length?vi.map(x=>`<span class="visto" title="Carta espiada">${cartaSVG(x.c)}</span>`).join(''):'')+(h&&h.revel?h.revel[i].map(c=>`<span style="width:24px">${cartaSVG(c)}</span>`).join(''):Array.from({length:p.nc},verso).join(''));
   }
@@ -825,7 +943,8 @@ function render(ant){
  $('acoes').innerHTML=B.map(([k,t,c])=>`<button class="b ${c}" data-a="${k}">${t}</button>`).join('')+`<button class="b" data-go="falar">${v.n>2?'Falar / sinal':'Falar'}</button>`;
  // camadas
  $('banner').innerHTML=h&&h.ended&&h.res&&v.fase==='resultado'?`<div class="banner"><h2>${h.res.w===meuT?(v.n>2?'Mão do seu time':'Mão sua'):(v.n>2?'Mão do time '+TNOME[h.res.w]:'Mão de '+esc(v.seats[1-eu].nome))}</h2><p>${h.res.a} moedas${h.truco.val>=2?' · alguém vai beber':''}</p></div>`:'';
- if(v.fase==='loja'){const k=h.minha.some(c=>c.cor&&!c.n)?'lojacor':h.loja.pronto[eu]?'lojaesp'+h.loja.pronto.filter(x=>!x).length:lojaSel?'lojaalvo':'loja';if(telaAtual!==k)telaLoja()}
+ if(telaAtual==='mesa'&&v.fase!=='fim'){if(chaveMesa(v)!==NET.mesaKey)telaMesa()}
+ else if(v.fase==='loja'){const k=h.minha.some(c=>c.cor&&!c.n)?'lojacor':h.loja.pronto[eu]?'lojaesp'+h.loja.pronto.filter(x=>!x).length:lojaSel?'lojaalvo':'loja';if(telaAtual!==k)telaLoja()}
  else if(v.fase==='copo'){const k='copo'+v.castigo.copo;if(telaAtual!==k)telaCopo()}
  else if(v.fase==='fim'){if(telaAtual!=='fim')telaFim()}
  else if(['copo','fim','lobby','con','inicio','loja'].some(x=>telaAtual.startsWith(x))||$('ov').classList.contains('loja')){lojaSel=null;fecha();document.body.classList.remove('morte')}
@@ -838,11 +957,11 @@ let lojaSel=null,lojaTick=0;
 function telaLoja(){
  const v=V,h=v.h,meuT=tm(v.eu),din=v.chips[meuT],rivais=v.seats.map((p,i)=>i).filter(i=>tm(i)!==meuT);
  if(h.minha.some(c=>c.cor&&!c.n)){ov(`<h2>Coringa!</h2><p>Você tirou o coringa. Escolha que carta ele vai ser nesta mão. <span id="lojat"></span></p>${seletorCoringa()}`,'loja');telaAtual='lojacor';const fim=Date.now()+h.loja.resta;clearInterval(lojaTick);lojaTick=setInterval(()=>{const e=$('lojat');if(!e){clearInterval(lojaTick);return}e.textContent=`Fecha em ${Math.max(0,Math.ceil((fim-Date.now())/1000))}s.`},500);return}
- if(h.loja.pronto[v.eu]){const f=h.loja.pronto.filter(x=>!x).length;ov(`<h2>Loja fechada</h2><p>${h.loja.comprei?'Compra feita.':'Você passou.'} Esperando ${f} jogador${f>1?'es':''}…</p>`,'loja');telaAtual='lojaesp'+f;return}
+ if(h.loja.pronto[v.eu]){const f=h.loja.pronto.filter(x=>!x).length;ov(`<h2>Loja fechada</h2><p>${h.loja.comprei?'Compra feita.':'Você passou.'} Esperando ${f} jogador${f>1?'es':''}…</p><p class="peq"><button class="lnk" data-go="mesa">Quem está na mesa</button></p>`,'loja');telaAtual='lojaesp'+f;return}
  if(lojaSel){const hb=HAB.find(x=>x.k===lojaSel);ov(`<h2>${hb.n}</h2><p>Em quem?</p><div class="linha">${rivais.map(i=>`<button class="b hot" data-alvo="${i}">${esc(v.seats[i].nome)}</button>`).join('')}</div><div class="linha"><button class="b" data-go="lojavolta">Voltar</button></div>`,'loja');telaAtual='lojaalvo';return}
  ov(`<h2>Loja da bodega</h2><p>Mão ${v.maoNo}. ${v.n>2?'Seu time tem':'Você tem'} <b>${din} moedas</b>. Uma compra por mão. <span id="lojat"></span></p>
  <div class="habs">${HAB.map(x=>`<button class="hab" data-hab="${x.k}" ${din>x.c?'':'disabled'}><b>${x.n}</b><span class="cus">${x.c}</span><small>${x.d}</small></button>`).join('')}</div>
- <div class="linha"><button class="b ok" data-go="pronto">Não comprar e jogar</button></div>`,'loja');telaAtual='loja';
+ <div class="linha"><button class="b ok" data-go="pronto">Não comprar e jogar</button></div><p class="peq"><button class="lnk" data-go="mesa">Quem está na mesa</button></p>`,'loja');telaAtual='loja';
  const fim=Date.now()+h.loja.resta;clearInterval(lojaTick);lojaTick=setInterval(()=>{const e=$('lojat');if(!e){clearInterval(lojaTick);return}e.textContent=`Fecha em ${Math.max(0,Math.ceil((fim-Date.now())/1000))}s.`},500);
 }
 function voar(s,eu){
@@ -874,6 +993,7 @@ document.addEventListener('click',e=>{
  const cr=e.target.closest('[data-cor]');if(cr){const[n,su]=cr.dataset.cor.split('-');telaAtual='';return enviar({t:'acao',a:'coringa',arg:{n:+n,s:su}})}
  const hb=e.target.closest('[data-hab]');if(hb&&!hb.disabled){const x=HAB.find(y=>y.k===hb.dataset.hab);const rv=V.seats.map((p,i)=>i).filter(i=>tm(i)!==tm(V.eu));if(x.alvo&&rv.length>1){lojaSel=x.k;telaAtual='';return render()}enviar({t:'acao',a:'comprar',arg:{k:x.k,alvo:rv[0]}});telaAtual='';return render()}
  const al=e.target.closest('[data-alvo]');if(al){const k=lojaSel;lojaSel=null;telaAtual='';enviar({t:'acao',a:'comprar',arg:{k,alvo:+al.dataset.alvo}});return render()}
+ const tr=e.target.closest('[data-tirar]');if(tr){if(!tr.dataset.armado){tr.dataset.armado='1';tr.textContent='Tirar mesmo?';setTimeout(()=>{if(tr.isConnected&&tr.dataset.armado){delete tr.dataset.armado;tr.textContent='Tirar'}},3000);return}return enviar({t:'tirar',i:+tr.dataset.tirar})}
  const md=e.target.closest('[data-modo]');if(md)return enviar({t:'modo',n:+md.dataset.modo});
  const fl=e.target.closest('[data-fala],[data-sinal]');if(fl){if(Date.now()-ultFala<1200)return;ultFala=Date.now();fecha();render();
   return fl.dataset.fala?enviar({t:'fala',txt:fl.dataset.fala}):(enviar({t:'sinal',txt:fl.dataset.sinal}),toast('Sinal enviado ao seu time.','sinal'))}
@@ -891,6 +1011,7 @@ document.addEventListener('click',e=>{
  if(k==='lobby'){document.body.classList.remove('morte');return enviar({t:'lobby'})}
  if(k==='sair'){history.replaceState(null,'',location.pathname);return sair()}
  if(k==='falar'&&V)return telaFalar();
+ if(k==='mesa'&&V&&V.seats)return telaMesa();
  if(k==='fechar'){fecha();return render()}
  if(k==='regras'){ov(`<button class="ib x" data-go="fechar" aria-label="Fechar">✕</button><h2>Regras da casa</h2><ul>${REGRAS}</ul>${NET.papel?'<div class="linha"><button class="b" data-go="sair">Sair da sala</button></div>':''}`,'texto');telaAtual='regras';return}
  if(k==='log'){ov(`<button class="ib x" data-go="fechar" aria-label="Fechar">✕</button><h2>Histórico</h2><div class="log">${V&&V.log?V.log.map(t=>`<p>${esc(t)}</p>`).join(''):'<p>Nada ainda.</p>'}</div>`,'texto');telaAtual='log';return}
@@ -898,6 +1019,13 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&$('box').querySelector('[data-go=fechar]')){fecha();render()}
  if(e.key==='Enter'&&telaAtual==='inicio'){if(document.activeElement===$('cd'))$('box').querySelector('[data-go=entrar]').click();else if(document.activeElement===$('nm'))$('box').querySelector('[data-go=criar]').click()}
+});
+document.addEventListener('visibilitychange',()=>{
+ if(document.visibilityState!=='visible'||!NET.papel)return;
+ if(NET.papel==='host'){const ag=Date.now();for(const c of NET.conns.values())c._v=Math.max(c._v||0,ag-20000);vigia();return}
+ if(NET.saindo)return;const c=NET.conn;
+ if(!c||!c.open){NET.tent=0;cliReconectar();return}
+ if(NET.pinga){const desde=Date.now();try{c.send({t:'ping'})}catch(e){}setTimeout(()=>{if(NET.conn===c&&!NET.saindo&&NET.ult<desde)forcaReconexao()},4000)}
 });
 window.addEventListener('beforeunload',e=>{if(NET.papel==='host'&&G&&G.fase!=='fim'){e.preventDefault();e.returnValue=''}});
 render();

@@ -20,7 +20,7 @@ Ao abrir, o app pergunta quantas pessoas vão jogar e recomenda os jogos para o 
 node build.js
 ```
 
-Depois de mudar o app, troque a versão do cache em `pwa-static/sw.js` (por exemplo `resenha-v14` para `resenha-v15`) para os celulares que já instalaram baixarem a atualização.
+Depois de mudar o app, troque a versão do cache em `pwa-static/sw.js` (por exemplo `resenha-v19` para `resenha-v20`) para os celulares que já instalaram baixarem a atualização.
 
 ## Publicar
 

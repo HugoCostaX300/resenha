@@ -39,7 +39,9 @@ Depois disso os dados vão direto de um celular para o outro, normalmente pelo p
 Cuidados:
 - Precisa de internet para conectar. No Wi-Fi de casa costuma funcionar bem. Em Wi-Fi de empresa ou alguns 4G a conexão pode falhar.
 - O celular de quem criou a sala precisa ficar com o Resenha aberto. Se ele fechar sem querer, abra de novo e toque em **Retomar a sala**.
-- Se alguém cair, é só abrir o Resenha e tocar em **Voltar para a sala**.
+- Se alguém cair, o celular tenta voltar sozinho. Se não voltar, é só abrir o Resenha e tocar em **Voltar para a sala**. Entrar com o mesmo nome por outro celular ou navegador também recupera o lugar e os pontos.
+- No meio do jogo, o botão de pessoas no canto de cima mostra quem está conectado. Quem criou a sala pode **Tirar** alguém que travou: se o jogo estava esperando só por essa pessoa, ele segue sozinho, e ela pode entrar de novo com o código sem perder os pontos.
+- No **Truco Maldito online**, o botão **Mesa** (no topo, e também dentro da loja e da tela do copo) mostra quem está conectado. Quem criou a sala pode **Tirar** alguém: o lugar fica vago e o Diabo joga por ele até alguém sentar, a própria pessoa ou outra, entrando com o código.
 - Esse modo não funciona na página de prévia do Claude, só no app instalado.
 - No Efeito Manada, as respostas iguais são agrupadas sozinhas (sem ligar para acento, artigo ou plural). Se duas respostas com o mesmo sentido ficarem separadas, quem criou a sala junta antes de confirmar.
 
@@ -94,4 +96,4 @@ Impostor, Desenha Aí, Leilão, Quem Sou Eu? e as palavras de partida do De 1 a 
 
 ## Atualizar o app nos aparelhos
 
-Suba o `index.html` novo e troque `resenha-v12` por `resenha-v13` no `sw.js`.
+Suba o `index.html` novo e troque `resenha-v19` por `resenha-v20` no `sw.js`.
